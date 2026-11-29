@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>P.Midi — desplegable de ajustes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 270px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 14px; background: #161920; color: #E3E5E8; font-family: Inter, system-ui, sans-serif; font-size: 12.5px; border: 1px solid #323741; border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5)">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8D939C">Ajustes de generación</span>
+
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="font-weight: 600; flex: 1">Rango de octavas</span>
+<label style="display: flex; align-items: center; gap: 6px; color: #8D939C; font-size: 11.5px">Desde
+<select style="height: 28px; padding: 0 6px; border-radius: 6px; background: #1D2027; color: #E3E5E8; border: 1px solid #323741; font: inherit; font-size: 12px"><option>C3</option><option>C4</option><option selected="selected">C5</option><option>C6</option></select>
+</label>
+<label style="display: flex; align-items: center; gap: 6px; color: #8D939C; font-size: 11.5px">Hasta
+<select style="height: 28px; padding: 0 6px; border-radius: 6px; background: #1D2027; color: #E3E5E8; border: 1px solid #323741; font: inherit; font-size: 12px"><option>C5</option><option>C6</option><option selected="selected">C7</option><option>C8</option></select>
+</label>
+</div>
+
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">
+<span style="display: flex; justify-content: space-between">Swing <span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #8D939C">{{ swing }} %</span></span>
+<input type="range" min="0" max="100" value="{{ swing }}" onChange="{{ onSwing }}" style="width: 100%; margin: 0; accent-color: #B4BDC8">
+</label>
+
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">
+<span style="display: flex; justify-content: space-between">Humanización <span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #8D939C">{{ human }} %</span></span>
+<input type="range" min="0" max="100" value="{{ human }}" onChange="{{ onHuman }}" style="width: 100%; margin: 0; accent-color: #B4BDC8">
+</label>
+
+<div style="display: flex; align-items: center; gap: 12px">
+<div role="img" aria-label="Rueda de variedad al {{ varied }} por ciento" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: conic-gradient(#B4BDC8 0deg {{ deg }}deg, #262A31 {{ deg }}deg 360deg); display: flex; align-items: center; justify-content: center">
+<div style="width: 36px; height: 36px; border-radius: 50%; background: #161920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px">{{ varied }}</div>
+</div>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-weight: 600">
+<span style="display: flex; justify-content: space-between">Variedad <span style="font-weight: 400; color: #8D939C">entre las 5 opciones</span></span>
+<input type="range" min="0" max="100" value="{{ varied }}" onChange="{{ onVaried }}" style="width: 100%; margin: 0; accent-color: #B4BDC8">
+</label>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":270}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { swing: 12, human: 20, varied: 62 };
+}
+renderVals() {
+var self = this;
+var s = this.state;
+return {
+swing: s.swing,
+human: s.human,
+varied: s.varied,
+deg: Math.round(s.varied * 3.6),
+onSwing: function (e) { self.setState({ swing: Number(e.target.value) }); },
+onHuman: function (e) { self.setState({ human: Number(e.target.value) }); },
+onVaried: function (e) { self.setState({ varied: Number(e.target.value) }); }
+};
+}
+}
+</script>
+</body>
+</html>
