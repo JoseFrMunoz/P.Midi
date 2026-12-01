@@ -49,9 +49,17 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - **Finalidad:** extraer reglas, estructura y recursos (no copiar patrones) para generar MIDIs nuevos.
 - P.P. pasa las referencias con la melodía aislada o en MIDI cuando pueda; si no, en audio completo para separarla con herramientas.
 
+## Reglas del generador (aprobadas el 1 dic. 2026)
+
+- Reglas de trap, Metro Boomin y Southside medidas en 108 temas de P.P. Detalle en `docs/estudio/estudio-de-estilos.md` y datos en `docs/analisis/reglas/`.
+- La melodía tiene dos capas: **esqueleto** (las notas) y **ráfagas** (repeticiones rápidas de la misma nota, como adorno).
+- Al combinar filtros: el **productor** marca grados, intervalos y ráfagas; el **estilo** marca tempo, ritmo y densidad.
+- Metro vs Southside: tendencias, no reglas firmes.
+- Las reglas van en un archivo de datos (JSON) aparte, para retocarlas sin tocar el código.
+
 ## Pendiente
 
-- [ ] Estudio exhaustivo de estilos y productores leyendo las páginas completas.
-- [ ] Lista de temas o MIDIs de referencia (P.P.).
+- [x] Estudio exhaustivo de estilos y productores leyendo las páginas completas.
+- [x] Lista de temas de referencia (109 temas de Drive) y análisis de 108.
 - [ ] Decidir la tecnología del plugin.
 - [ ] Prompt para Claude Code.

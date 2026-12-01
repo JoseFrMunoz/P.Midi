@@ -1,0 +1,239 @@
+{
+ "DS2_Stick_Talk": {
+  "tonalidad": [
+   "G minor",
+   "G minor"
+  ],
+  "tonalidad_igual": true,
+  "acordes_iguales_pct": 83.3,
+  "F1_melodia_entre_modelos": 0.677,
+  "F1_melodia_sin_voz": 0.72,
+  "notas": [
+   271,
+   252
+  ],
+  "esqueleto_htdemucs": {
+   "rep": 0.176,
+   "paso": 0.314,
+   "terceras": 0.191,
+   "salto": 0.319,
+   "notas": 205
+  },
+  "esqueleto_ft": {
+   "rep": 0.122,
+   "paso": 0.296,
+   "terceras": 0.216,
+   "salto": 0.366,
+   "notas": 214
+  }
+ },
+ "FUT_Draco": {
+  "tonalidad": [
+   "C minor",
+   "C minor"
+  ],
+  "tonalidad_igual": true,
+  "acordes_iguales_pct": 81.6,
+  "F1_melodia_entre_modelos": 0.68,
+  "F1_melodia_sin_voz": 0.849,
+  "notas": [
+   326,
+   333
+  ],
+  "esqueleto_htdemucs": {
+   "rep": 0.124,
+   "paso": 0.113,
+   "terceras": 0.174,
+   "salto": 0.589,
+   "notas": 283
+  },
+  "esqueleto_ft": {
+   "rep": 0.125,
+   "paso": 0.139,
+   "terceras": 0.146,
+   "salto": 0.589,
+   "notas": 288
+  }
+ },
+ "FUT_Mask_Off": {
+  "tonalidad": [
+   "D minor",
+   "D minor"
+  ],
+  "tonalidad_igual": true,
+  "acordes_iguales_pct": 94.7,
+  "F1_melodia_entre_modelos": 0.85,
+  "F1_melodia_sin_voz": 0.876,
+  "notas": [
+   143,
+   158
+  ],
+  "esqueleto_htdemucs": {
+   "rep": 0.432,
+   "paso": 0.205,
+   "terceras": 0.045,
+   "salto": 0.318,
+   "notas": 133
+  },
+  "esqueleto_ft": {
+   "rep": 0.451,
+   "paso": 0.197,
+   "terceras": 0.056,
+   "salto": 0.296,
+   "notas": 143
+  }
+ },
+ "FUT_Poppin_Tags": {
+  "tonalidad": [
+   "D minor",
+   "D minor"
+  ],
+  "tonalidad_igual": true,
+  "acordes_iguales_pct": 78.2,
+  "F1_melodia_entre_modelos": 0.688,
+  "F1_melodia_sin_voz": 0.685,
+  "notas": [
+   325,
+   312
+  ],
+  "esqueleto_htdemucs": {
+   "rep": 0.231,
+   "paso": 0.224,
+   "terceras": 0.066,
+   "salto": 0.479,
+   "notas": 287
+  },
+  "esqueleto_ft": {
+   "rep": 0.162,
+   "paso": 0.268,
+   "terceras": 0.075,
+   "salto": 0.494,
+   "notas": 266
+  }
+ },
+ "NAHWC_Dreamcatcher_INSTR": {
+  "tonalidad": [
+   "C# minor",
+   "C# minor"
+  ],
+  "tonalidad_igual": true,
+  "acordes_iguales_pct": 92.2,
+  "F1_melodia_entre_modelos": 0.808,
+  "F1_melodia_sin_voz": 0.81,
+  "notas": [
+   442,
+   456
+  ],
+  "esqueleto_htdemucs": {
+   "rep": 0.199,
+   "paso": 0.137,
+   "terceras": 0.232,
+   "salto": 0.432,
+   "notas": 337
+  },
+  "esqueleto_ft": {
+   "rep": 0.2,
+   "paso": 0.13,
+   "terceras": 0.212,
+   "salto": 0.458,
+   "notas": 346
+  }
+ },
+ "NAHWC_Space_Cadet_INSTR": {
+  "tonalidad": [
+   "F minor",
+   "F minor"
+  ],
+  "tonalidad_igual": true,
+  "acordes_iguales_pct": 92.4,
+  "F1_melodia_entre_modelos": 0.81,
+  "F1_melodia_sin_voz": 0.802,
+  "notas": [
+   684,
+   696
+  ],
+  "esqueleto_htdemucs": {
+   "rep": 0.217,
+   "paso": 0.103,
+   "terceras": 0.17,
+   "salto": 0.51,
+   "notas": 495
+  },
+  "esqueleto_ft": {
+   "rep": 0.218,
+   "paso": 0.099,
+   "terceras": 0.173,
+   "salto": 0.51,
+   "notas": 505
+  }
+ },
+ "WATTBA_Digital_Dash": {
+  "tonalidad": [
+   "C minor",
+   "C minor"
+  ],
+  "tonalidad_igual": true,
+  "acordes_iguales_pct": 84.3,
+  "F1_melodia_entre_modelos": 0.899,
+  "F1_melodia_sin_voz": 0.932,
+  "notas": [
+   253,
+   272
+  ],
+  "esqueleto_htdemucs": {
+   "rep": 0.05,
+   "paso": 0.294,
+   "terceras": 0.163,
+   "salto": 0.493,
+   "notas": 222
+  },
+  "esqueleto_ft": {
+   "rep": 0.047,
+   "paso": 0.271,
+   "terceras": 0.157,
+   "salto": 0.525,
+   "notas": 237
+  }
+ },
+ "WATTBA_Jumpman": {
+  "tonalidad": [
+   "C# minor",
+   "F# major"
+  ],
+  "tonalidad_igual": false,
+  "acordes_iguales_pct": 0.0,
+  "F1_melodia_entre_modelos": 0.68,
+  "F1_melodia_sin_voz": 0.727,
+  "notas": [
+   441,
+   429
+  ],
+  "esqueleto_htdemucs": {
+   "rep": 0.137,
+   "paso": 0.288,
+   "terceras": 0.205,
+   "salto": 0.369,
+   "notas": 372
+  },
+  "esqueleto_ft": {
+   "rep": 0.124,
+   "paso": 0.285,
+   "terceras": 0.218,
+   "salto": 0.373,
+   "notas": 363
+  }
+ },
+ "_resumen": {
+  "n": 8,
+  "tonalidad_igual_pct": 88,
+  "acordes_iguales_pct_media": 75.8,
+  "F1_melodia_media": 0.762,
+  "F1_sin_voz_media": 0.8,
+  "dif_media_abs_esqueleto": {
+   "rep": 0.02,
+   "paso": 0.017,
+   "terceras": 0.014,
+   "salto": 0.018
+  }
+ }
+}

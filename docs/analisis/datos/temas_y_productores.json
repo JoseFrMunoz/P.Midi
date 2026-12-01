@@ -1,0 +1,656 @@
+{
+ "WDTY_WTFYM": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "WTFYM",
+  "productores": "Metro Boomin"
+ },
+ "WDTY_Where_My_Twin": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Where My Twin @",
+  "productores": "Metro Boomin; G Koop"
+ },
+ "WDTY_Young_Metro": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Young Metro",
+  "productores": "Metro Boomin; Mike Dean; David x Eli"
+ },
+ "WDTY_We_Don_t_Trust_You": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "We Don't Trust You",
+  "productores": "Metro Boomin; Prince85; D. Rich y Chris Xz (adicionales)"
+ },
+ "WDTY_Type_Shit": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Type Shit",
+  "productores": "Metro Boomin; D. Rich (adicional)"
+ },
+ "WDTY_Slimed_In": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Slimed In",
+  "productores": "Metro Boomin; Prince85"
+ },
+ "WDTY_Seen_it_All": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Seen it All",
+  "productores": "Metro Boomin; Allen Ritter; Peter Lee Johnson"
+ },
+ "WDTY_Runnin_Outta_Time": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Runnin Outta Time",
+  "productores": "Metro Boomin; Zaytoven; Chris Xz (adicional)"
+ },
+ "WDTY_Magic_Don_Juan_Princess_Diana": {
+  "grupo": "Metro + Southside",
+  "disco": "We Don't Trust You",
+  "tema": "Magic Don Juan (Princess Diana)",
+  "productores": "Metro Boomin; Southside; Boi-1da; Honorable C.N.O.T.E.; Deputy"
+ },
+ "WDTY_Like_That": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Like That",
+  "productores": "Metro Boomin"
+ },
+ "WDTY_GTA": {
+  "grupo": "Metro + Southside",
+  "disco": "We Don't Trust You",
+  "tema": "GTA",
+  "productores": "Metro Boomin; Southside; Wheezy"
+ },
+ "WDTY_Ice_Attack": {
+  "grupo": "Metro + Southside",
+  "disco": "We Don't Trust You",
+  "tema": "Ice Attack",
+  "productores": "Metro Boomin; Southside; Oz"
+ },
+ "WDTY_Fried_She_a_Vibe": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Fried (She a Vibe)",
+  "productores": "Metro Boomin; Doughboy"
+ },
+ "WDTY_Everyday_Hustle": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Everyday Hustle",
+  "productores": "Metro Boomin"
+ },
+ "WDTY_Claustrophobic": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Claustrophobic",
+  "productores": "Metro Boomin; Will-a-Fool"
+ },
+ "WDTY_Cinderella": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Cinderella",
+  "productores": "Metro Boomin; Allen Ritter; Dre Moon"
+ },
+ "WDTY_Ain_t_No_Love": {
+  "grupo": "Metro Boomin",
+  "disco": "We Don't Trust You",
+  "tema": "Ain't No Love",
+  "productores": "Metro Boomin; Zaytoven; Lil 88; Outta Town"
+ },
+ "DS2_Where_Ya_At": {
+  "grupo": "Metro Boomin",
+  "disco": "DS2 Deluxe",
+  "tema": "Where Ya At",
+  "productores": "Metro Boomin"
+ },
+ "DS2_The_Percocet_Stripper_Joint": {
+  "grupo": "Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "The Percocet & Stripper Joint",
+  "productores": "Southside; Jake One; G Koop"
+ },
+ "DS2_Thought_It_Was_a_Drought": {
+  "grupo": "Metro Boomin",
+  "disco": "DS2 Deluxe",
+  "tema": "Thought It Was a Drought",
+  "productores": "Metro Boomin; Allen Ritter"
+ },
+ "DS2_Stick_Talk": {
+  "grupo": "Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Stick Talk",
+  "productores": "Southside"
+ },
+ "DS2_Slave_Master": {
+  "grupo": "Metro + Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Slave Master",
+  "productores": "Metro Boomin; Southside"
+ },
+ "DS2_Rotation": {
+  "grupo": "Metro + Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Rotation",
+  "productores": "Metro Boomin; Southside"
+ },
+ "DS2_Real_Sisters": {
+  "grupo": "Otro productor (trap)",
+  "disco": "DS2 Deluxe",
+  "tema": "Real Sisters",
+  "productores": "Zaytoven"
+ },
+ "DS2_Rich_ex": {
+  "grupo": "Metro + Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Rich $ex",
+  "productores": "Metro Boomin; Southside; Frank Dukes"
+ },
+ "DS2_Lil_One": {
+  "grupo": "Metro + Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Lil One",
+  "productores": "Metro Boomin; Southside"
+ },
+ "DS2_Kno_The_Meaning": {
+  "grupo": "Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Kno The Meaning",
+  "productores": "Southside"
+ },
+ "DS2_I_Serve_the_Base": {
+  "grupo": "Metro Boomin",
+  "disco": "DS2 Deluxe",
+  "tema": "I Serve the Base",
+  "productores": "Metro Boomin"
+ },
+ "DS2_Fuck_Up_Some_Commas": {
+  "grupo": "Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Fuck Up Some Commas",
+  "productores": "Southside; DJ Spinz"
+ },
+ "DS2_Groupies": {
+  "grupo": "Metro + Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Groupies",
+  "productores": "Metro Boomin; Sonny Digital; Southside"
+ },
+ "DS2_Freak_Hoe": {
+  "grupo": "Metro Boomin",
+  "disco": "DS2 Deluxe",
+  "tema": "Freak Hoe",
+  "productores": "Metro Boomin"
+ },
+ "DS2_Colossal": {
+  "grupo": "Otro productor (trap)",
+  "disco": "DS2 Deluxe",
+  "tema": "Colossal",
+  "productores": "Zaytoven"
+ },
+ "DS2_Blow_a_Bag": {
+  "grupo": "Metro + Southside",
+  "disco": "DS2 Deluxe",
+  "tema": "Blow a Bag",
+  "productores": "Metro Boomin; Sonny Digital; Southside"
+ },
+ "DS2_Blood_On_the_Money": {
+  "grupo": "Metro Boomin",
+  "disco": "DS2 Deluxe",
+  "tema": "Blood On the Money",
+  "productores": "Metro Boomin; Zaytoven; Cassius Jay"
+ },
+ "SM_X": {
+  "grupo": "Metro Boomin",
+  "disco": "Savage Mode",
+  "tema": "X",
+  "productores": "Metro Boomin; 21 Savage"
+ },
+ "SM_Savage_Mode": {
+  "grupo": "Metro Boomin",
+  "disco": "Savage Mode",
+  "tema": "Savage Mode",
+  "productores": "Metro Boomin"
+ },
+ "WW_Still_Serving": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "Still Serving",
+  "productores": "Metro Boomin; Cubeatz"
+ },
+ "SM_Real_Nigga": {
+  "grupo": "Metro Boomin",
+  "disco": "Savage Mode",
+  "tema": "Real Nigga",
+  "productores": "Metro Boomin"
+ },
+ "WW_Run_Up_the_Racks": {
+  "grupo": "Metro + Southside",
+  "disco": "Without Warning",
+  "tema": "Run Up the Racks",
+  "productores": "Metro Boomin; Southside"
+ },
+ "SM_Ocean_Drive": {
+  "grupo": "Metro + Southside",
+  "disco": "Savage Mode",
+  "tema": "Ocean Drive",
+  "productores": "Metro Boomin; Southside; G Koop"
+ },
+ "WW_Rap_Saved_Me": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "Rap Saved Me",
+  "productores": "Metro Boomin"
+ },
+ "SM_No_Heart": {
+  "grupo": "Metro + Southside",
+  "disco": "Savage Mode",
+  "tema": "No Heart",
+  "productores": "Metro Boomin; Southside; Cubeatz"
+ },
+ "SM_No_Advance": {
+  "grupo": "Metro Boomin",
+  "disco": "Savage Mode",
+  "tema": "No Advance",
+  "productores": "Metro Boomin"
+ },
+ "WW_My_Choppa_Hate_Niggas": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "My Choppa Hate Niggas",
+  "productores": "Metro Boomin; Cubeatz"
+ },
+ "SM_Mad_High": {
+  "grupo": "Metro Boomin",
+  "disco": "Savage Mode",
+  "tema": "Mad High",
+  "productores": "Metro Boomin"
+ },
+ "WW_Ric_Flair_Drip": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "Ric Flair Drip",
+  "productores": "Metro Boomin; Bijan Amir"
+ },
+ "WW_Mad_Stalkers": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "Mad Stalkers",
+  "productores": "Metro Boomin; Dre Moon"
+ },
+ "SM_Feel_It": {
+  "grupo": "Metro Boomin",
+  "disco": "Savage Mode",
+  "tema": "Feel It",
+  "productores": "Metro Boomin; Zaytoven"
+ },
+ "WW_Nightmare": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "Nightmare",
+  "productores": "Metro Boomin"
+ },
+ "SM_Bad_Guy": {
+  "grupo": "Metro Boomin",
+  "disco": "Savage Mode",
+  "tema": "Bad Guy",
+  "productores": "Metro Boomin; Sonny Digital"
+ },
+ "WW_Ghostface_Killers": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "Ghostface Killers",
+  "productores": "Metro Boomin"
+ },
+ "WW_Disrespectful": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "Disrespectful",
+  "productores": "Metro Boomin"
+ },
+ "WW_Darth_Vader": {
+  "grupo": "Metro Boomin",
+  "disco": "Without Warning",
+  "tema": "Darth Vader",
+  "productores": "Metro Boomin"
+ },
+ "NAHWC_Up_To_Something_INSTR": {
+  "grupo": "Metro + Southside",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Up To Something (instrumental)",
+  "productores": "Metro Boomin; Allen Ritter; Southside"
+ },
+ "NAHWC_Space_Cadet_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Space Cadet (instrumental)",
+  "productores": "Metro Boomin; Wheezy; Allen Ritter (adicional)"
+ },
+ "NAHWC_Only_You_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Only You (instrumental)",
+  "productores": "Metro Boomin; Allen Ritter"
+ },
+ "NAHWC_Overdue_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Overdue (instrumental)",
+  "productores": "Metro Boomin; Milan Beker (adicional)"
+ },
+ "NAHWC_Only_1_Interlude_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Only 1 (Interlude) (instrumental)",
+  "productores": "Metro Boomin"
+ },
+ "NAHWC_No_More_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "No More (instrumental)",
+  "productores": "Metro Boomin"
+ },
+ "NAHWC_No_Complaints_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "No Complaints (instrumental)",
+  "productores": "Metro Boomin"
+ },
+ "NAHWC_Lesbian_INSTR": {
+  "grupo": "Metro + Southside",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Lesbian (instrumental)",
+  "productores": "Metro Boomin; Southside"
+ },
+ "NAHWC_Dreamcatcher_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Dreamcatcher (instrumental)",
+  "productores": "Metro Boomin; Allen Ritter"
+ },
+ "NAHWC_Don_t_Come_Out_The_House_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Don't Come Out The House (instrumental)",
+  "productores": "Metro Boomin; Tay Keith"
+ },
+ "NAHWC_Borrowed_Love_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "Borrowed Love (instrumental)",
+  "productores": "Metro Boomin"
+ },
+ "NAHWC_10AM_Save_The_World_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "10AM_Save The World (instrumental)",
+  "productores": "Metro Boomin; Dre Moon; Prince 85"
+ },
+ "NAHWC_10_Freaky_Girls_INSTR": {
+  "grupo": "Metro Boomin",
+  "disco": "Not All Heroes Wear Capes",
+  "tema": "10 Freaky Girls (instrumental)",
+  "productores": "Metro Boomin"
+ },
+ "FUT_Poppin_Tags": {
+  "grupo": "Southside",
+  "disco": "FUTURE",
+  "tema": "Poppin' Tags",
+  "productores": "Southside"
+ },
+ "FUT_Zoom": {
+  "grupo": "Southside",
+  "disco": "FUTURE",
+  "tema": "Zoom",
+  "productores": "Southside; Fuse; Illmind"
+ },
+ "FUT_Rent_Money": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "Rent Money",
+  "productores": "The Beat Bully; Chef Tate; DJ Khaled"
+ },
+ "FUT_Massage_In_My_Room": {
+  "grupo": "Southside",
+  "disco": "FUTURE",
+  "tema": "Massage In My Room",
+  "productores": "Southside; DY"
+ },
+ "FUT_Flip": {
+  "grupo": "Southside",
+  "disco": "FUTURE",
+  "tema": "Flip",
+  "productores": "Southside; DJ Spinz"
+ },
+ "FUT_When_I_Was_Broke": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "When I Was Broke",
+  "productores": "Zaytoven"
+ },
+ "FUT_Used_to_This": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "Used to This",
+  "productores": "Zaytoven"
+ },
+ "FUT_Super_Trapper": {
+  "grupo": "Southside",
+  "disco": "FUTURE",
+  "tema": "Super Trapper",
+  "productores": "Southside; DY"
+ },
+ "FUT_Scrape": {
+  "grupo": "Metro Boomin",
+  "disco": "FUTURE",
+  "tema": "Scrape",
+  "productores": "Metro Boomin"
+ },
+ "FUT_POA": {
+  "grupo": "Southside",
+  "disco": "FUTURE",
+  "tema": "POA",
+  "productores": "Southside"
+ },
+ "FUT_Outta_Time": {
+  "grupo": "Southside",
+  "disco": "FUTURE",
+  "tema": "Outta Time",
+  "productores": "Southside; Jake One"
+ },
+ "FUT_Might_as_Well": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "Might as Well",
+  "productores": "Tarentino"
+ },
+ "FUT_Mask_Off_remix": {
+  "grupo": "Metro Boomin",
+  "disco": "FUTURE",
+  "tema": "Mask Off (remix con Kendrick Lamar)",
+  "productores": "Metro Boomin (misma base que Mask Off)"
+ },
+ "FUT_Mask_Off": {
+  "grupo": "Metro Boomin",
+  "disco": "FUTURE",
+  "tema": "Mask Off",
+  "productores": "Metro Boomin"
+ },
+ "FUT_I_m_so_Groovy": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "I'm so Groovy",
+  "productores": "Tarentino; Tre Pounds"
+ },
+ "FUT_High_Demand": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "High Demand",
+  "productores": "DY; Tre Pounds"
+ },
+ "FUT_Good_Dope": {
+  "grupo": "Southside",
+  "disco": "FUTURE",
+  "tema": "Good Dope",
+  "productores": "Southside"
+ },
+ "FUT_Feds_Did_a_Sweep": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "Feds Did a Sweep",
+  "productores": "Zaytoven"
+ },
+ "FUT_Extra_Luv": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "Extra Luv",
+  "productores": "Detail; The Olympicks"
+ },
+ "FUT_Draco": {
+  "grupo": "Otro productor (trap)",
+  "disco": "FUTURE",
+  "tema": "Draco",
+  "productores": "DJ Spinz"
+ },
+ "EVOL_In_Her_Mouth": {
+  "grupo": "Southside",
+  "disco": "EVOL",
+  "tema": "In Her Mouth",
+  "productores": "Southside"
+ },
+ "EVOL_Lil_Haiti_Baby": {
+  "grupo": "Otro productor (trap)",
+  "disco": "EVOL",
+  "tema": "Lil Haiti Baby",
+  "productores": "Ben Billions; Schife Karbeen"
+ },
+ "EVOL_Wicked": {
+  "grupo": "Metro + Southside",
+  "disco": "EVOL",
+  "tema": "Wicked",
+  "productores": "Metro Boomin; Southside"
+ },
+ "EVOL_Low_Life": {
+  "grupo": "Metro Boomin",
+  "disco": "EVOL",
+  "tema": "Low Life",
+  "productores": "Metro Boomin; Ben Billions; DaHeala; The Weeknd"
+ },
+ "EVOL_Seven_Rings": {
+  "grupo": "Otro productor (trap)",
+  "disco": "EVOL",
+  "tema": "Seven Rings",
+  "productores": "TM88"
+ },
+ "EVOL_Program": {
+  "grupo": "Southside",
+  "disco": "EVOL",
+  "tema": "Program",
+  "productores": "Southside"
+ },
+ "EVOL_Photo_Copied": {
+  "grupo": "Southside",
+  "disco": "EVOL",
+  "tema": "Photo Copied",
+  "productores": "Southside"
+ },
+ "EVOL_Maybach": {
+  "grupo": "Southside",
+  "disco": "EVOL",
+  "tema": "Maybach",
+  "productores": "Southside"
+ },
+ "EVOL_Lie_to_Me": {
+  "grupo": "Otro productor (trap)",
+  "disco": "EVOL",
+  "tema": "Lie to Me",
+  "productores": "DJ Spinz; SK"
+ },
+ "EVOL_Fly_Shit_Only": {
+  "grupo": "Otro productor (trap)",
+  "disco": "EVOL",
+  "tema": "Fly Shit Only",
+  "productores": "DJ Spinz; SK"
+ },
+ "EVOL_Ain_t_No_Time": {
+  "grupo": "Southside",
+  "disco": "EVOL",
+  "tema": "Ain't No Time",
+  "productores": "Southside"
+ },
+ "WATTBA_Change_Locations": {
+  "grupo": "Otro productor (trap)",
+  "disco": "What a Time to Be Alive",
+  "tema": "Change Locations",
+  "productores": "Cadastre"
+ },
+ "WATTBA_Jumpman": {
+  "grupo": "Metro Boomin",
+  "disco": "What a Time to Be Alive",
+  "tema": "Jumpman",
+  "productores": "Metro Boomin"
+ },
+ "WATTBA_30_for_30_Freestyle": {
+  "grupo": "Otro productor (trap)",
+  "disco": "What a Time to Be Alive",
+  "tema": "30 for 30 Freestyle",
+  "productores": "40"
+ },
+ "WATTBA_Diamonds_Dancing": {
+  "grupo": "Metro Boomin",
+  "disco": "What a Time to Be Alive",
+  "tema": "Diamonds Dancing",
+  "productores": "Metro Boomin; Allen Ritter; Frank Dukes"
+ },
+ "WATTBA_Digital_Dash": {
+  "grupo": "Metro + Southside",
+  "disco": "What a Time to Be Alive",
+  "tema": "Digital Dash",
+  "productores": "Metro Boomin; Southside"
+ },
+ "WATTBA_Scholarships": {
+  "grupo": "Metro Boomin",
+  "disco": "What a Time to Be Alive",
+  "tema": "Scholarships",
+  "productores": "Metro Boomin"
+ },
+ "WATTBA_Plastic_Bag": {
+  "grupo": "Otro productor (trap)",
+  "disco": "What a Time to Be Alive",
+  "tema": "Plastic Bag",
+  "productores": "Neenyo"
+ },
+ "WATTBA_Live_From_The_Gutter": {
+  "grupo": "Metro + Southside",
+  "disco": "What a Time to Be Alive",
+  "tema": "Live From The Gutter",
+  "productores": "Metro Boomin; Southside; Boi-1da"
+ },
+ "WATTBA_Jersey": {
+  "grupo": "Metro + Southside",
+  "disco": "What a Time to Be Alive",
+  "tema": "Jersey",
+  "productores": "Metro Boomin; Southside"
+ },
+ "WATTBA_I_m_The_Plug": {
+  "grupo": "Metro + Southside",
+  "disco": "What a Time to Be Alive",
+  "tema": "I'm The Plug",
+  "productores": "Metro Boomin; Southside"
+ },
+ "WATTBA_Big_Rings": {
+  "grupo": "Metro Boomin",
+  "disco": "What a Time to Be Alive",
+  "tema": "Big Rings",
+  "productores": "Metro Boomin"
+ },
+ "EVOL_Xanny_Family": {
+  "grupo": "Metro + Southside",
+  "disco": "EVOL",
+  "tema": "Xanny Family",
+  "productores": "Metro Boomin; Southside"
+ }
+}
