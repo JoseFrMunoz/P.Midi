@@ -5,6 +5,8 @@
 //   pmidi-cli --estilo trap --productor metro_boomin --tonica C --escala auto \
 //             --bpm 140 --variedad 50 --semilla 7 --salida salida/
 
+#include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -40,6 +42,7 @@ void ayuda() {
         "  --humanizar N        0–200 % del valor del perfil (por defecto 100)\n"
         "  --semilla N          misma semilla = mismo resultado\n"
         "  --historial RUTA     archivo de historial (lo lee y lo amplía)\n"
+        "  --lote N             hace la media del informe sobre N generaciones\n"
         "  --salida DIR         carpeta donde guardar los .mid y el informe (por defecto salida/)\n";
 }
 
@@ -118,6 +121,7 @@ int main(int argc, char** argv) {
 
         const Generador gen(reglas);
         const Resultado res = gen.generar(p, conHistorial ? &hist : nullptr);
+        const int lote = a.count("lote") ? std::max(1, std::stoi(a["lote"])) : 1;
         if (conHistorial) hist.guardar(a["historial"]);
 
         fs::create_directories(a["salida"]);
@@ -152,26 +156,37 @@ int main(int argc, char** argv) {
                 throw std::runtime_error("No se pudo escribir " + nombre);
         }
 
+        // Con --lote N, la media se hace sobre N generaciones (semillas seguidas, tonalidad al azar).
+        for (int g = 1; g < lote; ++g) {
+            Peticion q = p;
+            q.semilla = p.semilla + static_cast<uint64_t>(g);
+            q.tonica = static_cast<int>((p.tonica + g * 7) % 12);
+            for (const auto& m : gen.generar(q).opciones) ms.push_back(medir(m, reglas));
+        }
+        if (lote > 1) inf << "\nMedia sobre " << lote << " generaciones (" << ms.size() << " melodías).\n";
+
         // Comparación media con el perfil.
         const Perfil& P = res.perfil;
+        const double nm = static_cast<double>(ms.size());
         Metricas media;
         std::map<std::string, double> grados, interv;
+        double rangoMedio = 0, registroMedio = 0;
         for (const auto& x : ms) {
-            media.notasPorCompas += x.notasPorCompas / ms.size();
-            media.pctAcorde += x.pctAcorde / ms.size();
-            media.pctRafaga += x.pctRafaga / ms.size();
-            media.rango += x.rango;
-            media.registroMediana += x.registroMediana;
-            for (const auto& [k, v] : x.grados) grados[k] += v / ms.size();
-            for (const auto& [k, v] : x.intervalos) interv[k] += v / ms.size();
+            media.notasPorCompas += x.notasPorCompas / nm;
+            media.pctAcorde += x.pctAcorde / nm;
+            media.pctRafaga += x.pctRafaga / nm;
+            rangoMedio += x.rango / nm;
+            registroMedio += x.registroMediana / nm;
+            for (const auto& [k, v] : x.grados) grados[k] += v / nm;
+            for (const auto& [k, v] : x.intervalos) interv[k] += v / nm;
         }
         inf << "\n## Media de las 5 frente al perfil\n\n| Cifra | P.Midi | Perfil |\n|---|---|---|\n";
         inf << "| Notas de esqueleto por compás | " << f1(media.notasPorCompas) << " | " << P.npc_def << " (" << P.npc_min
             << "–" << P.npc_max << ") |\n";
         inf << "| % notas del acorde | " << f1(media.pctAcorde) << " | " << f1(P.notas_acorde_pct) << " |\n";
         inf << "| % notas con ráfaga | " << f1(media.pctRafaga) << " | " << f1(100 * P.rafaga.prob) << " |\n";
-        inf << "| Rango (semitonos) | " << f1(media.rango / 5.0) << " | " << P.registro_rango << " |\n";
-        inf << "| Registro (mediana) | " << nombreNotaFL(media.registroMediana / 5) << " | " << nombreNotaFL(P.registro_centro) << " |\n";
+        inf << "| Rango (semitonos) | " << f1(rangoMedio) << " | " << P.registro_rango << " |\n";
+        inf << "| Registro (mediana) | " << nombreNotaFL(static_cast<int>(std::lround(registroMedio))) << " | " << nombreNotaFL(P.registro_centro) << " |\n";
 
         inf << "\n**Grados (% de notas del esqueleto)**\n\n| Grado | P.Midi | Perfil |\n|---|---|---|\n";
         for (const auto& [k, v] : grados) {

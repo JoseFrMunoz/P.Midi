@@ -49,6 +49,9 @@ Mods modsCaracter(const std::string& c, double fuerza) {
     return m;
 }
 
+constexpr double kCompensaRepeticion = 0.5;  // perfiles medidos (la transición ya cuenta la repetición)
+constexpr double kCompensaPlantilla = 0.45;  // perfiles sin medir (el ancla del acorde favorece repetir)
+
 int fdiv(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
 int fmod(int a, int b) { return ((a % b) + b) % b; }
 
@@ -191,7 +194,7 @@ void Constructor::prepararRegistro() {
         hi_ = lo_ + P_.registro_rango;
         centro_ = P_.registro_centro;
     }
-    sigma_ = std::max(3.0, (hi_ - lo_) / 2.6);
+    sigma_ = std::max(3.0, (hi_ - lo_) / 2.0);
     idxLo_ = fdiv(lo_ - pet_.tonica, 12) * n_ - n_;
     while (midiDe(idxLo_) < lo_) ++idxLo_;
     idxHi_ = idxLo_;
@@ -223,7 +226,8 @@ double Constructor::pesoIntervalo(int d) const {
     const auto it = P_.intervalos.find(k);
     double w = it == P_.intervalos.end() ? 0.002 : std::max(0.002, it->second);
     const int a = std::abs(d);
-    if (a == 0) w *= m_.rep;
+    // La repetición ya pesa en la transición entre grados: se compensa para no contarla dos veces.
+    if (a == 0) w *= m_.rep * (P_.transiciones.empty() ? kCompensaPlantilla : kCompensaRepeticion);
     else if (a <= 2) w *= m_.paso;
     else if (a <= 4) w *= m_.tercera;
     else if (a == 5 || a == 7) w *= m_.salto;
@@ -236,8 +240,9 @@ int Constructor::elegirNota(const NotaE* prev, int pos, Rol rol, bool permitirCo
     const bool fuerte = pos % 4 == 0;
     const double objetivo = std::clamp(P_.notas_acorde_pct / 100.0, 0.3, 0.95);
     // Más empuje hacia el acorde cuanto más alto es el objetivo del perfil.
-    const double kF = (1.0 + 4.0 * objetivo) * m_.acorde;
-    const double kD = (1.0 + 1.5 * objetivo) * std::sqrt(m_.acorde);
+    // Calibrado con --lote frente a las cifras del perfil.
+    const double kF = (1.0 + 4.0 * objetivo * objetivo) * m_.acorde;
+    const double kD = (1.0 + 0.4 * objetivo) * std::sqrt(m_.acorde);
     const int prevMidi = prev ? midiDe(prev->idx, prev->alt) : 0;
 
     std::vector<double> w;
@@ -282,7 +287,7 @@ int Constructor::elegirNota(const NotaE* prev, int pos, Rol rol, bool permitirCo
 // ============================================================ ritmo
 
 int Constructor::objetivoDensidad() {
-    double base = P_.npc_def * m_.densidad;
+    double base = P_.npc_def * m_.densidad + 0.4;
     if (rng_.prob(0.35)) base += rng_.prob(0.5) ? 1 : -1;
     return std::clamp(static_cast<int>(std::lround(base)), std::max(1, P_.npc_min), P_.npc_max + 1);
 }
@@ -692,7 +697,8 @@ std::vector<Nota> Constructor::aTicks(const std::vector<NotaE>& v) {
     // Ráfagas: repeticiones rápidas de la misma nota.
     std::vector<NT> conRaf;
     for (const auto& x : t) {
-        const double p = P_.rafaga.prob * m_.rafaga;
+        // Solo pueden llevar ráfaga las notas de al menos una corchea: se compensa la probabilidad.
+        const double p = P_.rafaga.prob * m_.rafaga * 1.6;
         if (x.tipoAdorno == 0 && x.n.duracion >= 2 * kSemicorchea && !P_.rafaga.largo.empty() && rng_.prob(p)) {
             int n = rng_.elegir(P_.rafaga.largo);
             const int sep = rng_.prob(P_.rafaga.ioi1) ? kSemicorchea : 2 * kSemicorchea;

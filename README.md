@@ -2,7 +2,7 @@
 
 Plugin para FL Studio que genera **melodías MIDI desde cero** según estilo, productor, tonalidad, escala y octavas. El tempo se lee del proyecto.
 
-> **Estado:** fases 1 a 4 cerradas: planteamiento, aspecto visual, estudio con el análisis de 108 temas y prompt de desarrollo (1 dic. 2026). Tecnología: VST3 con JUCE (C++). Aún no hay código.
+> **Estado:** fases 1 a 4 cerradas: planteamiento, aspecto visual, estudio con el análisis de 108 temas y prompt de desarrollo (1 dic. 2026). Tecnología: VST3 con JUCE (C++). **Parte 1 del desarrollo (motor) hecha, pendiente del visto bueno de P.P.**
 
 ![Ventana principal](docs/diseno/capturas/main.png)
 
@@ -57,8 +57,26 @@ analisis/                       Código Python del análisis
 docs/diseno/                    Especificación visual, capturas y fuente del boceto
 referencias/estilos/<estilo>/   Temas, MIDIs o loops de referencia por estilo
 referencias/productores/<prod>/ Unos 10 temas de referencia por productor
-src/                            Código (cuando empiece el desarrollo)
+reglas/pmidi_reglas.json        Reglas que lee el motor (se genera con herramientas/compilar_reglas.py)
+src/motor/                      Motor generador (C++ sin JUCE)
+src/cli/                        pmidi-cli: genera las 5 opciones como .mid sin FL
+pruebas/                        Pruebas del motor y MIDIs de escucha (pruebas/escucha/)
+herramientas/                   Scripts: compilar reglas, generar la escucha
+third_party/                    nlohmann/json (MIT)
 ```
+
+## Probar el motor (sin FL)
+
+Hace falta CMake y un compilador de C++20.
+
+```
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+build/pmidi-cli --estilo trap --productor metro_boomin --tonica C --bpm 140 --semilla 7 --salida salida/
+build/pmidi_pruebas
+```
+
+`pmidi-cli --ayuda` lista todas las opciones. Con `--lote 200` el informe hace la media de 200 generaciones.
 
 ## Hoja de ruta
 

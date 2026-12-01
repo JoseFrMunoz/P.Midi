@@ -73,4 +73,4 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - [x] Lista de temas de referencia (109 temas de Drive) y análisis de 108.
 - [x] Decidir la tecnología del plugin.
 - [x] Prompt para Claude Code (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
-- [ ] Desarrollo por partes.
+- [ ] Desarrollo por partes. Parte 1 (motor) hecha el 1 dic. 2026, pendiente del visto bueno de P.P. tras escuchar `pruebas/escucha/parte1/`.
