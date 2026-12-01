@@ -57,9 +57,17 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - Metro vs Southside: tendencias, no reglas firmes.
 - Las reglas van en un archivo de datos (JSON) aparte, para retocarlas sin tocar el código.
 
+## Tecnología (decidida el 1 dic. 2026)
+
+- Plugin **VST3** de instrumento, hecho con **JUCE 8 en C++**. Windows primero.
+- Interfaz con componentes nativos de JUCE (sin WebView).
+- Motor generador como biblioteca aparte, con un programa de línea de órdenes para probarlo sin FL.
+- Detalle y partes del desarrollo en `docs/prompt-desarrollo.md`.
+
 ## Pendiente
 
 - [x] Estudio exhaustivo de estilos y productores leyendo las páginas completas.
 - [x] Lista de temas de referencia (109 temas de Drive) y análisis de 108.
-- [ ] Decidir la tecnología del plugin.
-- [ ] Prompt para Claude Code.
+- [x] Decidir la tecnología del plugin.
+- [x] Prompt para Claude Code (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
+- [ ] Desarrollo por partes.

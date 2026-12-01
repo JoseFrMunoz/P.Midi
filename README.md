@@ -2,7 +2,7 @@
 
 Plugin para FL Studio que genera **melodías MIDI desde cero** según estilo, productor, tonalidad, escala y octavas. El tempo se lee del proyecto.
 
-> **Estado:** fases 1 a 3 cerradas: planteamiento, aspecto visual y estudio con el análisis de 108 temas (1 dic. 2026). Falta el prompt para Claude Code. Aún no hay código.
+> **Estado:** fases 1 a 4 cerradas: planteamiento, aspecto visual, estudio con el análisis de 108 temas y prompt de desarrollo (1 dic. 2026). Tecnología: VST3 con JUCE (C++). Aún no hay código.
 
 ![Ventana principal](docs/diseno/capturas/main.png)
 
@@ -50,6 +50,7 @@ Todo el detalle está en [docs/diseno](docs/diseno/README.md).
 ```
 CLAUDE.md                       Instrucciones para Claude Code
 docs/decisiones.md              Todas las decisiones tomadas
+docs/prompt-desarrollo.md       Prompt de desarrollo: tecnología, motor y partes
 docs/estudio/                   Estudio de los 8 estilos y de los productores (Markdown y Word) y notas de investigación
 docs/analisis/                  Análisis de 108 temas: reglas en JSON, validación y datos por tema
 analisis/                       Código Python del análisis
@@ -64,5 +65,5 @@ src/                            Código (cuando empiece el desarrollo)
 1. ✅ Planteamiento
 2. ✅ Aspecto visual (boceto v2)
 3. ✅ Estudio exhaustivo de estilos y productores con las referencias de P.P. (108 temas analizados)
-4. ⬜ Prompt para Claude Code
+4. ✅ Prompt para Claude Code ([docs/prompt-desarrollo.md](docs/prompt-desarrollo.md))
 5. ⬜ Desarrollo por partes; cada parte se prueba y P.P. da el visto bueno antes de seguir
