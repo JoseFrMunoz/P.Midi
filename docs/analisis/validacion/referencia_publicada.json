@@ -1,0 +1,60 @@
+{
+ "_fuente": "songbpm.com (datos de Spotify: tónica sin modo; BPM); Hooktheory/Medium para Mask Off y Low Life",
+ "FUT_Mask_Off": {
+  "bpm": 150,
+  "tonica": "D",
+  "tonalidad_ref": "D minor",
+  "progresion_ref": "i-VI-v-i (Medium, Weekly Billboard Theory)"
+ },
+ "EVOL_Low_Life": {
+  "bpm": 144,
+  "tonica": "G#",
+  "tonalidad_ref": "C minor (Hooktheory)"
+ },
+ "WATTBA_Jumpman": {
+  "bpm": 142,
+  "tonica": "C#",
+  "otra_fuente": "Ab minor 71 BPM (audiokeychain)"
+ },
+ "SM_No_Heart": {
+  "bpm": 140,
+  "tonica": "E",
+  "otra_fuente": "AcousticBrainz: A minor 140 (algorítmico)"
+ },
+ "WATTBA_Digital_Dash": {
+  "bpm": 140,
+  "tonica": "D",
+  "otra_fuente": "C minor 140 BPM (audiokeychain)"
+ },
+ "FUT_Draco": {
+  "bpm": 130,
+  "tonica": "G#",
+  "otra_fuente": "sfrbeats: G# sin modo, 130 BPM (= bVI de Do menor)"
+ },
+ "DS2_Stick_Talk": {
+  "bpm": 160,
+  "tonica": "G"
+ },
+ "DS2_Where_Ya_At": {
+  "bpm": 162,
+  "tonica": "C#"
+ },
+ "FUT_Poppin_Tags": {
+  "bpm": 147,
+  "tonica": "D"
+ },
+ "DS2_Thought_It_Was_a_Drought": {
+  "bpm": 125,
+  "tonica": "A",
+  "otra_fuente": "AcousticBrainz: A# major 66% (= bVI de Re menor)"
+ },
+ "SM_Bad_Guy": {
+  "bpm": 147,
+  "tonica": "C#",
+  "otra_fuente": "AcousticBrainz: A# minor 98 BPM (algorítmico)"
+ },
+ "FUT_Scrape": {
+  "bpm": 126,
+  "tonica": "D"
+ }
+}

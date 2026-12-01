@@ -4,13 +4,14 @@ Plugin para FL Studio que genera melodías MIDI desde cero. Lee primero:
 
 1. `README.md`: resumen del plugin.
 2. `docs/decisiones.md`: decisiones cerradas. No se cambian sin preguntar a P.P.
-3. `docs/estudio/estudio-de-estilos.md`: perfiles de reglas por estilo y productor (tempo, swing, escalas, armonía interna, melodía, densidad, rangos, velocity) y reglas para no repetir.
-4. `docs/diseno/README.md` y `docs/diseno/capturas/`: cómo se ve la interfaz.
+3. `docs/estudio/estudio-de-estilos.md`: perfiles de reglas por estilo y productor (tempo, swing, escalas, armonía interna, melodía, densidad, rangos, velocity), reglas para P.Midi y reglas para no repetir.
+4. `docs/analisis/README.md` y `docs/analisis/reglas/*.json`: probabilidades medidas en 108 temas (trap, Metro, Southside). El generador las lee como datos.
+5. `docs/diseno/README.md` y `docs/diseno/capturas/`: cómo se ve la interfaz.
 
 ## Cómo trabajar
 
 - Idioma: español. Frases cortas y directas.
-- Se trabaja por fases. Fase 1 (planteamiento) y fase 2 (aspecto visual) están hechas. Falta el estudio con referencias (fase 3) y el prompt de desarrollo.
+- Se trabaja por fases. Fases 1 (planteamiento), 2 (aspecto visual) y 3 (estudio y análisis de 108 temas) están hechas. Falta el prompt de desarrollo.
 - El desarrollo se divide en partes. Al terminar cada parte, se prueba y **P.P. da el visto bueno antes de pasar a la siguiente**. No encadenes partes sin ese visto bueno.
 - Lo que sea suposición o invención tuya, márcalo como **[REVISAR]**.
 - Tecnología del plugin (formato y framework): **por decidir**. Proponla con pros y contras antes de escribir código; no la des por hecha.

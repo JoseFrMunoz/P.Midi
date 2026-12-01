@@ -1,0 +1,139 @@
+{
+ "FUT_Mask_Off": {
+  "bpm_detectado": 150.0,
+  "bpm_ref": 150,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "D minor",
+  "tonica_ref": "D",
+  "relacion_tonica": "igual",
+  "otra_ref": "D minor",
+  "acuerdo_votos": 60.0
+ },
+ "EVOL_Low_Life": {
+  "bpm_detectado": 142.9,
+  "bpm_ref": 144,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "D# major",
+  "tonica_ref": "G#",
+  "relacion_tonica": "quinta",
+  "otra_ref": "C minor (Hooktheory)",
+  "acuerdo_votos": 20.0
+ },
+ "WATTBA_Jumpman": {
+  "bpm_detectado": 142.9,
+  "bpm_ref": 142,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "C# minor",
+  "tonica_ref": "C#",
+  "relacion_tonica": "igual",
+  "otra_ref": "Ab minor 71 BPM (audiokeychain)",
+  "acuerdo_votos": 40.0
+ },
+ "SM_No_Heart": {
+  "bpm_detectado": 139.5,
+  "bpm_ref": 140,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "A minor",
+  "tonica_ref": "E",
+  "relacion_tonica": "quinta",
+  "otra_ref": null,
+  "acuerdo_votos": 50.0
+ },
+ "WATTBA_Digital_Dash": {
+  "bpm_detectado": 139.5,
+  "bpm_ref": 140,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "C minor",
+  "tonica_ref": "D",
+  "relacion_tonica": "distinta",
+  "otra_ref": "C minor 140 BPM (audiokeychain)",
+  "acuerdo_votos": 100.0
+ },
+ "FUT_Draco": {
+  "bpm_detectado": 130.4,
+  "bpm_ref": 130,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "C minor",
+  "tonica_ref": "G#",
+  "relacion_tonica": "distinta",
+  "otra_ref": "sfrbeats: G# sin modo, 130 BPM (= bVI de Do menor)",
+  "acuerdo_votos": 80.0
+ },
+ "DS2_Stick_Talk": {
+  "bpm_detectado": 160.0,
+  "bpm_ref": 160,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "G minor",
+  "tonica_ref": "G",
+  "relacion_tonica": "igual",
+  "otra_ref": null,
+  "acuerdo_votos": 90.0
+ },
+ "DS2_Where_Ya_At": {
+  "bpm_detectado": 162.2,
+  "bpm_ref": 162,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "C# minor",
+  "tonica_ref": "C#",
+  "relacion_tonica": "igual",
+  "otra_ref": null,
+  "acuerdo_votos": 80.0
+ },
+ "FUT_Poppin_Tags": {
+  "bpm_detectado": 146.3,
+  "bpm_ref": 147,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "D minor",
+  "tonica_ref": "D",
+  "relacion_tonica": "igual",
+  "otra_ref": null,
+  "acuerdo_votos": 50.0
+ },
+ "DS2_Thought_It_Was_a_Drought": {
+  "bpm_detectado": 125.0,
+  "bpm_ref": 125,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "D minor",
+  "tonica_ref": "A",
+  "relacion_tonica": "quinta",
+  "otra_ref": null,
+  "acuerdo_votos": 70.0
+ },
+ "SM_Bad_Guy": {
+  "bpm_detectado": 146.3,
+  "bpm_ref": 147,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "G# major",
+  "tonica_ref": "C#",
+  "relacion_tonica": "quinta",
+  "otra_ref": null,
+  "acuerdo_votos": 90.0
+ },
+ "FUT_Scrape": {
+  "bpm_detectado": 125.0,
+  "bpm_ref": 126,
+  "bpm_exacto": true,
+  "bpm_ok_salvo_doble_mitad": true,
+  "tonalidad_detectada": "F# minor",
+  "tonica_ref": "D",
+  "relacion_tonica": "distinta",
+  "otra_ref": null,
+  "acuerdo_votos": 100.0
+ },
+ "_resumen": {
+  "n": 12,
+  "bpm_exacto_pct": 100,
+  "tonica_igual_o_relativa_pct": 42
+ }
+}
