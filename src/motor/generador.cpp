@@ -1,0 +1,968 @@
+#include "generador.h"
+
+#include <algorithm>
+#include <cmath>
+#include <map>
+#include <optional>
+#include <stdexcept>
+
+#include "aleatorio.h"
+#include "teoria.h"
+
+namespace pmidi {
+
+namespace {
+
+// ============================================================ tipos internos
+
+// Nota del esqueleto, en semicorcheas y en índice de escala (así se transpone por grados).
+struct NotaE {
+    int pos = 0;   // semicorchea absoluta (0..127)
+    int dur = 1;   // semicorcheas
+    int idx = 0;   // índice de escala (idx / n = octava)
+    int alt = 0;   // alteración cromática (notas de color)
+    bool fin = false;  // final de frase
+};
+
+// Cómo empuja cada carácter los parámetros.
+struct Mods {
+    double densidad = 1, rafaga = 1, acorde = 1, legato = 1, adornos = 1;
+    double paso = 1, rep = 1, tercera = 1, salto = 1, octava = 1, ioiCorto = 1;
+    bool pregunta = false;
+};
+
+Mods modsCaracter(const std::string& c, double fuerza) {
+    Mods m;
+    auto f = [&](double v) { return std::pow(v, fuerza); };
+    if (c == "Cantable") {
+        m.paso = f(2.0); m.salto = f(0.6); m.octava = f(0.5); m.densidad = f(0.82);
+        m.rafaga = f(0.4); m.adornos = f(1.5); m.legato = f(1.1); m.rep = f(0.8);
+    } else if (c == "Rítmica") {
+        m.densidad = f(1.3); m.rafaga = f(2.2); m.rep = f(1.5); m.ioiCorto = f(1.6); m.legato = f(0.8);
+    } else if (c == "Con saltos") {
+        m.salto = f(2.5); m.octava = f(2.5); m.tercera = f(1.3); m.paso = f(0.6); m.rep = f(0.7);
+    } else if (c == "Arpegio") {
+        m.acorde = f(3.0); m.tercera = f(2.0); m.salto = f(1.6); m.rep = f(0.35); m.paso = f(0.5);
+    } else if (c == "Pregunta-resp.") {
+        m.pregunta = true;
+    }
+    return m;
+}
+
+int fdiv(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
+int fmod(int a, int b) { return ((a % b) + b) % b; }
+
+double valor(const std::map<std::string, double>& m, const std::string& k, double def) {
+    const auto it = m.find(k);
+    return it == m.end() ? def : it->second;
+}
+
+enum class Rol { normal, inicio, fin, finPregunta, finRespuesta };
+
+// Lo que comparten las opciones según la variedad.
+struct Motivo {
+    std::vector<int> ritmo;   // semicorcheas dentro del compás
+    std::vector<int> deltas;  // índices de escala relativos a la primera nota de la célula
+    int idx0 = 0;             // primera nota (índice de escala)
+    int k = 3;                // notas de la célula (2–4)
+};
+
+struct Decisiones {
+    std::string escala;
+    int progresion = 0;
+    int bucle = 2;
+    std::vector<std::string> forma;
+    std::optional<Motivo> motivo;
+    int extension = 0;
+};
+
+// ============================================================ contexto de una opción
+
+class Constructor {
+public:
+    Constructor(const Reglas& R, const Perfil& P, const Peticion& pet, const Decisiones& d, const Mods& m,
+                Aleatorio& rng)
+        : R_(R), P_(P), E_(R.escala(d.escala)), pet_(pet), d_(d), m_(m), rng_(rng) {
+        n_ = static_cast<int>(E_.notas.size());
+        prepararAcordes();
+        prepararRegistro();
+    }
+
+    Melodia construir();
+    const Motivo& motivo() const { return motivoUsado_; }
+
+private:
+    // ---------------------------------------------------------------- utilidades
+    int midiDe(int idx, int alt = 0) const {
+        return pet_.tonica + 12 * fdiv(idx, n_) + E_.notas[static_cast<size_t>(fmod(idx, n_))] + alt;
+    }
+    const std::string& pasoDe(int idx) const { return E_.pasos[static_cast<size_t>(fmod(idx, n_))]; }
+
+    const Acorde& acordeEn(int pos) const {
+        const auto& c = acordes_[static_cast<size_t>(std::clamp(pos / 16, 0, kCompases - 1))];
+        return (c.size() > 1 && pos % 16 >= 8) ? c[1] : c[0];
+    }
+    bool delAcorde(int midi, int pos) const {
+        const int pc = fmod(midi - pet_.tonica, 12);
+        for (int c : acordeEn(pos).clases())
+            if (c == pc) return true;
+        return false;
+    }
+
+    void prepararAcordes();
+    void prepararRegistro();
+
+    // ---------------------------------------------------------------- elección de nota
+    struct Cand {
+        int idx, alt, midi;
+        std::string color;  // vacío si es nota de la escala
+    };
+    std::vector<Cand> candidatos() const;
+    double pesoIntervalo(int d) const;
+    int elegirNota(const NotaE* prev, int pos, Rol rol, bool permitirColor, int* altOut);
+
+    // ---------------------------------------------------------------- ritmo
+    std::vector<int> ritmoCompas(int objetivo);
+    std::vector<int> variarRitmo(const std::vector<int>& r, double prob);
+    int objetivoDensidad();
+
+    // ---------------------------------------------------------------- forma
+    Motivo crearMotivo();
+    std::vector<NotaE> construirFrase(int compasInicio, int L, const Motivo& mot, bool esB);
+    void adaptarAcordes(std::vector<NotaE>& v);
+    void variar(std::vector<NotaE>& v, int intensidad, int compasInicio, int L);
+    void cadencia(std::vector<NotaE>& v, Rol rol, bool respira);
+    void ajustarRegistro(std::vector<NotaE>& v) const;
+
+    // ---------------------------------------------------------------- interpretación
+    void duraciones(std::vector<NotaE>& v) const;
+    std::vector<Nota> aTicks(const std::vector<NotaE>& v);
+
+    const Reglas& R_;
+    const Perfil& P_;
+    const Escala& E_;
+    const Peticion& pet_;
+    const Decisiones& d_;
+    const Mods& m_;
+    Aleatorio& rng_;
+    int n_ = 7;
+
+    std::vector<std::vector<Acorde>> acordes_;  // por compás (1 o 2 acordes)
+    std::vector<std::string> simbolos_;
+    int lo_ = 60, hi_ = 79, idxLo_ = 0, idxHi_ = 0;
+    double centro_ = 69, sigma_ = 7;
+    Motivo motivoUsado_;
+};
+
+void Constructor::prepararAcordes() {
+    const auto& prog = P_.progresiones.at(static_cast<size_t>(d_.progresion));
+    bool comoEscrito;
+    if (!prog.escalas.empty()) {
+        comoEscrito = std::find(prog.escalas.begin(), prog.escalas.end(), d_.escala) != prog.escalas.end();
+    } else {
+        const bool progMenor = leerAcorde(prog.acordes.front()).menor;
+        comoEscrito = progMenor == R_.esFamiliaMenor(d_.escala);
+    }
+    const size_t L = prog.acordes.size();
+    for (int c = 0; c < kCompases; ++c) {
+        const std::string& sim = prog.acordes[static_cast<size_t>(c) % L];
+        simbolos_.push_back(sim);
+        std::vector<Acorde> v;
+        size_t ini = 0;
+        while (ini < sim.size()) {
+            size_t fin = sim.find(' ', ini);
+            if (fin == std::string::npos) fin = sim.size();
+            if (fin > ini) v.push_back(adaptarAcorde(leerAcorde(sim.substr(ini, fin - ini)), E_, comoEscrito, d_.extension));
+            ini = fin + 1;
+        }
+        if (v.empty()) v.push_back(leerAcorde("i"));
+        acordes_.push_back(v);
+    }
+}
+
+void Constructor::prepararRegistro() {
+    if (pet_.nota_min >= 0 && pet_.nota_max > pet_.nota_min) {
+        lo_ = pet_.nota_min;
+        hi_ = pet_.nota_max;
+        centro_ = std::clamp<double>(P_.registro_centro, lo_ + 3, hi_ - 3);
+        if (hi_ - lo_ < 7) centro_ = 0.5 * (lo_ + hi_);
+    } else {
+        lo_ = P_.registro_centro - P_.registro_rango / 2;
+        hi_ = lo_ + P_.registro_rango;
+        centro_ = P_.registro_centro;
+    }
+    sigma_ = std::max(3.0, (hi_ - lo_) / 2.6);
+    idxLo_ = fdiv(lo_ - pet_.tonica, 12) * n_ - n_;
+    while (midiDe(idxLo_) < lo_) ++idxLo_;
+    idxHi_ = idxLo_;
+    while (midiDe(idxHi_ + 1) <= hi_) ++idxHi_;
+    if (idxHi_ <= idxLo_) idxHi_ = idxLo_ + n_;  // rango demasiado estrecho: al menos una octava
+}
+
+// ============================================================ elección de nota
+
+std::vector<Constructor::Cand> Constructor::candidatos() const {
+    std::vector<Cand> c;
+    for (int i = idxLo_; i <= idxHi_; ++i) c.push_back({i, 0, midiDe(i), ""});
+    for (const auto& [grado, peso] : P_.colores) {
+        if (peso <= 0) continue;
+        const int st = semitonosDeGrado(grado);
+        if (st < 0) continue;
+        if (std::find(E_.notas.begin(), E_.notas.end(), st) != E_.notas.end()) continue;  // ya está en la escala
+        for (int i = idxLo_; i <= idxHi_; ++i) {
+            const int m = midiDe(i);
+            if (fmod(m + 1 - pet_.tonica, 12) == st) c.push_back({i, 1, m + 1, grado});
+            else if (fmod(m - 1 - pet_.tonica, 12) == st && m - 1 >= lo_) c.push_back({i, -1, m - 1, grado});
+        }
+    }
+    return c;
+}
+
+double Constructor::pesoIntervalo(int d) const {
+    const int k = std::clamp(d, -13, 13);
+    const auto it = P_.intervalos.find(k);
+    double w = it == P_.intervalos.end() ? 0.002 : std::max(0.002, it->second);
+    const int a = std::abs(d);
+    if (a == 0) w *= m_.rep;
+    else if (a <= 2) w *= m_.paso;
+    else if (a <= 4) w *= m_.tercera;
+    else if (a == 5 || a == 7) w *= m_.salto;
+    else if (a >= 12) w *= m_.octava;
+    return w;
+}
+
+int Constructor::elegirNota(const NotaE* prev, int pos, Rol rol, bool permitirColor, int* altOut) {
+    const auto cands = candidatos();
+    const bool fuerte = pos % 4 == 0;
+    const double objetivo = std::clamp(P_.notas_acorde_pct / 100.0, 0.3, 0.95);
+    // Más empuje hacia el acorde cuanto más alto es el objetivo del perfil.
+    const double kF = (1.0 + 4.0 * objetivo) * m_.acorde;
+    const double kD = (1.0 + 1.5 * objetivo) * std::sqrt(m_.acorde);
+    const int prevMidi = prev ? midiDe(prev->idx, prev->alt) : 0;
+
+    std::vector<double> w;
+    w.reserve(cands.size());
+    for (const auto& c : cands) {
+        if (!c.color.empty() && !permitirColor) {
+            w.push_back(0);
+            continue;
+        }
+        const std::string& paso = pasoDe(c.idx);
+        double b;
+        if (!c.color.empty()) {
+            b = valor(P_.colores, c.color, 0) * 0.6;
+        } else if (rol == Rol::inicio || !prev) {
+            b = valor(P_.inicio_frase, paso, valor(P_.grados, paso, 0.03));
+        } else if (!P_.transiciones.empty() && prev->alt == 0) {
+            const auto it = P_.transiciones.find(pasoDe(prev->idx));
+            const double t = it == P_.transiciones.end() ? valor(P_.grados, paso, 0.03) : valor(it->second, paso, 0.01);
+            b = std::pow(std::max(t, 0.005), 0.6);
+        } else {
+            b = valor(P_.grados, paso, 0.03);
+        }
+        if (rol == Rol::fin || rol == Rol::finPregunta || rol == Rol::finRespuesta) {
+            const double g = std::max(0.01, valor(P_.grados, paso, 0.03));
+            b *= std::clamp(valor(P_.fin_frase, paso, g) / g, 0.3, 3.0);
+            if (c.color.size()) b *= 0.2;
+            if (rol == Rol::finPregunta) b *= paso == "1" ? 0.15 : (paso == "2" || paso == "4" || paso == "5") ? 1.8 : 1.0;
+            if (rol == Rol::finRespuesta) b *= paso == "1" ? 5.0 : 0.6;
+        }
+        if (prev) b *= pesoIntervalo(c.midi - prevMidi);
+        if (delAcorde(c.midi, pos)) b *= fuerte ? kF : kD;
+        const double z = (c.midi - centro_) / sigma_;
+        b *= std::exp(-0.5 * z * z);
+        w.push_back(b);
+    }
+    int i = rng_.elegir(w);
+    if (i < 0) i = 0;
+    if (altOut) *altOut = cands[static_cast<size_t>(i)].alt;
+    return cands[static_cast<size_t>(i)].idx;
+}
+
+// ============================================================ ritmo
+
+int Constructor::objetivoDensidad() {
+    double base = P_.npc_def * m_.densidad;
+    if (rng_.prob(0.35)) base += rng_.prob(0.5) ? 1 : -1;
+    return std::clamp(static_cast<int>(std::lround(base)), std::max(1, P_.npc_min), P_.npc_max + 1);
+}
+
+std::vector<int> Constructor::ritmoCompas(int objetivo) {
+    if (P_.modo_ritmo == "chops") {
+        // Boom bap: «chops» de 1–3 notas seguidos de silencio.
+        std::vector<int> r;
+        const int nChops = objetivo <= 3 ? 2 : 3;
+        std::vector<int> inicios;
+        for (int intento = 0; intento < 20 && static_cast<int>(inicios.size()) < nChops; ++intento) {
+            std::vector<double> w;
+            for (int p = 0; p < 16; p += 2) {
+                bool libre = true;
+                for (int i : inicios) libre &= std::abs(i - p) >= 4;
+                w.push_back(libre ? P_.pos16[static_cast<size_t>(p)] : 0);
+            }
+            const int k = rng_.elegir(w);
+            if (k < 0) break;
+            inicios.push_back(2 * k);
+        }
+        std::sort(inicios.begin(), inicios.end());
+        for (size_t c = 0; c < inicios.size(); ++c) {
+            const int limite = c + 1 < inicios.size() ? inicios[c + 1] - 1 : 16;
+            const int largo = 1 + rng_.elegir({0.35, 0.4, 0.25});
+            const int sep = rng_.prob(0.5) ? 1 : 2;
+            for (int k = 0; k < largo; ++k) {
+                const int p = inicios[c] + k * sep;
+                if (p < limite) r.push_back(p);
+            }
+        }
+        if (r.empty()) r.push_back(0);
+        return r;
+    }
+
+    std::vector<int> mejor;
+    int mejorDif = 1000;
+    for (int intento = 0; intento < 40; ++intento) {
+        std::vector<int> r;
+        std::vector<double> w;
+        for (int k = 0; k < 8; ++k) w.push_back(P_.pos16[static_cast<size_t>(k)] * (k == 0 ? 2.5 : 1.0) * std::pow(0.7, k));
+        int p = rng_.elegir(w);
+        if (p < 0) p = 0;
+        r.push_back(p);
+        while (true) {
+            std::vector<int> salto;
+            std::vector<double> ws;
+            for (const auto& [ioi, peso] : P_.ioi) {
+                salto.push_back(ioi);
+                const int q = p + ioi;
+                double x = peso * (q < 16 ? P_.pos16[static_cast<size_t>(q)] * 2.0 : 1.0);
+                if (ioi <= 2) x *= m_.ioiCorto;
+                ws.push_back(x);
+            }
+            const int k = rng_.elegir(ws);
+            if (k < 0) break;
+            p += salto[static_cast<size_t>(k)];
+            if (p >= 16) break;
+            r.push_back(p);
+        }
+        const int dif = std::abs(static_cast<int>(r.size()) - objetivo);
+        if (dif < mejorDif) {
+            mejorDif = dif;
+            mejor = r;
+        }
+        if (dif == 0) break;
+    }
+    return mejor;
+}
+
+std::vector<int> Constructor::variarRitmo(const std::vector<int>& r, double prob) {
+    std::vector<int> v = r;
+    for (size_t i = 1; i < v.size(); ++i) {
+        if (!rng_.prob(prob)) continue;
+        const int d = rng_.prob(0.5) ? 1 : -1;
+        const int q = v[i] + d;
+        if (q > v[i - 1] && q < 16 && (i + 1 >= v.size() || q < v[i + 1])) v[i] = q;
+    }
+    if (rng_.prob(prob * 0.5) && v.size() > 2) v.erase(v.begin() + 1 + rng_.entero(static_cast<int>(v.size()) - 1));
+    if (rng_.prob(prob * 0.5)) {
+        const int q = 2 * rng_.entero(8);
+        if (std::find(v.begin(), v.end(), q) == v.end()) v.push_back(q);
+    }
+    std::sort(v.begin(), v.end());
+    v.erase(std::unique(v.begin(), v.end()), v.end());
+    return v;
+}
+
+// ============================================================ motivo y frases
+
+Motivo Constructor::crearMotivo() {
+    Motivo m;
+    m.ritmo = ritmoCompas(objetivoDensidad());
+    const int k = 2 + rng_.elegir({0.3, 0.4, 0.3});
+    m.k = std::max(1, std::min<int>(k, static_cast<int>(m.ritmo.size())));
+    NotaE prev;
+    for (int j = 0; j < m.k; ++j) {
+        const int pos = m.ritmo[static_cast<size_t>(j)];
+        const int idx = elegirNota(j == 0 ? nullptr : &prev, pos, j == 0 ? Rol::inicio : Rol::normal, false, nullptr);
+        if (j == 0) m.idx0 = idx;
+        m.deltas.push_back(idx - m.idx0);
+        prev = NotaE{pos, 1, idx, 0, false};
+    }
+    return m;
+}
+
+std::vector<NotaE> Constructor::construirFrase(int compasInicio, int L, const Motivo& mot, bool esB) {
+    std::vector<NotaE> out;
+    std::vector<int> deltas = mot.deltas;
+    std::vector<int> ritmoBase = mot.ritmo;
+    int idx0 = mot.idx0;
+    if (esB) {
+        // Respuesta: el mismo motivo transformado (inversión, secuencia o ritmo movido).
+        const int op = rng_.elegir({0.4, 0.4, 0.2});
+        if (op == 0) for (auto& d : deltas) d = -d;
+        else if (op == 1) idx0 += rng_.prob(0.5) ? 2 : -2;
+        else ritmoBase = variarRitmo(ritmoBase, 0.6);
+        if (op != 2) ritmoBase = variarRitmo(ritmoBase, 0.25);
+    }
+
+    std::optional<NotaE> prev;
+    for (int b = 0; b < L; ++b) {
+        const int compas = compasInicio + b;
+        std::vector<int> r = (b == 0 || L == 1) ? ritmoBase : variarRitmo(ritmoBase, 0.3);
+        if (P_.compas_par < 1 && compas % 2 == 1) {
+            std::vector<int> f;
+            for (size_t i = 0; i < r.size(); ++i)
+                if (i == 0 || rng_.prob(P_.compas_par)) f.push_back(r[i]);
+            r = f;
+        }
+        const int kk = std::min<int>(mot.k, static_cast<int>(r.size()));
+
+        // Ancla: la primera nota de la célula cae en una nota del acorde de este compás.
+        const int pos0 = compas * 16 + r[0];
+        int ancla = idx0;
+        if (b > 0 || esB || !delAcorde(midiDe(idx0), pos0)) {
+            std::vector<double> w;
+            for (int s = -4; s <= 4; ++s) {
+                const int i = idx0 + s;
+                double x = std::exp(-0.6 * std::abs(s));
+                x *= delAcorde(midiDe(i), pos0) ? 3.0 : 0.3;
+                if (b > 0 && s == 0) x *= 1.5;  // repetir tal cual también vale
+                w.push_back(x);
+            }
+            ancla = idx0 - 4 + std::max(0, rng_.elegir(w));
+        }
+        for (int j = 0; j < static_cast<int>(r.size()); ++j) {
+            NotaE nt;
+            nt.pos = compas * 16 + r[static_cast<size_t>(j)];
+            const bool ultima = b == L - 1 && j == static_cast<int>(r.size()) - 1;
+            if (j < kk) {
+                nt.idx = ancla + deltas[static_cast<size_t>(j)];
+            } else {
+                int alt = 0;
+                nt.idx = elegirNota(prev ? &*prev : nullptr, nt.pos, ultima ? Rol::fin : Rol::normal, true, &alt);
+                nt.alt = alt;
+            }
+            nt.fin = ultima;
+            out.push_back(nt);
+            prev = nt;
+        }
+    }
+    ajustarRegistro(out);
+    return out;
+}
+
+void Constructor::ajustarRegistro(std::vector<NotaE>& v) const {
+    // Pliega a la octava lo que se sale del rango (nunca se corta una nota).
+    for (auto& nt : v) {
+        while (nt.idx > idxHi_) nt.idx -= n_;
+        while (nt.idx < idxLo_) nt.idx += n_;
+        if (midiDe(nt.idx, nt.alt) > hi_ || midiDe(nt.idx, nt.alt) < lo_) nt.alt = 0;
+    }
+}
+
+void Constructor::adaptarAcordes(std::vector<NotaE>& v) {
+    for (auto& nt : v) {
+        if (nt.pos % 4 != 0 || delAcorde(midiDe(nt.idx, nt.alt), nt.pos) || !rng_.prob(0.75)) continue;
+        for (int d : {1, -1, 2, -2}) {
+            const int dd = rng_.prob(0.5) ? d : -d;
+            const int i = nt.idx + dd;
+            if (i >= idxLo_ && i <= idxHi_ && delAcorde(midiDe(i), nt.pos)) {
+                nt.idx = i;
+                nt.alt = 0;
+                break;
+            }
+        }
+    }
+}
+
+void Constructor::variar(std::vector<NotaE>& v, int intensidad, int compasInicio, int L) {
+    if (v.size() < 2) return;
+    const int fin = (compasInicio + L) * 16;
+    int ops = intensidad + (rng_.prob(0.3) ? 1 : 0);
+    bool primera = true;
+    while (ops-- > 0 && v.size() >= 2) {
+        // La primera variación siempre cambia el final (lo que más se oye).
+        const int op = primera ? 0 : rng_.elegir({2.0, 1.0, 1.0, 0.7, 0.7, 0.4 * m_.octava});
+        primera = false;
+        switch (op) {
+            case 0: {  // cambiar el final
+                const int j = std::min<int>(1 + rng_.entero(3), static_cast<int>(v.size()) - 1);
+                for (size_t i = v.size() - static_cast<size_t>(j); i < v.size(); ++i) {
+                    int alt = 0;
+                    const bool ult = i + 1 == v.size();
+                    v[i].idx = elegirNota(&v[i - 1], v[i].pos, ult ? Rol::fin : Rol::normal, true, &alt);
+                    v[i].alt = alt;
+                }
+                break;
+            }
+            case 1: {  // invertir un fragmento
+                if (v.size() < 3) break;
+                const size_t s = static_cast<size_t>(rng_.entero(static_cast<int>(v.size()) - 2));
+                for (size_t t = s + 1; t < std::min(v.size(), s + 3); ++t) {
+                    v[t].idx = v[s].idx - (v[t].idx - v[s].idx);
+                    v[t].alt = 0;
+                }
+                break;
+            }
+            case 2: {  // desplazar una nota
+                const size_t i = 1 + static_cast<size_t>(rng_.entero(static_cast<int>(v.size()) - 1));
+                const int q = v[i].pos + (rng_.prob(0.5) ? 1 : -1);
+                const bool ok = q > v[i - 1].pos && (i + 1 >= v.size() || q < v[i + 1].pos) && q < fin && q / 16 == v[i].pos / 16;
+                if (ok) v[i].pos = q;
+                break;
+            }
+            case 3: {  // quitar una nota
+                if (v.size() <= 4) break;
+                v.erase(v.begin() + 1 + rng_.entero(static_cast<int>(v.size()) - 2));
+                break;
+            }
+            case 4: {  // añadir una nota de paso
+                for (int t = 0; t < 6; ++t) {
+                    const size_t i = static_cast<size_t>(rng_.entero(static_cast<int>(v.size()) - 1));
+                    const int hueco = v[i + 1].pos - v[i].pos;
+                    if (hueco < 3) continue;
+                    NotaE nt;
+                    nt.pos = v[i].pos + hueco / 2;
+                    int alt = 0;
+                    nt.idx = elegirNota(&v[i], nt.pos, Rol::normal, true, &alt);
+                    nt.alt = alt;
+                    v.insert(v.begin() + static_cast<long>(i) + 1, nt);
+                    break;
+                }
+                break;
+            }
+            default: {  // salto de octava
+                const size_t i = static_cast<size_t>(rng_.entero(static_cast<int>(v.size())));
+                const int i2 = v[i].idx + (rng_.prob(0.5) ? n_ : -n_);
+                if (i2 >= idxLo_ && i2 <= idxHi_) v[i].idx = i2;
+                break;
+            }
+        }
+    }
+    ajustarRegistro(v);
+}
+
+void Constructor::cadencia(std::vector<NotaE>& v, Rol rol, bool respira) {
+    if (v.empty()) return;
+    if (respira && v.size() > 3) {
+        // Respiración: hueco de más de un tiempo al final del bloque.
+        const int compasFinal = v.back().pos / 16;
+        std::vector<NotaE> f;
+        int enCompas = 0;
+        for (const auto& nt : v) enCompas += nt.pos / 16 == compasFinal;
+        for (const auto& nt : v) {
+            if (nt.pos / 16 == compasFinal && nt.pos % 16 >= 11 && enCompas > 1) {
+                --enCompas;
+                continue;
+            }
+            f.push_back(nt);
+        }
+        v = f;
+    }
+    auto& u = v.back();
+    int alt = 0;
+    u.idx = elegirNota(v.size() > 1 ? &v[v.size() - 2] : nullptr, u.pos, rol, false, &alt);
+    u.alt = alt;
+    u.fin = true;
+    ajustarRegistro(v);
+}
+
+// ============================================================ construcción completa
+
+Melodia Constructor::construir() {
+    const int L = d_.bucle;
+    const int bloques = kCompases / L;
+    std::vector<std::string> forma = d_.forma;
+    if (static_cast<int>(forma.size()) != bloques) {
+        forma.assign(static_cast<size_t>(bloques), "A");
+        if (bloques >= 2) forma.back() = "A'";
+    }
+    motivoUsado_ = d_.motivo ? *d_.motivo : crearMotivo();
+
+    std::map<char, std::vector<NotaE>> frases;  // posiciones relativas al bloque
+    std::vector<NotaE> todo;
+    for (int b = 0; b < bloques; ++b) {
+        const std::string& letra = forma[static_cast<size_t>(b)];
+        const char base = letra.empty() ? 'A' : letra[0];
+        const int primas = static_cast<int>(std::count(letra.begin(), letra.end(), '\''));
+        const int c0 = b * L;
+        std::vector<NotaE> v;
+        if (!frases.count(base)) {
+            v = construirFrase(c0, L, motivoUsado_, base != 'A');
+            std::vector<NotaE> rel = v;
+            for (auto& nt : rel) nt.pos -= c0 * 16;
+            frases[base] = rel;
+        } else {
+            v = frases[base];
+            for (auto& nt : v) nt.pos += c0 * 16;
+            adaptarAcordes(v);
+        }
+        if (primas > 0) variar(v, primas, c0, L);
+
+        const int compasFinal = c0 + L - 1;
+        const bool ultimo = b == bloques - 1;
+        const bool finFrase = ultimo || compasFinal == 3;
+        Rol rol = Rol::fin;
+        if (m_.pregunta) rol = base == 'A' ? Rol::finPregunta : Rol::finRespuesta;
+        if (ultimo && !m_.pregunta) rol = Rol::finRespuesta;
+        if (finFrase || m_.pregunta) cadencia(v, rol, finFrase && !ultimo && rng_.prob(0.55));
+        todo.insert(todo.end(), v.begin(), v.end());
+    }
+
+    std::stable_sort(todo.begin(), todo.end(), [](const NotaE& a, const NotaE& b) { return a.pos < b.pos; });
+    std::vector<NotaE> limpio;
+    for (const auto& nt : todo)
+        if (limpio.empty() || nt.pos > limpio.back().pos) limpio.push_back(nt);
+    duraciones(limpio);
+
+    Melodia m;
+    m.escala = d_.escala;
+    m.tonica = pet_.tonica;
+    m.acordes = simbolos_;
+    for (int h = 0; h < 2 * kCompases; ++h) m.clasesAcorde.push_back(acordeEn(h * 8).clases());
+    m.bucle = L;
+    m.forma = forma;
+    m.notas = aTicks(limpio);
+
+    std::string prog;
+    for (const auto& s : simbolos_) prog += (prog.empty() ? "" : " – ") + s;
+    m.huella.estilo = pet_.estilo;
+    m.huella.productor = pet_.productor;
+    m.huella.escala = d_.escala;
+    m.huella.tonica = pet_.tonica;
+    m.huella.progresion = prog;
+    for (size_t i = 0; i < limpio.size(); ++i) {
+        m.huella.ritmo.push_back(limpio[i].pos);
+        if (i > 0) m.huella.intervalos.push_back(midiDe(limpio[i].idx, limpio[i].alt) - midiDe(limpio[i - 1].idx, limpio[i - 1].alt));
+    }
+    return m;
+}
+
+// ============================================================ interpretación
+
+void Constructor::duraciones(std::vector<NotaE>& v) const {
+    const double legato = std::clamp(P_.legato * m_.legato, 0.3, 1.0);
+    const int tope = P_.npc_def <= 3 ? 12 : 8;
+    for (size_t i = 0; i < v.size(); ++i) {
+        const int sig = i + 1 < v.size() ? v[i + 1].pos : kCompases * 16;
+        const int hueco = std::max(1, sig - v[i].pos);
+        int d = std::max(1, static_cast<int>(std::lround(hueco * legato)));
+        const int maximo = v[i].fin ? 16 - v[i].pos % 16 + 4 : tope;
+        v[i].dur = std::min({d, hueco, std::max(1, maximo)});
+    }
+}
+
+std::vector<Nota> Constructor::aTicks(const std::vector<NotaE>& v) {
+    struct NT {
+        Nota n;
+        int idx;
+        bool fin;
+        int tipoAdorno;  // 0 esqueleto, 1 ráfaga, 2 melisma, 3 apoyatura, 4 tresillo
+    };
+    std::vector<NT> t;
+    for (const auto& e : v)
+        t.push_back({Nota{e.pos * kSemicorchea, e.dur * kSemicorchea, midiDe(e.idx, e.alt), 0, false}, e.idx, e.fin, 0});
+
+    // Tresillos: un tiempo con dos corcheas pasa a tres corcheas de tresillo.
+    const double pTres = std::clamp(P_.tresillos_pct / 100.0 * 2.5, 0.0, 0.5);
+    std::vector<NT> conTres;
+    for (size_t i = 0; i < t.size(); ++i) {
+        const int ini = t[i].n.inicio;
+        const bool corcheas = ini % kPPQ == 0 && i + 1 < t.size() && t[i + 1].n.inicio == ini + 2 * kSemicorchea &&
+                              (i + 2 >= t.size() || t[i + 2].n.inicio >= ini + kPPQ) && t[i + 1].n.duracion >= 2 * kSemicorchea;
+        if (corcheas && rng_.prob(pTres)) {
+            const int tr = kPPQ / 3;
+            NT a = t[i], c = t[i + 1];
+            a.n.duracion = tr;
+            const int dInt = c.idx - a.idx;
+            int idxM = a.idx + (dInt > 1 ? 1 : dInt < -1 ? -1 : (rng_.prob(0.5) ? 2 : -2));
+            if (std::abs(dInt) >= 2 && rng_.prob(0.4)) idxM = a.idx + dInt / 2;
+            NT b{Nota{ini + tr, tr, midiDe(idxM), 0, true}, idxM, false, 4};
+            const int finC = c.n.inicio + c.n.duracion;
+            c.n.inicio = ini + 2 * tr;
+            c.n.duracion = finC - c.n.inicio;
+            conTres.push_back(a);
+            conTres.push_back(b);
+            conTres.push_back(c);
+            ++i;
+        } else {
+            conTres.push_back(t[i]);
+        }
+    }
+    t = conTres;
+
+    // Ráfagas: repeticiones rápidas de la misma nota.
+    std::vector<NT> conRaf;
+    for (const auto& x : t) {
+        const double p = P_.rafaga.prob * m_.rafaga;
+        if (x.tipoAdorno == 0 && x.n.duracion >= 2 * kSemicorchea && !P_.rafaga.largo.empty() && rng_.prob(p)) {
+            int n = rng_.elegir(P_.rafaga.largo);
+            const int sep = rng_.prob(P_.rafaga.ioi1) ? kSemicorchea : 2 * kSemicorchea;
+            while (n > 1 && n * sep > x.n.duracion) --n;
+            if (n >= 2) {
+                for (int k = 0; k < n; ++k) {
+                    NT y = x;
+                    y.n.inicio = x.n.inicio + k * sep;
+                    y.n.duracion = k + 1 < n ? sep : x.n.duracion - k * sep;
+                    y.n.adorno = k > 0;
+                    y.tipoAdorno = k > 0 ? 1 : 0;
+                    y.fin = k + 1 == n && x.fin;
+                    conRaf.push_back(y);
+                }
+                continue;
+            }
+        }
+        conRaf.push_back(x);
+    }
+    t = conRaf;
+
+    // Melisma: carrerilla rápida que llega a la nota final de frase.
+    const double pMel = P_.melisma * m_.adornos;
+    if (pMel > 0) {
+        std::vector<NT> conMel;
+        for (size_t i = 0; i < t.size(); ++i) {
+            const int corto = kSemicorchea / 2;
+            if (t[i].fin && i > 0 && conMel.size() && rng_.prob(pMel)) {
+                NT& ant = conMel.back();
+                const int hueco = t[i].n.inicio - ant.n.inicio;
+                if (hueco >= 4 * corto + kSemicorchea) {
+                    const int dir = rng_.prob(0.6) ? 1 : -1;
+                    ant.n.duracion = std::min(ant.n.duracion, hueco - 3 * corto);
+                    for (int k = 3; k >= 1; --k) {
+                        const int idx = t[i].idx + dir * k;
+                        conMel.push_back({Nota{t[i].n.inicio - k * corto, corto, midiDe(idx), 0, true}, idx, false, 2});
+                    }
+                }
+            }
+            conMel.push_back(t[i]);
+        }
+        t = conMel;
+    }
+
+    // Apoyatura: nota de adorno un semitono por debajo de la 3.ª o la 7.ª en tiempo fuerte.
+    const double pApo = P_.apoyatura * m_.adornos;
+    if (pApo > 0) {
+        std::vector<NT> conApo;
+        const int g = kSemicorchea / 2;
+        for (size_t i = 0; i < t.size(); ++i) {
+            const std::string& paso = pasoDe(t[i].idx);
+            const bool objetivo = t[i].tipoAdorno == 0 && t[i].n.inicio % kPPQ == 0 && (paso == "3" || paso == "7");
+            if (objetivo && conApo.size() && rng_.prob(pApo)) {
+                NT& ant = conApo.back();
+                if (t[i].n.inicio - ant.n.inicio >= 2 * g + g) {
+                    ant.n.duracion = std::min(ant.n.duracion, t[i].n.inicio - g - ant.n.inicio);
+                    conApo.push_back({Nota{t[i].n.inicio - g, g, t[i].n.altura - 1, 0, true}, t[i].idx, false, 3});
+                }
+            }
+            conApo.push_back(t[i]);
+        }
+        t = conApo;
+    }
+
+    // Velocity, swing y humanización.
+    const double hf = pet_.humanizar < 0 ? 1.0 : pet_.humanizar;
+    const double swing = pet_.swing < 0 ? P_.swing_pct : pet_.swing;
+    const double ticksMs = pet_.bpm * kPPQ / 60000.0;
+    const double centroVel = 0.5 * (P_.vel_min + P_.vel_max);
+    const double amplitud = 0.25 * (P_.vel_max - P_.vel_min);
+    std::vector<Nota> out;
+    int rafagaK = 0;
+    for (auto& x : t) {
+        Nota n = x.n;
+        const int ini = n.inicio;
+        double vel = centroVel + rng_.real(-amplitud, amplitud) * 0.5;
+        if (ini % kCompas == 0) vel += P_.vel_acento;
+        else if (ini % kPPQ == 0) vel += 0.5 * P_.vel_acento;
+        else if (ini % (2 * kSemicorchea) != 0) vel -= 0.5 * P_.vel_acento;
+        rafagaK = x.tipoAdorno == 1 ? rafagaK + 1 : 0;
+        if (x.tipoAdorno == 1) vel -= 4 + 4 * rafagaK;
+        if (x.tipoAdorno == 2) vel -= 8;
+        if (x.tipoAdorno == 3) vel -= 12;
+        vel += rng_.normal() * P_.hum_vel * hf;
+        n.velocity = std::clamp(static_cast<int>(std::lround(vel)), 1, 127);
+
+        int desplaz = 0;
+        if (ini % kSemicorchea == 0) {
+            if (P_.swing_rejilla == 8) {
+                const int retraso = static_cast<int>(std::lround(swing / 100.0 * kPPQ - kPPQ / 2.0));
+                const int r = ini % kPPQ;
+                if (r >= kPPQ / 2) desplaz = retraso;
+                else if (r == kSemicorchea) desplaz = retraso / 2;
+            } else {
+                const int retraso = static_cast<int>(std::lround(swing / 100.0 * 2 * kSemicorchea - kSemicorchea));
+                if (ini % (2 * kSemicorchea) == kSemicorchea) desplaz = retraso;
+            }
+        }
+        desplaz += static_cast<int>(std::lround(rng_.normal() * P_.hum_ms * hf * ticksMs * 0.6 + P_.retraso_ms * hf * ticksMs));
+        n.inicio = std::max(0, ini + desplaz);
+        n.duracion = std::max(30, n.duracion - std::max(0, desplaz));
+        out.push_back(n);
+    }
+
+    // Monofónica y dentro de los 8 compases.
+    std::stable_sort(out.begin(), out.end(), [](const Nota& a, const Nota& b) { return a.inicio < b.inicio; });
+    for (size_t i = 0; i + 1 < out.size(); ++i) {
+        if (out[i + 1].inicio <= out[i].inicio) out[i + 1].inicio = out[i].inicio + 30;
+        out[i].duracion = std::max(30, std::min(out[i].duracion, out[i + 1].inicio - out[i].inicio));
+    }
+    const int finTotal = kCompases * kCompas;
+    std::vector<Nota> dentro;
+    for (auto& n : out) {
+        if (n.inicio >= finTotal - 30) continue;
+        n.duracion = std::min(n.duracion, finTotal - n.inicio);
+        dentro.push_back(n);
+    }
+    return dentro;
+}
+
+}  // namespace
+
+// ============================================================ Generador
+
+Resultado Generador::generar(const Peticion& pet, Historial* historial) const {
+    Resultado res;
+    res.perfil = reglas_.resolver(pet.estilo, pet.productor);
+    const Perfil& P = res.perfil;
+    if (pet.tonica < 0 || pet.tonica > 11) throw std::invalid_argument("Tónica fuera de 0..11");
+    if (pet.escala != "auto") reglas_.escala(pet.escala);  // valida
+
+    // Tempo de FL frente al rango del perfil.
+    res.bpm_efectivo = pet.bpm;
+    auto dentro = [&](double b) { return b >= P.tempo_min - 0.5 && b <= P.tempo_max + 0.5; };
+    if (!dentro(pet.bpm)) {
+        if (dentro(pet.bpm * 2)) res.bpm_efectivo = pet.bpm * 2;
+        else if (dentro(pet.bpm / 2)) res.bpm_efectivo = pet.bpm / 2;
+        else
+            res.aviso = "El tempo del proyecto (" + std::to_string(static_cast<int>(std::lround(pet.bpm))) +
+                        " BPM) cae fuera del rango de " + P.nombre + " (" +
+                        std::to_string(static_cast<int>(P.tempo_min)) + "–" + std::to_string(static_cast<int>(P.tempo_max)) +
+                        " BPM). Se genera igual.";
+    }
+
+    const double v = std::clamp(pet.variedad, 0.0, 1.0);
+    const double fuerza = 0.35 + 0.65 * v;
+    const double maxParecidoOpciones = 0.92 - 0.42 * v;
+
+    auto escalaNueva = [&](Aleatorio& r) {
+        if (pet.escala != "auto") return pet.escala;
+        std::map<std::string, double> w;
+        for (const auto& [e, p] : P.escalas)
+            if (reglas_.escalas.count(e)) w[e] = p;
+        if (w.empty()) return std::string("menor_natural");
+        return r.elegir(w);
+    };
+    auto progresionNueva = [&](Aleatorio& r, const std::string& esc) {
+        std::vector<double> w;
+        bool alguna = false;
+        for (const auto& pr : P.progresiones) {
+            bool ok;
+            if (!pr.escalas.empty()) ok = std::find(pr.escalas.begin(), pr.escalas.end(), esc) != pr.escalas.end();
+            else ok = leerAcorde(pr.acordes.front()).menor == reglas_.esFamiliaMenor(esc);
+            w.push_back(ok ? pr.peso : 0);
+            alguna |= ok;
+        }
+        if (!alguna)
+            for (size_t i = 0; i < w.size(); ++i) w[i] = P.progresiones[i].peso;
+        return std::max(0, r.elegir(w));
+    };
+    auto bucleNuevo = [&](Aleatorio& r, bool pregunta) {
+        std::map<int, double> w = P.bucle;
+        if (pregunta) w = {{2, 0.6}, {4, 0.4}};
+        int L = w.empty() ? 2 : r.elegir(w);
+        if (L != 1 && L != 2 && L != 4) L = 4;  // bucle de 8: dos bloques de 4 (A B)
+        return L;
+    };
+    auto formaNueva = [&](Aleatorio& r, int L, bool pregunta, bool bucle8) -> std::vector<std::string> {
+        if (pregunta) return L == 2 ? std::vector<std::string>{"A", "B", "A", "B'"} : std::vector<std::string>{"A", "B"};
+        const auto it = P.formas.find(L);
+        if (it != P.formas.end() && !it->second.empty()) {
+            std::vector<double> w;
+            for (const auto& f : it->second) w.push_back(f.peso);
+            return it->second[static_cast<size_t>(std::max(0, r.elegir(w)))].bloques;
+        }
+        if (L == 1) return {"A", "A", "A", "A'", "A", "A", "A", "A''"};
+        if (L == 2) return r.prob(0.7) ? std::vector<std::string>{"A", "A'", "A", "A''"} : std::vector<std::string>{"A", "B", "A", "B'"};
+        if (bucle8 || r.prob(0.3)) return {"A", "B"};
+        return {"A", "A'"};
+    };
+    auto extensionNueva = [&](Aleatorio& r) {
+        static const std::map<std::string, int> nivel = {{"triada", 0}, {"septima", 1}, {"novena", 2}, {"oncena", 3}};
+        std::map<std::string, double> w;
+        for (const auto& [k, p] : P.extensiones)
+            if (nivel.count(k)) w[k] = p;
+        if (w.empty()) return 0;
+        return nivel.at(r.elegir(w));
+    };
+
+    std::optional<Decisiones> base;
+    std::vector<Huella> aceptadas;
+
+    for (int o = 0; o < kOpciones; ++o) {
+        const std::string caracter = reglas_.caracteres.size() == kOpciones ? reglas_.caracteres[static_cast<size_t>(o)] : "Cantable";
+        const Mods mods = modsCaracter(caracter, fuerza);
+
+        std::optional<Melodia> mejor;
+        Decisiones mejorD;
+        double mejorPena = 1e18;
+        for (int intento = 0; intento < 28; ++intento) {
+            Aleatorio rng(Aleatorio::derivar(pet.semilla, static_cast<uint64_t>(o) + 1, static_cast<uint64_t>(intento)));
+
+            // Decisiones: con variedad baja se reutilizan las de la primera opción.
+            Decisiones d;
+            const bool reusar = base.has_value();
+            const double pNueva = intento > 6 ? std::max(v, 0.5) : v;
+            d.escala = reusar && !rng.prob(pNueva) ? base->escala : escalaNueva(rng);
+            d.progresion = reusar && d.escala == base->escala && !rng.prob(pNueva) ? base->progresion : progresionNueva(rng, d.escala);
+            d.extension = reusar && !rng.prob(pNueva) ? base->extension : extensionNueva(rng);
+            if (reusar && !mods.pregunta && !rng.prob(pNueva)) {
+                d.bucle = base->bucle;
+                d.forma = base->forma;
+            } else {
+                const bool b8 = !mods.pregunta && rng.prob(P.bucle.count(8) ? P.bucle.at(8) : 0);
+                d.bucle = b8 ? 4 : bucleNuevo(rng, mods.pregunta);
+                d.forma = formaNueva(rng, d.bucle, mods.pregunta, b8);
+            }
+            if (reusar && base->motivo && !rng.prob(pNueva)) d.motivo = base->motivo;
+
+            Constructor c(reglas_, P, pet, d, mods, rng);
+            Melodia m = c.construir();
+            m.caracter = caracter;
+
+            // Pena: repetición del historial, parecido entre opciones y calidad frente al perfil.
+            double pena = 0;
+            if (historial && historial->contiene(m.huella, 0.8)) pena += 1000;
+            for (const auto& h : aceptadas) {
+                const double s = parecido(h, m.huella);
+                if (h.clave() == m.huella.clave()) pena += 1000;
+                if (s > maxParecidoOpciones) pena += 100 * (s - maxParecidoOpciones) + 10;
+            }
+            // Calidad del esqueleto: densidad dentro de lo razonable.
+            int total = 0;
+            std::map<int, int> porCompas;
+            for (const auto& n : m.notas) {
+                if (n.adorno) continue;
+                ++total;
+                ++porCompas[n.inicio / kCompas];
+            }
+            const double npc = porCompas.empty() ? 0 : static_cast<double>(total) / static_cast<double>(porCompas.size());
+            if (npc < P.npc_min * 0.6 || npc > P.npc_max * 1.5) pena += 5;
+            if (total < 6) pena += 20;
+
+            if (pena < mejorPena) {
+                mejorPena = pena;
+                mejor = m;
+                mejorD = d;
+                mejorD.motivo = c.motivo();
+            }
+            if (pena == 0) break;
+        }
+        // Las decisiones de la primera opción (incluido su motivo) son la idea base de las demás.
+        if (o == 0) base = mejorD;
+        aceptadas.push_back(mejor->huella);
+        res.opciones.push_back(*mejor);
+    }
+
+    if (historial)
+        for (const auto& m : res.opciones) historial->anadir(m.huella);
+    return res;
+}
+
+}  // namespace pmidi
