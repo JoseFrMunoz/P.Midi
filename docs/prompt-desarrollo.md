@@ -31,7 +31,7 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 | Pieza | Elección |
 |---|---|
 | Formato | VST3, plugin de **instrumento** (generador de FL), para que la preescucha suene por el mezclador de FL |
-| Sistema | Windows primero. macOS (AU/VST3) más adelante **[REVISAR]** |
+| Sistema | Solo Windows |
 | Framework | JUCE 8, versión fijada con CMake (FetchContent) |
 | Lenguaje | C++20 |
 | Interfaz | Componentes nativos de JUCE dibujados a mano (sin WebView) |
@@ -40,7 +40,7 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 | Pruebas | CTest con Catch2 |
 | Compilación Windows | GitHub Actions (runner Windows, Visual Studio). Saca un `.vst3` descargable. Desde la nube de Claude solo se compila en Linux |
 
-**Licencias [REVISAR]:** JUCE 8 es gratis por debajo de cierto nivel de ingresos; hay que confirmarlo si P.Midi se va a vender. Las fuentes Inter, Space Grotesk y JetBrains Mono tienen licencia OFL: se pueden incrustar.
+**Licencias:** P.Midi es para uso propio, así que la licencia gratuita de JUCE basta. Las fuentes Inter, Space Grotesk y JetBrains Mono tienen licencia OFL: se pueden incrustar.
 
 ## 2. Estructura del código
 
@@ -80,14 +80,14 @@ Todos los perfiles tienen los mismos campos:
 - velocity
 - tresillos
 
-Cada productor es un conjunto de campos que **sustituye** a los del estilo.
+**Filtro de productor: otro modo de filtrado, aparte de los estilos.**
 
-**Al combinar estilo y productor** (regla aprobada en `docs/decisiones.md`):
-
-- El **productor** marca grados, intervalos y ráfagas.
-- El **estilo** marca tempo, ritmo y densidad.
-- **[REVISAR]** El estudio, en «Perfiles de productor», dice otra cosa más antigua: del estilo escala, armonía y swing; del productor motivo, carácter y registro. Manda la decisión aprobada. Escala, armonía, swing y registro los toma el estilo, salvo que P.P. diga otra cosa.
-- Productor sin estilo no existe: siempre hay un estilo elegido.
+- Cada productor tiene su **perfil completo**, con los mismos campos que un estilo. Sale de sus grupos del análisis (`Metro Boomin`, `Southside`) y de su sección en «Perfiles de productor» del estudio. No hereda nada de ningún estilo.
+- Hay tres modos:
+  - **Solo estilo** (productor «Ninguno»): perfil del estilo.
+  - **Solo productor** (estilo «Ninguno»): perfil del productor, entero.
+  - **Estilo + productor** (regla aprobada en `docs/decisiones.md`): el productor marca grados, intervalos y ráfagas; el estilo marca tempo, ritmo y densidad. Escala, armonía, swing y registro los toma el estilo.
+- Por eso el filtro Estilo necesita la opción «Ninguno» cuando hay productor elegido. Al menos uno de los dos filtros tiene que tener valor.
 
 **Escalas.** Los pesos de grados del análisis son cromáticos (`1, b2, 2…`).
 
@@ -95,11 +95,11 @@ Cada productor es un conjunto de campos que **sustituye** a los del estilo.
 - Con una escala elegida, los grados fuera de esa escala se ponen a 0. Solo quedan las notas de color que el perfil marque.
 - Después se normaliza.
 
-**Notación.**
+**Notación** (aprobada):
 
 - Por dentro, números MIDI (60 = Do central).
 - En la interfaz, notación de FL (Do central = C5).
-- **[REVISAR]** El estudio mezcla notaciones: «Sol♯4–La4» del análisis es la notación científica (MIDI 68–69); los rangos C5–C7 de los estilos son la notación de FL. `compilar_reglas.py` lo pasa todo a MIDI.
+- El estudio mezcla notaciones: «Sol♯4–La4» del análisis es la notación científica (MIDI 68–69); los rangos C5–C7 de los estilos son la notación de FL. `compilar_reglas.py` lo pasa todo a MIDI.
 
 ## 4. Cómo genera el motor
 
@@ -193,7 +193,7 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
 ### Parte 4: funciones extra
 
-- Preescucha con un sintetizador interno sencillo (una onda tipo pluck o campana) al tempo de FL, con play y pausa por opción.
+- Preescucha con un sintetizador interno de **piano sencillo** al tempo de FL, con play y pausa por opción.
 - Bloqueo de compases (paso 10 del apartado 4).
 - Historial en disco: sobrevive al cerrar FL, recupera opciones antiguas y se puede borrar.
 - Huella contra el historial completo.
@@ -202,10 +202,11 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
 - Rendimiento: generar las 5 opciones en menos de 200 ms **[REVISAR]**.
 - Revisar con P.P. los perfiles de los 7 estilos no medidos.
-- Instalador o instrucciones de instalación **[REVISAR]**.
+- Instrucciones de instalación (copiar el `.vst3` en la carpeta de plugins de FL). Sin instalador: es para uso propio.
 
-## 6. Preguntas abiertas [REVISAR]
+## 6. Respuestas de P.P. (1 dic. 2026)
 
-- ¿Solo Windows de momento, o también Mac?
-- ¿P.Midi es para uso propio o se va a vender? Afecta a la licencia de JUCE.
-- ¿Qué sonido prefiere P.P. para la preescucha (campana, pluck, piano sencillo)?
+- Solo Windows.
+- Uso propio: no se vende.
+- Preescucha con piano sencillo.
+- El filtro de productor es un modo aparte de los estilos (apartado 3).

@@ -53,15 +53,18 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 
 - Reglas de trap, Metro Boomin y Southside medidas en 108 temas de P.P. Detalle en `docs/estudio/estudio-de-estilos.md` y datos en `docs/analisis/reglas/`.
 - La melodía tiene dos capas: **esqueleto** (las notas) y **ráfagas** (repeticiones rápidas de la misma nota, como adorno).
+- **Productor = modo de filtrado aparte de los estilos**, con su perfil completo. Se usa solo (estilo «Ninguno») o junto a un estilo.
 - Al combinar filtros: el **productor** marca grados, intervalos y ráfagas; el **estilo** marca tempo, ritmo y densidad.
 - Metro vs Southside: tendencias, no reglas firmes.
 - Las reglas van en un archivo de datos (JSON) aparte, para retocarlas sin tocar el código.
 
 ## Tecnología (decidida el 1 dic. 2026)
 
-- Plugin **VST3** de instrumento, hecho con **JUCE 8 en C++**. Windows primero.
+- Plugin **VST3** de instrumento, hecho con **JUCE 8 en C++**. **Solo Windows.** Uso propio: no se vende.
 - Interfaz con componentes nativos de JUCE (sin WebView).
 - Motor generador como biblioteca aparte, con un programa de línea de órdenes para probarlo sin FL.
+- Preescucha con un **piano sencillo**.
+- Por dentro, alturas en números MIDI; en la interfaz, notación de FL (C5 = Do central).
 - Detalle y partes del desarrollo en `docs/prompt-desarrollo.md`.
 
 ## Pendiente
