@@ -26,6 +26,7 @@ Peticion peticion(const std::string& estilo, const std::string& productor, uint6
     p.semilla = semilla;
     p.tonica = static_cast<int>(semilla % 12);
     p.bpm = 140;
+    p.modo = "linea";  // las pruebas de la primera versión (línea melódica)
     return p;
 }
 
@@ -218,4 +219,39 @@ TEST_CASE("Tipos de acorde") {
     const auto v = voicing(adaptarAcorde(i, e, true, "novena"), 0, o);  // Cm9 sin fundamental
     REQUIRE(v.size() == 4);
     for (int n : v) REQUIRE(n % 12 != 0);
+}
+
+TEST_CASE("Modo acordes: progresión en los 8 compases, sin solapes y adornos por encima") {
+    for (const std::string e : {"trap", "neo_soul", "rnb", "blues"}) {
+        for (uint64_t sem = 1; sem <= 10; ++sem) {
+            Peticion p = peticion(e, "ninguno", sem);
+            p.modo = "acordes";
+            const auto r = Generador(reglas()).generar(p);
+            REQUIRE(r.opciones.size() == kOpciones);
+            for (const auto& m : r.opciones) {
+                std::set<int> compasesConAcorde;
+                std::map<std::pair<int, bool>, int> finPorAltura;  // (altura, capa) -> fin de la última nota
+                int topeAcordes = 0, encimaBajo = 0, complemento = 0;
+                for (const auto& n : m.notas) {
+                    REQUIRE(n.inicio >= 0);
+                    REQUIRE(n.inicio + n.duracion <= kCompases * kCompas);
+                    const auto k = std::make_pair(n.altura, n.acorde);
+                    if (finPorAltura.count(k)) REQUIRE(finPorAltura[k] <= n.inicio);
+                    finPorAltura[k] = n.inicio + n.duracion;
+                    if (n.acorde) {
+                        for (int c = n.inicio / kCompas; c <= (n.inicio + n.duracion - 1) / kCompas; ++c) compasesConAcorde.insert(c);
+                        topeAcordes = std::max(topeAcordes, n.altura);
+                    }
+                }
+                for (const auto& n : m.notas)
+                    if (!n.acorde) {
+                        ++complemento;
+                        if (n.altura <= topeAcordes - 12) ++encimaBajo;
+                    }
+                INFO(e << " " << m.caracter);
+                REQUIRE(compasesConAcorde.size() == kCompases);  // suena un acorde en cada compás
+                REQUIRE(encimaBajo == 0);               // lo de encima va por encima
+            }
+        }
+    }
 }

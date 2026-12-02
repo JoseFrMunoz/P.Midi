@@ -22,6 +22,9 @@ struct Peticion {
     double swing = -1;                  // % tipo MPC (50 = recto); -1 = el del perfil
     double humanizar = -1;              // factor sobre el perfil (1 = el del perfil); -1 = 1
     uint64_t semilla = 1;
+    // "acordes": progresión con ritmo, arpegios y notas complementarias (concepto de P.P., 2 dic. 2026).
+    // "linea": la línea melódica de una nota de la primera versión. [REVISAR: borrar si P.P. no la quiere]
+    std::string modo = "acordes";
 };
 
 struct Resultado {

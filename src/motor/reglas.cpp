@@ -124,6 +124,23 @@ Perfil leerPerfil(const std::string& id, const json& j) {
         p.acordes.vel_max = c.at("velocity").at(1).get<int>();
     }
     if (p.acordes.ritmos.empty()) p.acordes.ritmos["sostenido"] = 1;
+    if (j.contains("complemento")) {
+        const auto& c = j["complemento"];
+        for (const auto& f : c.at("figuras")) p.complemento.figuras.push_back({f.at("ritmo").get<std::vector<int>>(), f.value("peso", 1.0)});
+        p.complemento.inicio = mapaEntero(c.at("inicio"));
+        p.complemento.paso_escala = c.value("paso_escala", 0.2);
+        p.complemento.rango = c.value("rango", 14);
+        p.complemento.vel_min = c.at("velocity").at(0).get<int>();
+        p.complemento.vel_max = c.at("velocity").at(1).get<int>();
+        p.complemento.legato = c.value("legato", 0.85);
+        p.complemento.densidad = c.value("densidad", 0.6);
+    }
+    if (p.complemento.figuras.empty()) {
+        p.complemento.figuras = {{{0, 240, 480, 720}, 1.0}, {{0, 480, 960}, 1.0}};
+        p.complemento.inicio = {{0, 1.0}, {8, 1.0}};
+    }
+    p.arpegios = mapaTexto(j.value("arpegios_acorde", json::object()));
+    if (p.arpegios.empty()) p.arpegios["arp8"] = 1;
     if (p.acordes.voicings.empty()) p.acordes.voicings["cerrado"] = 1;
     if (j.contains("revisar")) p.revisar = j["revisar"].get<std::vector<std::string>>();
     return p;

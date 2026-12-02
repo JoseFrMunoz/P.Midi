@@ -1,0 +1,385 @@
+<meta charset="utf-8">
+<title>Escucha P.Midi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Diseño: la paleta Pizarra del plugin (oscura por defecto) y Niebla como tema claro. Lista de casos arriba, opciones como filas del plugin. */
+:root {
+  --fondo: #0C0D10; --barra: #111317; --control: #1A1D22; --borde: #262A31; --borde2: #323741;
+  --texto: #E3E5E8; --texto2: #8D939C; --nota: #B4BDC8; --acorde: #4A5260; --boton: #D9DDE2; --boton-texto: #0C0D10;
+  --bien: #7FB79A; --mal: #C98A84;
+  --f-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-titulo: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --fondo: #E8E9EB; --barra: #F2F3F4; --control: #DCDEE1; --borde: #C9CCD1; --borde2: #B5B9C0;
+  --texto: #1B1E23; --texto2: #5B616B; --nota: #2A2E35; --acorde: #A3A9B2; --boton: #2A2E35; --boton-texto: #F2F3F4;
+  --bien: #2F7A55; --mal: #A4473F; color-scheme: light } }
+:root[data-theme="light"] {
+  --fondo: #E8E9EB; --barra: #F2F3F4; --control: #DCDEE1; --borde: #C9CCD1; --borde2: #B5B9C0;
+  --texto: #1B1E23; --texto2: #5B616B; --nota: #2A2E35; --acorde: #A3A9B2; --boton: #2A2E35; --boton-texto: #F2F3F4;
+  --bien: #2F7A55; --mal: #A4473F; color-scheme: light }
+
+* { box-sizing: border-box }
+body { background: var(--fondo); color: var(--texto); font: 400 13.5px/1.5 var(--f-texto);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px }
+.envoltura { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px }
+button { font: inherit; color: inherit; cursor: pointer }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--nota); outline-offset: 2px }
+
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.logo { width: 30px; height: 30px; border-radius: 7px; background: var(--boton); color: var(--boton-texto);
+  display: grid; place-items: center; font: 700 15px var(--f-titulo) }
+header h1 { margin: 0; font: 700 20px/1.1 var(--f-titulo); letter-spacing: -0.01em }
+header p { margin: 0; color: var(--texto2); flex-basis: 100%; max-width: 68ch }
+
+.grupos { display: flex; flex-direction: column; gap: 10px }
+.grupo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.grupo .et { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texto2); width: 100%; }
+.chip { background: var(--control); border: 1px solid var(--borde); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; white-space: nowrap }
+.chip:hover { border-color: var(--borde2) }
+.chip[aria-current="true"] { background: var(--boton); color: var(--boton-texto); border-color: var(--boton) }
+.chip .n { font-family: var(--f-num); opacity: 0.6; margin-right: 5px; font-size: 11px }
+
+.caso { background: var(--barra); border: 1px solid var(--borde); border-radius: 10px; overflow: hidden }
+.cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px; border-bottom: 1px solid var(--borde) }
+.cabecera h2 { margin: 0; font: 600 17px/1.2 var(--f-titulo); text-wrap: balance }
+.cabecera .desc { color: var(--texto2); flex-basis: 100%; margin: -4px 0 0 }
+.controles { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap }
+.pildora { display: flex; align-items: center; gap: 6px; background: var(--control); border: 1px solid var(--borde); border-radius: 6px; padding: 3px 4px 3px 9px }
+.pildora label { font-size: 11.5px; color: var(--texto2) }
+.pildora input[type=number] { width: 56px; background: transparent; border: 0; color: var(--texto); font: 500 13px var(--f-num); text-align: right; font-variant-numeric: tabular-nums }
+.alternar { background: var(--control); border: 1px solid var(--borde); border-radius: 6px; padding: 5px 10px; font-size: 12.5px }
+.alternar[aria-pressed="true"] { border-color: var(--nota); color: var(--texto) }
+.alternar[aria-pressed="false"] { color: var(--texto2) }
+
+.opcion { display: grid; grid-template-columns: 40px minmax(150px, 210px) minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  padding: 10px 16px; border-bottom: 1px solid var(--borde) }
+.opcion:last-child { border-bottom: 0 }
+.opcion.sonando { background: var(--control) }
+.play { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borde2); background: var(--control); display: grid; place-items: center }
+.play svg { width: 14px; height: 14px; fill: var(--texto) }
+.opcion.sonando .play { background: var(--boton); border-color: var(--boton) }
+.opcion.sonando .play svg { fill: var(--boton-texto) }
+.info { min-width: 0 }
+.info .nom { font-weight: 600; display: flex; gap: 6px; align-items: baseline }
+.info .nom .i { font-family: var(--f-num); color: var(--texto2); font-size: 12px }
+.info .det { color: var(--texto2); font-size: 12px; overflow-wrap: anywhere }
+.info .cifras { font-family: var(--f-num); font-size: 11px; color: var(--texto2); font-variant-numeric: tabular-nums }
+canvas.roll { width: 100%; height: 58px; display: block; border-radius: 5px; background: var(--fondo); border: 1px solid var(--borde) }
+.voto { display: flex; gap: 4px }
+.voto button { background: transparent; border: 1px solid var(--borde); border-radius: 6px; padding: 4px 9px; font-size: 12px; color: var(--texto2) }
+.voto button[aria-pressed="true"].si { border-color: var(--bien); color: var(--bien) }
+.voto button[aria-pressed="true"].no { border-color: var(--mal); color: var(--mal) }
+
+.pie { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; color: var(--texto2); font-size: 12.5px }
+.pie .principal { background: var(--boton); color: var(--boton-texto); border: 0; border-radius: 7px; padding: 8px 14px; font: 600 13px var(--f-titulo) }
+#copiado { color: var(--bien) }
+textarea { width: 100%; min-height: 110px; background: var(--barra); color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; padding: 10px; font: 12px/1.5 var(--f-num) }
+
+@media (max-width: 720px) {
+  .opcion { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "p i v" "r r r"; row-gap: 8px }
+  .play { grid-area: p } .info { grid-area: i } .voto { grid-area: v } canvas.roll { grid-area: r }
+  .controles { margin-left: 0 }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+<div class="envoltura">
+  <header>
+    <div class="logo" aria-hidden="true">P</div>
+    <h1>P.Midi · modo acordes</h1>
+    <p>Prueba del concepto nuevo con dos estilos: la progresión de acordes es la melodía, y encima van arpegios y notas que la complementan. Si esto es lo que buscas, lo extiendo al resto de estilos. Marca «Bien» o «Mal» y copia tus valoraciones al final.</p>
+  </header>
+
+  <nav class="grupos" id="grupos" aria-label="Casos"></nav>
+
+  <section class="caso" id="caso" aria-live="polite"></section>
+
+  <div class="pie">
+    <button class="principal" id="copiar" type="button">Copiar valoraciones</button>
+    <span id="cuenta"></span>
+    <span id="copiado" hidden>Copiado. Pégalo en el chat.</span>
+  </div>
+  <textarea id="resumen" hidden readonly aria-label="Valoraciones"></textarea>
+</div>
+
+<script>
+let CASOS = [];
+
+const DESC = {
+  "01": "Trap: tríadas, quintas, add9 y sus2; arriba, figuras de campana en tresillos y semicorcheas.",
+  "02": "Neo soul: 7.ª, 9.ª y 11.ª sin fundamental, empujados o rodados; arriba, notas sueltas tipo Rhodes.",
+  "zz": "",
+  "01": "Trap solo, con las reglas medidas en tus 108 temas.",
+  "02": "Trap con el filtro de Metro Boomin: grados, intervalos y ráfagas de Metro.",
+  "03": "Trap con el filtro de Southside: más medio tono y el ♭6 que cae al 5.",
+  "04": "Solo productor (estilo «Ninguno»): perfil completo de Metro.",
+  "05": "Solo productor (estilo «Ninguno»): perfil completo de Southside.",
+  "06": "Variedad al 0 %: las 5 opciones son variaciones de una misma idea.",
+  "07": "Variedad al 100 %: cada opción va por su lado. Misma semilla que el caso 06.",
+  "08": "Drill: ritmo 3+3+2 y compases pares casi vacíos.",
+  "09": "Boom bap: «chops» de 1–3 notas con swing de MPC.",
+  "10": "Jazz rap: acordes extendidos, swing y apoyaturas cromáticas.",
+  "11": "R&B: por grados conjuntos y melismas al final de frase.",
+  "12": "Neo soul: lento, con 9.ª y 11.ª y groove atrasado.",
+  "13": "Soul clásico: mayor, cantable y muchas notas del acorde.",
+  "14": "Blues de 8 compases: forma AAB y shuffle.",
+  "15": "Combinación que no pega a propósito: soul clásico + Southside."
+};
+const TIPOS = { triada: "tríadas", quinta: "quintas", add9: "add9", sus2: "sus2", sus4: "sus4", septima: "7.ª", novena: "9.ª", oncena: "11.ª / 13.ª" };
+const VOICINGS = { cerrado: "cerrado", sin_fundamental: "sin fundamental", quinta: "quinta y octava" };
+const RITMOS = { sostenido: "sostenidos", pulso: "en 1 y 3", charleston: "charleston", empujado: "empujados", gospel: "gospel (1, 2 y 4)", shuffle: "shuffle", golpes: "golpes cortos" };
+const GRUPOS = [["Prueba del modo acordes", ["01","02"]]];
+
+const almacen = {
+  leer(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let votos = almacen.leer("pmidi-votos-acordes1", {});
+const tempos = {};
+
+// ---------------------------------------------------------------- piano sencillo (Web Audio)
+let ctx = null, salida = null;
+function audio() {
+  if (ctx) return ctx;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -14; comp.ratio.value = 3;
+  salida = ctx.createGain(); salida.gain.value = 0.9;
+  // Sala pequeña: impulso de ruido que se apaga.
+  const len = Math.floor(ctx.sampleRate * 1.6), imp = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = imp.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+  const rev = ctx.createConvolver(); rev.buffer = imp;
+  const humedo = ctx.createGain(); humedo.gain.value = 0.16;
+  salida.connect(comp); salida.connect(rev); rev.connect(humedo); humedo.connect(comp);
+  comp.connect(ctx.destination);
+  return ctx;
+}
+function nota(bus, t, dur, midi, vel) {
+  const f = 440 * Math.pow(2, (midi - 69) / 12);
+  const amp = Math.pow(vel / 127, 1.6) * 0.32;
+  const tau = 0.9 * Math.pow(261.6 / f, 0.35);  // las agudas se apagan antes
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(amp, t + 0.006);
+  g.gain.setTargetAtTime(amp * 0.25, t + 0.006, tau * 0.35);
+  g.gain.setTargetAtTime(0, t + 0.06, tau * 1.6);
+  const fin = t + Math.max(dur, 0.08);
+  g.gain.setTargetAtTime(0, fin, 0.07);
+  const filtro = ctx.createBiquadFilter(); filtro.type = "lowpass";
+  filtro.frequency.setValueAtTime(Math.min(f * 9, 12000), t);
+  filtro.frequency.setTargetAtTime(Math.min(f * 2.5, 9000), t, 0.25);
+  filtro.Q.value = 0.4;
+  const parciales = [[1, "triangle", 1], [2, "sine", 0.35], [3, "sine", 0.12], [4.01, "sine", 0.05]];
+  parciales.forEach(([m, tipo, a]) => {
+    const o = ctx.createOscillator(); o.type = tipo; o.frequency.value = f * m;
+    const ga = ctx.createGain(); ga.gain.value = a;
+    o.connect(ga); ga.connect(filtro);
+    o.start(t); o.stop(fin + 0.6);
+  });
+  filtro.connect(g); g.connect(bus);
+}
+
+// ---------------------------------------------------------------- reproducción
+let actual = null;  // { caso, op, bus, inicio, dur, temporizador }
+let repetir = almacen.leer("pmidi-repetir", true);
+let conAcordes = true;
+
+function parar() {
+  if (!actual) return;
+  clearTimeout(actual.temporizador);
+  const b = actual.bus, t = ctx.currentTime;
+  b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0, t + 0.05);
+  setTimeout(() => b.disconnect(), 200);
+  const fila = document.querySelector(`.opcion[data-op="${actual.op}"]`);
+  if (fila) fila.classList.remove("sonando");
+  actual = null;
+  actualizarBotones();
+}
+function programar(c, o, t0) {
+  const bpm = tempos[c.id] || c.bpm, s = 60 / bpm;
+  c.ops[o].n.forEach(([ini, d, m, v, canal]) => {
+    if (canal !== 1 && !conAcordes) return;  // conAcordes = suena lo de encima
+    nota(actual.bus, t0 + ini * s, d * s, m, canal === 1 ? v * 0.62 : v);
+  });
+  return 32 * s;  // 8 compases de 4 negras
+}
+function tocar(c, o) {
+  const mismo = actual && actual.caso === c.id && actual.op === o;
+  parar();
+  if (mismo) return;
+  audio();
+  if (ctx.state === "suspended") ctx.resume();
+  const bus = ctx.createGain(); bus.connect(salida);
+  actual = { caso: c.id, op: o, bus };
+  const vuelta = (t0) => {
+    if (!actual || actual.bus !== bus) return;
+    actual.inicio = t0;
+    actual.dur = programar(c, o, t0);
+    actual.temporizador = setTimeout(() => {
+      if (!actual || actual.bus !== bus) return;
+      if (repetir) vuelta(t0 + actual.dur); else parar();
+    }, Math.max(0, (t0 + actual.dur - ctx.currentTime - 0.25) * 1000));
+  };
+  vuelta(ctx.currentTime + 0.06);
+  document.querySelector(`.opcion[data-op="${o}"]`).classList.add("sonando");
+  actualizarBotones();
+  requestAnimationFrame(dibujarCabezal);
+}
+
+// ---------------------------------------------------------------- dibujo
+const ICONO_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>';
+const ICONO_PAUSA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+function color(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function dibujarRoll(canvas, notas, cabezal) {
+  const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (!r.width) return;
+  canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+  const g = canvas.getContext("2d"); g.scale(dpr, dpr);
+  const W = r.width, H = r.height, tot = 32;
+  let lo = 127, hi = 0; notas.forEach(n => { lo = Math.min(lo, n[2]); hi = Math.max(hi, n[2]); });
+  lo -= 1; hi += 1; const filas = Math.max(hi - lo + 1, 12), alto = (H - 6) / filas;
+  g.strokeStyle = color("--borde"); g.lineWidth = 1;
+  for (let b = 1; b < 8; b++) { const x = Math.round(b * W / 8) + 0.5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  [1, 0].forEach(capa => {  // primero los acordes (más suaves), encima la melodía
+    if (capa === 0 && !conAcordes) return;
+    g.fillStyle = color(capa === 1 ? "--acorde" : "--nota");
+    notas.forEach(([ini, d, m, , canal]) => {
+      if ((canal || 0) !== capa) return;
+      const x = ini / tot * W, w = Math.max(2, d / tot * W - 1), y = 3 + (hi - m) * alto;
+      g.fillRect(x, y, w, Math.max(2, alto - 1));
+    });
+  });
+  if (cabezal != null) { g.fillStyle = color("--texto"); g.fillRect(cabezal * W, 0, 1.5, H); }
+}
+function dibujarCabezal() {
+  if (!actual) return;
+  const c = CASOS.find(x => x.id === actual.caso), fila = document.querySelector(`.opcion[data-op="${actual.op}"]`);
+  if (c && fila && actual.dur) {
+    const p = ((ctx.currentTime - actual.inicio) / actual.dur);
+    dibujarRoll(fila.querySelector("canvas"), c.ops[actual.op].n, p >= 0 && p <= 1 ? p : null);
+  }
+  requestAnimationFrame(dibujarCabezal);
+}
+function actualizarBotones() {
+  document.querySelectorAll(".opcion").forEach(f => {
+    const son = actual && Number(f.dataset.op) === actual.op && f.closest(".caso").dataset.caso === actual.caso;
+    const b = f.querySelector(".play");
+    b.innerHTML = son ? ICONO_PAUSA : ICONO_PLAY;
+    b.setAttribute("aria-label", (son ? "Parar " : "Tocar ") + f.querySelector(".nom span:last-child").textContent);
+    if (!son) dibujarRoll(f.querySelector("canvas"), CASOS.find(x => x.id === f.closest(".caso").dataset.caso).ops[f.dataset.op].n, null);
+  });
+}
+
+// ---------------------------------------------------------------- páginas
+function numero(c) { return c.id.slice(0, 2); }
+function pintarGrupos(sel) {
+  const nav = document.getElementById("grupos"); nav.innerHTML = "";
+  GRUPOS.forEach(([nombre, ids]) => {
+    const div = document.createElement("div"); div.className = "grupo";
+    div.innerHTML = `<span class="et">${nombre}</span>`;
+    ids.forEach(n => {
+      const c = CASOS.find(x => numero(x) === n); if (!c) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip";
+      b.setAttribute("aria-current", c.id === sel ? "true" : "false");
+      b.innerHTML = `<span class="n">${n}</span>${c.titulo}`;
+      b.onclick = () => { location.hash = "caso-" + n; };
+      div.appendChild(b);
+    });
+    nav.appendChild(div);
+  });
+}
+function pintarCaso(c) {
+  parar();
+  const s = document.getElementById("caso"); s.dataset.caso = c.id;
+  const bpm = tempos[c.id] || c.bpm;
+  s.innerHTML = `
+    <div class="cabecera">
+      <h2>${numero(c)} · ${c.titulo}</h2>
+      <div class="controles">
+        <div class="pildora"><label for="bpm">BPM</label><input id="bpm" type="number" min="50" max="200" step="1" value="${Math.round(bpm)}"></div>
+        <button class="alternar" id="acordesBtn" type="button" aria-pressed="${!conAcordes}">Solo acordes</button>
+        <button class="alternar" id="repetir" type="button" aria-pressed="${repetir}">Repetir</button>
+      </div>
+      <p class="desc">${DESC[numero(c)] || ""}</p>
+    </div>` + c.ops.map((o, i) => `
+    <div class="opcion" data-op="${i}">
+      <button class="play" type="button"></button>
+      <div class="info">
+        <div class="nom"><span class="i">${i + 1}</span><span>${o.caracter}</span></div>
+        <div class="det">${o.escala} · ${o.prog}</div>
+        <div class="det">Acordes: ${TIPOS[o.tipo] || o.tipo} · ${VOICINGS[o.voicing] || o.voicing} · ${RITMOS[o.ritmo] || o.ritmo}</div>
+
+      </div>
+      <canvas class="roll" aria-label="Piano roll de la opción ${i + 1}"></canvas>
+      <div class="voto" role="group" aria-label="Valoración">
+        <button type="button" class="si" data-v="bien">Bien</button>
+        <button type="button" class="no" data-v="mal">Mal</button>
+      </div>
+    </div>`).join("");
+  s.querySelectorAll(".opcion").forEach(f => {
+    const i = Number(f.dataset.op);
+    f.querySelector(".play").onclick = () => tocar(c, i);
+    f.querySelectorAll(".voto button").forEach(b => {
+      const k = c.id + "/" + i;
+      b.setAttribute("aria-pressed", votos[k] === b.dataset.v ? "true" : "false");
+      b.onclick = () => {
+        votos[k] = votos[k] === b.dataset.v ? undefined : b.dataset.v;
+        if (!votos[k]) delete votos[k];
+        almacen.guardar("pmidi-votos-acordes1", votos);
+        f.querySelectorAll(".voto button").forEach(x => x.setAttribute("aria-pressed", votos[k] === x.dataset.v ? "true" : "false"));
+        contar();
+      };
+    });
+  });
+  const inp = document.getElementById("bpm");
+  inp.onchange = () => { const v = Math.min(200, Math.max(50, Number(inp.value) || c.bpm)); inp.value = v; tempos[c.id] = v; if (actual) { const o = actual.op; parar(); tocar(c, o); } };
+  const acb = document.getElementById("acordesBtn");
+  acb.onclick = () => { conAcordes = !conAcordes; acb.setAttribute("aria-pressed", !conAcordes); almacen.guardar("pmidi-acordes", conAcordes); actualizarBotones(); };
+  const rep = document.getElementById("repetir");
+  rep.onclick = () => { repetir = !repetir; rep.setAttribute("aria-pressed", repetir); almacen.guardar("pmidi-repetir", repetir); };
+  actualizarBotones();
+}
+function contar() {
+  const n = Object.keys(votos).length;
+  document.getElementById("cuenta").textContent = n ? `${n} de 10 opciones valoradas` : "Aún no has valorado ninguna opción.";
+}
+function texto() {
+  const lineas = ["Valoraciones del modo acordes (prueba trap y neo soul):"];
+  CASOS.forEach(c => {
+    const v = c.ops.map((o, i) => votos[c.id + "/" + i] ? `${i + 1} ${o.caracter}: ${votos[c.id + "/" + i]}` : null).filter(Boolean);
+    if (v.length) lineas.push(`${numero(c)} ${c.titulo} — ${v.join("; ")}`);
+  });
+  return lineas.join("\n");
+}
+document.getElementById("copiar").onclick = () => {
+  const t = texto(), area = document.getElementById("resumen"), ok = document.getElementById("copiado");
+  area.value = t; area.hidden = false;
+  const fallo = () => { area.focus(); area.select(); ok.hidden = true; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => { ok.hidden = false; }, fallo); else fallo();
+};
+
+function ruta() {
+  const m = /^#caso-(\d\d)$/.exec(location.hash);
+  const c = (m && CASOS.find(x => numero(x) === m[1])) || CASOS[0];
+  pintarGrupos(c.id); pintarCaso(c);
+}
+window.addEventListener("hashchange", () => { if (CASOS.length) ruta(); });
+window.addEventListener("resize", () => { if (CASOS.length) actualizarBotones(); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (CASOS.length) actualizarBotones(); });
+new MutationObserver(() => { if (CASOS.length) actualizarBotones(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    const c = CASOS.find(x => x.id === document.getElementById("caso").dataset.caso);
+    tocar(c, actual ? actual.op : 0);
+  }
+});
+contar();
+document.getElementById("caso").innerHTML = '<div class="cabecera"><h2>Cargando las melodías…</h2></div>';
+fetch("datos.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { CASOS = d; ruta(); })
+  .catch(() => { document.getElementById("caso").innerHTML = '<div class="cabecera"><h2>No se pudieron cargar las melodías</h2><p class="desc">Recarga la página.</p></div>'; });
+</script>

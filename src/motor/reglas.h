@@ -41,6 +41,17 @@ struct CapaAcordes {
     int vel_min = 55, vel_max = 80;
 };
 
+// Notas que complementan a los acordes por encima (arpegios y adornos dentro de la escala).
+struct Complemento {
+    std::vector<std::pair<std::vector<int>, double>> figuras;  // ritmo en ticks desde el inicio de la figura -> peso
+    std::map<int, double> inicio;  // semicorchea del compás donde empieza la figura -> peso
+    double paso_escala = 0.2;      // probabilidad de nota de paso de la escala entre dos notas del acorde
+    int rango = 14;                // semitonos por encima del acorde
+    int vel_min = 60, vel_max = 90;
+    double legato = 0.85;
+    double densidad = 0.6;         // proporción de compases con figura (en el carácter «Con adornos»)
+};
+
 struct Perfil {
     std::string id, nombre, tipo, fuente;
 
@@ -80,6 +91,8 @@ struct Perfil {
 
     std::map<std::string, double> extensiones;  // tipo de acorde: triada, quinta, add9, sus2, septima, novena, oncena
     CapaAcordes acordes;
+    Complemento complemento;
+    std::map<std::string, double> arpegios;  // cómo se arpegia el acorde: arp8, arp16, tresillo, rodado
     std::vector<std::string> revisar;
 };
 

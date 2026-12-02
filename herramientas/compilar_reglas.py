@@ -430,6 +430,34 @@ for clave, perfil in list(ESTILOS.items()) + [("metro_boomin", METRO), ("southsi
 for clave in ["rnb", "neo_soul", "soul_clasico"]:
     ESTILOS[clave]["registro"]["centro"] = 67
 
+# ---------------------------------------------------------------- modo acordes (concepto de P.P., 2 dic. 2026)
+# La «melodía» son los acordes. Encima, figuras de arpegio y notas que complementan (dentro de la escala).
+# Ritmos de figura en ticks (960 por negra): 240 = semicorchea, 320 = corchea de tresillo, 480 = corchea.
+def complemento(figuras, inicio, paso_escala, rango, velocity, legato, densidad):
+    return {"figuras": [{"ritmo": r, "peso": w} for r, w in figuras], "inicio": inicio, "paso_escala": paso_escala,
+            "rango": rango, "velocity": velocity, "legato": legato, "densidad": densidad}
+
+
+COMP_TRAP = complemento(
+    [([0, 320, 640], 3), ([0, 240, 480, 720], 2), ([0, 480, 960, 1440], 2), ([0, 720, 1440], 2),
+     ([0, 160, 320, 480, 640, 800], 1)],
+    {"0": 3, "8": 3, "12": 2, "4": 1}, 0.15, 14, [70, 100], 0.8, 0.55)
+COMP_NEO = complemento(
+    [([0, 480, 960], 3), ([0, 240, 480, 720, 960], 2), ([0, 960], 2), ([0, 120], 2)],
+    {"8": 3, "12": 2, "4": 1, "0": 1}, 0.35, 12, [50, 80], 1.0, 0.5)
+COMPLEMENTOS = {
+    "trap": (COMP_TRAP, {"arp8": 40, "tresillo": 35, "arp16": 25}),
+    "metro_boomin": (COMP_TRAP, {"arp8": 45, "tresillo": 35, "arp16": 20}),
+    "southside": (COMP_TRAP, {"tresillo": 45, "arp16": 35, "arp8": 20}),
+    "neo_soul": (COMP_NEO, {"rodado": 60, "arp8": 25, "tresillo": 15}),
+}
+for clave, perfil in list(ESTILOS.items()) + [("metro_boomin", METRO), ("southside", SOUTHSIDE)]:
+    comp, arp = COMPLEMENTOS.get(clave, (COMP_TRAP if clave in ("drill", "boom_bap") else COMP_NEO, {"arp8": 1}))
+    perfil["complemento"] = comp
+    perfil["arpegios_acorde"] = normaliza(arp)
+    if clave not in COMPLEMENTOS:
+        perfil["revisar"].append("modo acordes: complemento y arpegios provisionales (pendiente tras validar trap y neo soul)")
+
 PRODUCTORES = {"metro_boomin": METRO, "southside": SOUTHSIDE}
 
 REGLAS = {
@@ -442,7 +470,8 @@ REGLAS = {
         "nota": "Estilo + productor (aprobado el 1 dic. 2026): del productor, grados, transiciones, intervalos y ráfagas; el resto, del estilo. Desde el 2 dic. también el tipo de acorde (add9, sus2...) es del productor. [REVISAR]",
         "del_productor": ["grados", "transiciones", "intervalos", "adornos.rafaga", "extensiones"],
     },
-    "caracteres": ["Cantable", "Rítmica", "Con saltos", "Arpegio", "Pregunta-resp."],
+    # Caracteres del modo acordes. [REVISAR: nombres nuevos; el boceto de interfaz usa los de la línea melódica]
+    "caracteres": ["Sostenida", "Rítmica", "Arpegiada", "Con adornos", "Pregunta-resp."],
     "estilos": ESTILOS,
     "productores": PRODUCTORES,
 }

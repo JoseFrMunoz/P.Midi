@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 CLI="${1:-build/pmidi-cli}"
 OUT=pruebas/escucha/parte1
-rm -rf "$OUT"/[0-9][0-9]_*  # solo los casos: se conservan LEEME.md, escucha.html y datos.json
+rm -rf "${OUT:?}"/[0-9][0-9]_*  # solo los casos: se conservan LEEME.md, escucha.html y datos.json
 mkdir -p "$OUT"
 
 caso() {  # nombre, y el resto son opciones de pmidi-cli

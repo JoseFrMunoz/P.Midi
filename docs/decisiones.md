@@ -11,7 +11,7 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 
 ## Generación
 
-- **Melodía con acordes** (cambiado el 2 dic. 2026): cada opción lleva la melodía y su capa de acordes, con la complejidad de cada estilo (tríadas, quintas, add9, sus, 7.ª, 9.ª, 11.ª/13.ª). Ni bajo ni batería. Detalle en `docs/estudio/acordes-por-estilo.md`.
+- **Concepto de melodía** (P.P., 2 dic. 2026): la «melodía» de P.Midi **son los acordes**. La progresión es la base (tríadas, quintas, 7.ª, 9.ª, 11.ª según el estilo; con ritmo, en bloque o arpegiada según el estilo) y sobre ella se trabaja: velocity, swing, arpegios por encima dentro de la escala y notas que complementan. La nota de arriba de los acordes no tiene que formar melodía. Ni bajo ni batería. Siguen 8 compases y 5 opciones. **En prueba con trap y neo soul hasta el visto bueno de P.P.**
 - **Longitud:** 8 compases siempre.
 - **Opciones:** 5 por generación, dinámicas y con progresiones complejas, nada repetitivas.
 - **Variedad (0–100 %):** controla cuánto se diferencian las 5 opciones entre sí, de menos a más variables.
