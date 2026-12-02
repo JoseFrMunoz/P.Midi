@@ -34,6 +34,7 @@ Metricas medir(const Melodia& m, const Reglas& r) {
     const Escala& e = r.escala(m.escala);
     std::vector<const Nota*> esq;
     for (const auto& n : m.notas) {
+        if (n.acorde) continue;
         if (n.adorno) ++x.adornos;
         else esq.push_back(&n);
     }
@@ -78,8 +79,11 @@ Metricas medir(const Melodia& m, const Reglas& r) {
 
     // Ráfagas: notas del esqueleto seguidas de un adorno con la misma altura.
     int conRafaga = 0;
-    for (size_t i = 0; i + 1 < m.notas.size(); ++i)
-        if (!m.notas[i].adorno && m.notas[i + 1].adorno && m.notas[i + 1].altura == m.notas[i].altura) ++conRafaga;
+    std::vector<const Nota*> mel;
+    for (const auto& n : m.notas)
+        if (!n.acorde) mel.push_back(&n);
+    for (size_t i = 0; i + 1 < mel.size(); ++i)
+        if (!mel[i]->adorno && mel[i + 1]->adorno && mel[i + 1]->altura == mel[i]->altura) ++conRafaga;
     x.pctRafaga = 100.0 * conRafaga / x.notas;
 
     std::sort(alturas.begin(), alturas.end());

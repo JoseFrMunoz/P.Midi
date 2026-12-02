@@ -228,12 +228,13 @@
   ]
  },
  "combinar": {
-  "nota": "Estilo + productor (aprobado el 1 dic. 2026): del productor, grados, transiciones, intervalos y ráfagas; el resto, del estilo.",
+  "nota": "Estilo + productor (aprobado el 1 dic. 2026): del productor, grados, transiciones, intervalos y ráfagas; el resto, del estilo. Desde el 2 dic. también el tipo de acorde (add9, sus2...) es del productor. [REVISAR]",
   "del_productor": [
    "grados",
    "transiciones",
    "intervalos",
-   "adornos.rafaga"
+   "adornos.rafaga",
+   "extensiones"
   ]
  },
  "caracteres": [
@@ -434,7 +435,7 @@
       "i",
       "i"
      ],
-     "peso": 8.6603,
+     "peso": 3.0311,
      "peso_medido": 75
     },
     {
@@ -534,8 +535,26 @@
       "iv",
       "iv"
      ],
-     "peso": 3.4641,
+     "peso": 1.2124,
      "peso_medido": 12
+    },
+    {
+     "acordes": [
+      "i",
+      "iv",
+      "bII",
+      "V"
+     ],
+     "peso": 1.5
+    },
+    {
+     "acordes": [
+      "i",
+      "bVI",
+      "i",
+      "V"
+     ],
+     "peso": 1.5
     }
    ],
    "adornos": {
@@ -575,19 +594,45 @@
     "acento": 10
    },
    "extensiones": {
-    "triada": 1.0
+    "triada": 0.4,
+    "add9": 0.2,
+    "septima": 0.15,
+    "sus2": 0.1,
+    "quinta": 0.1,
+    "novena": 0.05
    },
    "revisar": [
     "progresiones: pesos aplanados con raíz cuadrada",
     "velocity",
     "humanizar.velocity",
     "registro.rango (+2 semitonos de margen)",
-    "ritmo.tresillos_pct (medido 9 %, con falsos positivos hasta 3 %)"
+    "ritmo.tresillos_pct (medido 9 %, con falsos positivos hasta 3 %)",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
    ],
    "escalas": {
     "menor_natural": 0.85,
     "menor_armonica": 0.08,
     "frigia": 0.07
+   },
+   "acordes": {
+    "voicings": {
+     "cerrado": 1.0
+    },
+    "ritmos": {
+     "sostenido": 0.65,
+     "pulso": 0.2,
+     "empujado": 0.15
+    },
+    "notas_min": 3,
+    "notas_max": 4,
+    "registro": [
+     50,
+     67
+    ],
+    "velocity": [
+     55,
+     78
+    ]
    }
   },
   "drill": {
@@ -746,6 +791,24 @@
       "bII"
      ],
      "peso": 1
+    },
+    {
+     "acordes": [
+      "i",
+      "iv",
+      "i",
+      "iv"
+     ],
+     "peso": 2
+    },
+    {
+     "acordes": [
+      "i",
+      "bVI",
+      "iiø7",
+      "V"
+     ],
+     "peso": 1
     }
    ],
    "adornos": {
@@ -784,7 +847,11 @@
     "acento": 12
    },
    "extensiones": {
-    "triada": 1.0
+    "triada": 0.45,
+    "sus4": 0.2,
+    "septima": 0.15,
+    "quinta": 0.1,
+    "add9": 0.1
    },
    "revisar": [
     "grados (plantilla, no medido)",
@@ -794,8 +861,28 @@
     "humanizar",
     "registro",
     "compas_par_densidad 0,45 («compases alternos casi vacíos»)",
-    "ráfagas en drill (no medidas)"
-   ]
+    "ráfagas en drill (no medidas)",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
+   ],
+   "acordes": {
+    "voicings": {
+     "cerrado": 1.0
+    },
+    "ritmos": {
+     "sostenido": 0.7,
+     "pulso": 0.3
+    },
+    "notas_min": 3,
+    "notas_max": 4,
+    "registro": [
+     48,
+     65
+    ],
+    "velocity": [
+     55,
+     78
+    ]
+   }
   },
   "boom_bap": {
    "nombre": "Boom bap",
@@ -959,6 +1046,24 @@
       "IVmaj7"
      ],
      "peso": 1
+    },
+    {
+     "acordes": [
+      "iv7",
+      "iv7",
+      "i7",
+      "i7"
+     ],
+     "peso": 2
+    },
+    {
+     "acordes": [
+      "ii7",
+      "V7",
+      "Imaj7",
+      "Imaj7"
+     ],
+     "peso": 1
     }
    ],
    "adornos": {
@@ -996,9 +1101,10 @@
     "acento": 10
    },
    "extensiones": {
-    "triada": 0.3,
-    "septima": 0.5,
-    "novena": 0.2
+    "septima": 0.45,
+    "novena": 0.4,
+    "oncena": 0.1,
+    "triada": 0.05
    },
    "revisar": [
     "grados (plantilla, no medido)",
@@ -1007,7 +1113,8 @@
     "velocity",
     "humanizar",
     "registro",
-    "modo de ritmo «chops» (grupos de 1–3 notas y silencio)"
+    "modo de ritmo «chops» (grupos de 1–3 notas y silencio)",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
    ],
    "formas": {
     "4": [
@@ -1029,6 +1136,27 @@
       ],
       "peso": 1.0
      }
+    ]
+   },
+   "acordes": {
+    "voicings": {
+     "cerrado": 0.6,
+     "sin_fundamental": 0.4
+    },
+    "ritmos": {
+     "golpes": 0.45,
+     "sostenido": 0.35,
+     "pulso": 0.2
+    },
+    "notas_min": 4,
+    "notas_max": 4,
+    "registro": [
+     50,
+     67
+    ],
+    "velocity": [
+     55,
+     80
     ]
    }
   },
@@ -1235,8 +1363,9 @@
     "acento": 10
    },
    "extensiones": {
-    "septima": 0.5,
-    "novena": 0.5
+    "novena": 0.45,
+    "oncena": 0.35,
+    "septima": 0.2
    },
    "revisar": [
     "grados (plantilla, no medido)",
@@ -1245,8 +1374,30 @@
     "velocity",
     "humanizar",
     "registro",
-    "apoyatura cromática (teoría de jazz general)"
-   ]
+    "apoyatura cromática (teoría de jazz general)",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
+   ],
+   "acordes": {
+    "voicings": {
+     "sin_fundamental": 0.75,
+     "cerrado": 0.25
+    },
+    "ritmos": {
+     "charleston": 0.45,
+     "sostenido": 0.3,
+     "empujado": 0.25
+    },
+    "notas_min": 4,
+    "notas_max": 4,
+    "registro": [
+     50,
+     67
+    ],
+    "velocity": [
+     50,
+     75
+    ]
+   }
   },
   "rnb": {
    "nombre": "R&B",
@@ -1419,6 +1570,33 @@
       "vii7"
      ],
      "peso": 1
+    },
+    {
+     "acordes": [
+      "Imaj7",
+      "IVmaj7",
+      "Imaj7",
+      "IVmaj7"
+     ],
+     "peso": 3
+    },
+    {
+     "acordes": [
+      "ii7",
+      "V7",
+      "Imaj7",
+      "Imaj7"
+     ],
+     "peso": 2
+    },
+    {
+     "acordes": [
+      "bVIImaj7",
+      "Imaj7",
+      "bVIImaj7",
+      "Imaj7"
+     ],
+     "peso": 1
     }
    ],
    "adornos": {
@@ -1438,7 +1616,7 @@
    },
    "notas_acorde_pct": 60,
    "registro": {
-    "centro": 64,
+    "centro": 67,
     "rango": 17
    },
    "humanizar": {
@@ -1456,8 +1634,9 @@
     "acento": 8
    },
    "extensiones": {
-    "septima": 0.5,
-    "novena": 0.5
+    "novena": 0.45,
+    "septima": 0.35,
+    "oncena": 0.2
    },
    "revisar": [
     "grados (plantilla, no medido)",
@@ -1467,8 +1646,30 @@
     "humanizar",
     "registro",
     "melisma al final de frase (sin cifras en las fuentes)",
-    "registro G3–C5 leído en notación científica"
-   ]
+    "registro G3–C5 leído en notación científica",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
+   ],
+   "acordes": {
+    "voicings": {
+     "cerrado": 0.5,
+     "sin_fundamental": 0.5
+    },
+    "ritmos": {
+     "sostenido": 0.55,
+     "empujado": 0.25,
+     "pulso": 0.2
+    },
+    "notas_min": 4,
+    "notas_max": 4,
+    "registro": [
+     48,
+     64
+    ],
+    "velocity": [
+     48,
+     72
+    ]
+   }
   },
   "neo_soul": {
    "nombre": "Neo soul",
@@ -1624,6 +1825,24 @@
       "bVIImaj7"
      ],
      "peso": 2
+    },
+    {
+     "acordes": [
+      "ii9",
+      "V13sus",
+      "Imaj9",
+      "Imaj9"
+     ],
+     "peso": 2
+    },
+    {
+     "acordes": [
+      "i11",
+      "bVImaj9",
+      "bVII13sus",
+      "i11"
+     ],
+     "peso": 2
     }
    ],
    "adornos": {
@@ -1643,7 +1862,7 @@
    },
    "notas_acorde_pct": 60,
    "registro": {
-    "centro": 64,
+    "centro": 67,
     "rango": 17
    },
    "humanizar": {
@@ -1661,9 +1880,9 @@
     "acento": 8
    },
    "extensiones": {
-    "septima": 0.3,
-    "novena": 0.5,
-    "oncena": 0.2
+    "oncena": 0.45,
+    "novena": 0.4,
+    "septima": 0.15
    },
    "revisar": [
     "grados (plantilla, no medido)",
@@ -1673,8 +1892,30 @@
     "humanizar",
     "registro",
     "fin de frase en 9.ª y 11.ª (pasos 2 y 4)",
-    "registro G3–D5 leído en notación científica"
-   ]
+    "registro G3–D5 leído en notación científica",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
+   ],
+   "acordes": {
+    "voicings": {
+     "sin_fundamental": 0.7,
+     "cerrado": 0.3
+    },
+    "ritmos": {
+     "empujado": 0.45,
+     "sostenido": 0.4,
+     "pulso": 0.15
+    },
+    "notas_min": 4,
+    "notas_max": 5,
+    "registro": [
+     48,
+     64
+    ],
+    "velocity": [
+     45,
+     70
+    ]
+   }
   },
   "soul_clasico": {
    "nombre": "Soul clásico",
@@ -1846,6 +2087,24 @@
       "I"
      ],
      "peso": 1
+    },
+    {
+     "acordes": [
+      "Imaj7",
+      "IVmaj7",
+      "V7sus",
+      "Imaj7"
+     ],
+     "peso": 2
+    },
+    {
+     "acordes": [
+      "I",
+      "vi7",
+      "ii7",
+      "V7sus"
+     ],
+     "peso": 2
     }
    ],
    "adornos": {
@@ -1865,7 +2124,7 @@
    },
    "notas_acorde_pct": 82,
    "registro": {
-    "centro": 65,
+    "centro": 67,
     "rango": 15
    },
    "humanizar": {
@@ -1883,8 +2142,9 @@
     "acento": 10
    },
    "extensiones": {
-    "triada": 0.7,
-    "septima": 0.3
+    "triada": 0.45,
+    "septima": 0.45,
+    "novena": 0.1
    },
    "revisar": [
     "grados (plantilla, no medido)",
@@ -1893,8 +2153,29 @@
     "velocity",
     "humanizar",
     "registro",
-    "registro G3–C5 leído en notación científica"
-   ]
+    "registro G3–C5 leído en notación científica",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
+   ],
+   "acordes": {
+    "voicings": {
+     "cerrado": 1.0
+    },
+    "ritmos": {
+     "gospel": 0.45,
+     "pulso": 0.3,
+     "sostenido": 0.25
+    },
+    "notas_min": 3,
+    "notas_max": 4,
+    "registro": [
+     48,
+     64
+    ],
+    "velocity": [
+     55,
+     80
+    ]
+   }
   },
   "blues": {
    "nombre": "Blues",
@@ -2113,7 +2394,9 @@
     "acento": 12
    },
    "extensiones": {
-    "septima": 1.0
+    "septima": 0.5,
+    "novena": 0.3,
+    "oncena": 0.2
    },
    "revisar": [
     "grados (plantilla, no medido)",
@@ -2123,7 +2406,8 @@
     "humanizar",
     "registro",
     "tempo por defecto 100–130 (shuffle medio)",
-    "apoyatura b3→3 (en MIDI es propuesta)"
+    "apoyatura b3→3 (en MIDI es propuesta)",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
    ],
    "formas": {
     "2": [
@@ -2136,6 +2420,27 @@
       ],
       "peso": 1.0
      }
+    ]
+   },
+   "acordes": {
+    "voicings": {
+     "cerrado": 0.6,
+     "sin_fundamental": 0.4
+    },
+    "ritmos": {
+     "shuffle": 0.65,
+     "pulso": 0.2,
+     "sostenido": 0.15
+    },
+    "notas_min": 4,
+    "notas_max": 4,
+    "registro": [
+     48,
+     65
+    ],
+    "velocity": [
+     58,
+     82
     ]
    }
   }
@@ -2330,7 +2635,7 @@
       "i",
       "i"
      ],
-     "peso": 6.6332,
+     "peso": 2.3216,
      "peso_medido": 44
     },
     {
@@ -2432,6 +2737,24 @@
      ],
      "peso": 2.4495,
      "peso_medido": 6
+    },
+    {
+     "acordes": [
+      "i",
+      "iv",
+      "v",
+      "i"
+     ],
+     "peso": 2
+    },
+    {
+     "acordes": [
+      "i",
+      "bII7",
+      "i",
+      "bII7"
+     ],
+     "peso": 1.5
     }
    ],
    "adornos": {
@@ -2471,7 +2794,11 @@
     "acento": 10
    },
    "extensiones": {
-    "triada": 1.0
+    "triada": 0.35,
+    "add9": 0.3,
+    "septima": 0.2,
+    "novena": 0.1,
+    "quinta": 0.05
    },
    "revisar": [
     "progresiones: pesos aplanados con raíz cuadrada",
@@ -2480,12 +2807,33 @@
     "registro.rango (+2 semitonos de margen)",
     "ritmo.tresillos_pct (medido 9 %, con falsos positivos hasta 3 %)",
     "swing (estudio: 0–10 %, sin contrastar)",
-    "escalas (color frigio y armónico)"
+    "escalas (color frigio y armónico)",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
    ],
    "escalas": {
     "menor_natural": 0.84,
     "frigia": 0.08,
     "menor_armonica": 0.08
+   },
+   "acordes": {
+    "voicings": {
+     "cerrado": 1.0
+    },
+    "ritmos": {
+     "sostenido": 0.7,
+     "pulso": 0.2,
+     "empujado": 0.1
+    },
+    "notas_min": 3,
+    "notas_max": 4,
+    "registro": [
+     50,
+     67
+    ],
+    "velocity": [
+     55,
+     78
+    ]
    }
   },
   "southside": {
@@ -2676,7 +3024,7 @@
       "i",
       "i"
      ],
-     "peso": 5.3852,
+     "peso": 1.8848,
      "peso_medido": 29
     },
     {
@@ -2756,6 +3104,15 @@
       "bII"
      ],
      "peso": 2
+    },
+    {
+     "acordes": [
+      "i",
+      "i",
+      "V",
+      "V"
+     ],
+     "peso": 1.5
     }
    ],
    "adornos": {
@@ -2795,7 +3152,11 @@
     "acento": 12
    },
    "extensiones": {
-    "triada": 1.0
+    "triada": 0.35,
+    "sus2": 0.25,
+    "quinta": 0.2,
+    "add9": 0.1,
+    "septima": 0.1
    },
    "revisar": [
     "progresiones: pesos aplanados con raíz cuadrada",
@@ -2804,12 +3165,32 @@
     "registro.rango (+2 semitonos de margen)",
     "ritmo.tresillos_pct (medido 9 %, con falsos positivos hasta 3 %)",
     "escalas (peso de la frigia)",
-    "progresiones con bII (sale del 24 % de temas con bII, no de una progresión medida)"
+    "progresiones con bII (sale del 24 % de temas con bII, no de una progresión medida)",
+    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
    ],
    "escalas": {
     "menor_natural": 0.72,
     "frigia": 0.2,
     "menor_armonica": 0.08
+   },
+   "acordes": {
+    "voicings": {
+     "cerrado": 1.0
+    },
+    "ritmos": {
+     "sostenido": 0.6,
+     "pulso": 0.4
+    },
+    "notas_min": 3,
+    "notas_max": 3,
+    "registro": [
+     50,
+     67
+    ],
+    "velocity": [
+     58,
+     82
+    ]
    }
   }
  }

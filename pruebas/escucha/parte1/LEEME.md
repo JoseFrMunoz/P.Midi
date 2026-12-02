@@ -1,6 +1,8 @@
 # Escucha de la parte 1
 
-15 casos con 5 opciones cada uno (75 MIDIs de 8 compases). Cada carpeta tiene un `informe.md` con la escala, la progresión oculta, la forma y las cifras de cada opción frente al perfil.
+15 casos con 5 opciones cada uno (75 MIDIs de 8 compases). Versión 2 (2 dic. 2026): cada opción lleva su capa de acordes; la melodía va en el canal 1 y los acordes en el 2.
+
+También se escuchan en el navegador abriendo `escucha.html` (necesita `datos.json` al lado). Cada carpeta tiene un `informe.md` con la escala, la progresión oculta, la forma y las cifras de cada opción frente al perfil.
 
 ## Cómo escucharlos
 

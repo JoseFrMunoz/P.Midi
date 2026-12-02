@@ -36,7 +36,19 @@ Acorde leerAcorde(const std::string& simbolo);
 Acorde acordeDiatonico(const Escala& e, int grado, int n);
 
 // Si el acorde (tal como está escrito) encaja con la escala elegida. Si no encaja y la escala
-// tiene 7 notas, se reconstruye diatónico sobre el mismo grado. `extra` añade notas (7.ª, 9.ª).
-Acorde adaptarAcorde(const Acorde& a, const Escala& e, bool comoEscrito, int extra);
+// tiene 7 notas, se reconstruye diatónico sobre el mismo grado. Después aplica el tipo de acorde
+// del perfil: "triada", "quinta", "add9", "sus2", "sus4", "septima", "novena" u "oncena" (11.ª en menores,
+// 13.ª en mayores y dominantes). "quinta" no cambia las notas del acorde: solo el voicing.
+Acorde adaptarAcorde(const Acorde& a, const Escala& e, bool comoEscrito, const std::string& tipo);
+
+// Voicing: alturas MIDI concretas de un acorde.
+struct OpcionesVoicing {
+    std::string estilo = "cerrado";  // "cerrado", "sin_fundamental" o "quinta"
+    int notas = 4;                   // cuántas notas (máximo)
+    int lo = 48, hi = 67;            // registro permitido
+    int techo = 127;                 // la nota más aguda no debe llegar aquí (melodía encima)
+    double centroPrevio = -1;        // centro del voicing anterior, para enlazar con poco movimiento
+};
+std::vector<int> voicing(const Acorde& a, int tonica, const OpcionesVoicing& o);
 
 }  // namespace pmidi

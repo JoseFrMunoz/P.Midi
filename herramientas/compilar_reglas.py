@@ -125,7 +125,9 @@ def progresiones_medidas(top, n=14):
     lista = sorted(acc.items(), key=lambda kv: -kv[1])[:n]
     # Pesos aplanados con raíz cuadrada para que salgan más progresiones distintas
     # (decisión: «progresiones complejas, nada repetitivas»). [REVISAR]
-    return [{"acordes": list(k), "peso": r3(v ** 0.5), "peso_medido": v} for k, v in lista]
+    # Las progresiones de un solo acorde (i – i – i – i) pesan menos: P.P. pide progresiones con movimiento. [REVISAR]
+    return [{"acordes": list(k), "peso": r3(v ** 0.5 * (0.35 if len(set(k)) == 1 else 1.0)), "peso_medido": v}
+            for k, v in lista]
 
 
 def carga(nombre):
@@ -381,6 +383,53 @@ ESTILOS = dict([
 ESTILOS["blues"]["formas"] = {"2": [{"forma": ["A", "A'", "B", "B'"], "peso": 1.0}]}
 ESTILOS["boom_bap"]["formas"] = {"4": [{"forma": ["A", "A'"], "peso": 1.0}], "2": [{"forma": ["A", "A'", "A", "A''"], "peso": 1.0}]}
 
+# ---------------------------------------------------------------- acordes (docs/estudio/acordes-por-estilo.md)
+def capa(ext, voicings, ritmos, notas, registro, velocity):
+    return {"extensiones": normaliza(ext),
+            "acordes": {"voicings": normaliza(voicings), "ritmos": normaliza(ritmos), "notas_min": notas[0],
+                        "notas_max": notas[1], "registro": registro, "velocity": velocity}}
+
+
+CAPAS = {
+    "trap": capa({"triada": 40, "add9": 20, "septima": 15, "sus2": 10, "quinta": 10, "novena": 5},
+                 {"cerrado": 1}, {"sostenido": 65, "pulso": 20, "empujado": 15}, (3, 4), [50, 67], [55, 78]),
+    "drill": capa({"triada": 45, "sus4": 20, "septima": 15, "quinta": 10, "add9": 10},
+                  {"cerrado": 1}, {"sostenido": 70, "pulso": 30}, (3, 4), [48, 65], [55, 78]),
+    "boom_bap": capa({"septima": 45, "novena": 40, "oncena": 10, "triada": 5},
+                     {"cerrado": 60, "sin_fundamental": 40}, {"golpes": 45, "sostenido": 35, "pulso": 20}, (4, 4), [50, 67], [55, 80]),
+    "jazz_rap": capa({"novena": 45, "oncena": 35, "septima": 20},
+                     {"sin_fundamental": 75, "cerrado": 25}, {"charleston": 45, "sostenido": 30, "empujado": 25}, (4, 4), [50, 67], [50, 75]),
+    "rnb": capa({"novena": 45, "septima": 35, "oncena": 20},
+                {"cerrado": 50, "sin_fundamental": 50}, {"sostenido": 55, "empujado": 25, "pulso": 20}, (4, 4), [48, 64], [48, 72]),
+    "neo_soul": capa({"oncena": 45, "novena": 40, "septima": 15},
+                     {"sin_fundamental": 70, "cerrado": 30}, {"empujado": 45, "sostenido": 40, "pulso": 15}, (4, 5), [48, 64], [45, 70]),
+    "soul_clasico": capa({"triada": 45, "septima": 45, "novena": 10},
+                         {"cerrado": 1}, {"gospel": 45, "pulso": 30, "sostenido": 25}, (3, 4), [48, 64], [55, 80]),
+    "blues": capa({"septima": 50, "novena": 30, "oncena": 20},
+                  {"cerrado": 60, "sin_fundamental": 40}, {"shuffle": 65, "pulso": 20, "sostenido": 15}, (4, 4), [48, 65], [58, 82]),
+    "metro_boomin": capa({"triada": 35, "add9": 30, "septima": 20, "novena": 10, "quinta": 5},
+                         {"cerrado": 1}, {"sostenido": 70, "pulso": 20, "empujado": 10}, (3, 4), [50, 67], [55, 78]),
+    "southside": capa({"triada": 35, "sus2": 25, "quinta": 20, "add9": 10, "septima": 10},
+                      {"cerrado": 1}, {"sostenido": 60, "pulso": 40}, (3, 3), [50, 67], [58, 82]),
+}
+PROG_EXTRA = {
+    "trap": [P(["i", "iv", "bII", "V"], 1.5), P(["i", "bVI", "i", "V"], 1.5)],
+    "metro_boomin": [P(["i", "iv", "v", "i"], 2), P(["i", "bII7", "i", "bII7"], 1.5)],
+    "southside": [P(["i", "i", "V", "V"], 1.5)],
+    "drill": [P(["i", "iv", "i", "iv"], 2), P(["i", "bVI", "iiø7", "V"], 1)],
+    "boom_bap": [P(["iv7", "iv7", "i7", "i7"], 2), P(["ii7", "V7", "Imaj7", "Imaj7"], 1)],
+    "rnb": [P(["Imaj7", "IVmaj7", "Imaj7", "IVmaj7"], 3), P(["ii7", "V7", "Imaj7", "Imaj7"], 2), P(["bVIImaj7", "Imaj7", "bVIImaj7", "Imaj7"], 1)],
+    "neo_soul": [P(["ii9", "V13sus", "Imaj9", "Imaj9"], 2), P(["i11", "bVImaj9", "bVII13sus", "i11"], 2)],
+    "soul_clasico": [P(["Imaj7", "IVmaj7", "V7sus", "Imaj7"], 2), P(["I", "vi7", "ii7", "V7sus"], 2)],
+}
+for clave, perfil in list(ESTILOS.items()) + [("metro_boomin", METRO), ("southside", SOUTHSIDE)]:
+    perfil.update(CAPAS[clave])
+    perfil["progresiones"] = perfil["progresiones"] + PROG_EXTRA.get(clave, [])
+    perfil["revisar"] = perfil["revisar"] + ["acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"]
+# Melodía más arriba en R&B, neo soul y soul para que los acordes quepan debajo. [REVISAR]
+for clave in ["rnb", "neo_soul", "soul_clasico"]:
+    ESTILOS[clave]["registro"]["centro"] = 67
+
 PRODUCTORES = {"metro_boomin": METRO, "southside": SOUTHSIDE}
 
 REGLAS = {
@@ -390,8 +439,8 @@ REGLAS = {
     "escalas_filtro": ESCALAS_FILTRO,
     "familias": {"menor": FAMILIA_MENOR, "mayor": FAMILIA_MAYOR},
     "combinar": {
-        "nota": "Estilo + productor (aprobado el 1 dic. 2026): del productor, grados, transiciones, intervalos y ráfagas; el resto, del estilo.",
-        "del_productor": ["grados", "transiciones", "intervalos", "adornos.rafaga"],
+        "nota": "Estilo + productor (aprobado el 1 dic. 2026): del productor, grados, transiciones, intervalos y ráfagas; el resto, del estilo. Desde el 2 dic. también el tipo de acorde (add9, sus2...) es del productor. [REVISAR]",
+        "del_productor": ["grados", "transiciones", "intervalos", "adornos.rafaga", "extensiones"],
     },
     "caracteres": ["Cantable", "Rítmica", "Con saltos", "Arpegio", "Pregunta-resp."],
     "estilos": ESTILOS,

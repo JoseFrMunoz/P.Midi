@@ -5,45 +5,45 @@
 
 ## Opciones
 
-| # | Carácter | Escala | Progresión oculta (compases 1–4) | Bucle | Forma | Notas/compás | % acorde | % acorde en pulso | % ráfaga | Rango | Registro |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Cantable | Menor natural | i – i – i – iv | 2 | A A' A A'' | 4.8 | 52.6 | 0.0 | 2.6 | 15 | G5 |
-| 2 | Rítmica | Menor natural | i – i – i – iv | 2 | A A' A A'' | 4.8 | 39.5 | 0.0 | 23.7 | 19 | G5 |
-| 3 | Con saltos | Menor natural | i – i – i – iv | 4 | A B | 4.8 | 50.0 | 58.8 | 15.8 | 18 | C6 |
-| 4 | Arpegio | Menor natural | i – iv – i – iv | 2 | A A' A A'' | 5.0 | 67.5 | 62.5 | 5.0 | 12 | C6 |
-| 5 | Pregunta-resp. | Menor armónica | i – i – iv – bVI | 4 | A B | 4.6 | 56.8 | 50.0 | 16.2 | 19 | F5 |
+| # | Carácter | Escala | Progresión (compases 1–4) | Acordes | Bucle | Forma | Notas/compás | % acorde | % acorde en pulso | % ráfaga | Rango | Registro |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Cantable | Menor natural | i – bVI – i – i | septima · cerrado · sostenido | 4 | A B | 4.9 | 82.1 | 75.0 | 7.7 | 17 | C6 |
+| 2 | Rítmica | Menor natural | i – bVI – i – i | add9 · cerrado · sostenido | 4 | A B | 5.0 | 82.5 | 78.3 | 22.5 | 17 | C6 |
+| 3 | Con saltos | Menor natural | i – bVI – i – i | quinta · quinta · sostenido | 4 | A B | 4.5 | 66.7 | 66.7 | 13.9 | 19 | C#6 |
+| 4 | Arpegio | Menor natural | i – iv – i – iv | quinta · quinta · sostenido | 4 | A B | 5.0 | 70.0 | 71.4 | 12.5 | 19 | C6 |
+| 5 | Pregunta-resp. | Menor armónica | i – iv – iv – iv | triada · cerrado · empujado | 2 | A B A B' | 4.5 | 77.8 | 87.5 | 16.7 | 12 | F6 |
 
 ## Media de las 5 frente al perfil
 
 | Cifra | P.Midi | Perfil |
 |---|---|---|
 | Notas de esqueleto por compás | 4.8 | 5 (4–6) |
-| % notas del acorde | 53.3 | 68.0 |
-| % notas con ráfaga | 12.7 | 13.0 |
-| Rango (semitonos) | 16.6 | 19 |
-| Registro (mediana) | A5 | A5 |
+| % notas del acorde | 75.8 | 68.0 |
+| % notas con ráfaga | 14.6 | 13.0 |
+| Rango (semitonos) | 16.8 | 19 |
+| Registro (mediana) | C#6 | A5 |
 
 **Grados (% de notas del esqueleto)**
 
 | Grado | P.Midi | Perfil |
 |---|---|---|
-| 1 | 25.0 | 28.6 |
-| 2 | 13.6 | 7.1 |
-| 3 | 12.5 | 11.6 |
-| 4 | 4.8 | 6.5 |
-| 5 | 18.4 | 28.4 |
-| 6 | 18.9 | 15.3 |
-| 7 | 6.8 | 2.4 |
+| 1 | 34.5 | 28.6 |
+| 2 | 6.2 | 7.1 |
+| 3 | 3.5 | 11.6 |
+| 4 | 6.4 | 6.5 |
+| 5 | 34.7 | 28.4 |
+| 6 | 10.4 | 15.3 |
+| 7 | 4.2 | 2.4 |
 
 **Intervalos del esqueleto (%)**
 
 | Intervalo | P.Midi | Perfil |
 |---|---|---|
-| repetir | 3.8 | 19.9 |
-| 1-2 st | 8.1 | 24.7 |
-| 3-4 st | 5.9 | 15.8 |
-| 5 y 7 st | 47.3 | 23.8 |
-| otros saltos | 26.3 | 8.1 |
-| octava o más | 8.6 | 7.8 |
+| repetir | 15.4 | 19.9 |
+| 1-2 st | 12.3 | 24.7 |
+| 3-4 st | 8.7 | 15.8 |
+| 5 y 7 st | 53.0 | 23.8 |
+| otros saltos | 5.8 | 8.1 |
+| octava o más | 4.9 | 7.8 |
 
 Los grados del perfil son por duración (análisis) y los de P.Midi por número de notas: la comparación es orientativa.

@@ -136,23 +136,129 @@ Acorde acordeDiatonico(const Escala& e, int grado, int n) {
     return a;
 }
 
-Acorde adaptarAcorde(const Acorde& a, const Escala& e, bool comoEscrito, int extra) {
+Acorde adaptarAcorde(const Acorde& a, const Escala& e, bool comoEscrito, const std::string& tipo) {
     Acorde r = a;
     if (!comoEscrito && e.notas.size() == 7) {
         const int n = std::max<int>(3, static_cast<int>(a.notas.size()));
         r = acordeDiatonico(e, a.grado, n);
         r.simbolo = a.simbolo;
     }
-    // Extensiones del perfil (7.ª, 9.ª, 11.ª) sobre tríadas.
-    if (extra > 0 && r.notas.size() <= 3) {
-        const bool menor = r.notas.size() > 1 && r.notas[1] == 3;
-        const bool dism = r.notas.size() > 2 && r.notas[2] == 6;
-        if (extra >= 1) ponerNota(r.notas, dism ? 10 : (menor ? 10 : (r.grado == 5 ? 10 : 11)));
-        if (extra >= 2) ponerNota(r.notas, 14);
-        if (extra >= 3) ponerNota(r.notas, 17);
-        std::sort(r.notas.begin(), r.notas.end());
+    auto tiene = [&](int x) { return std::find(r.notas.begin(), r.notas.end(), x) != r.notas.end(); };
+    const bool menor = tiene(3);
+    const bool dism = tiene(6) && !tiene(7);
+    const bool dominante = !menor && (tiene(10) || r.grado == 5);
+    auto septima = [&]() {
+        if (tiene(10) || tiene(11) || (tiene(9) && dism)) return;
+        ponerNota(r.notas, dism ? 10 : (menor || dominante) ? 10 : 11);
+    };
+    if (tipo == "add9") {
+        if (!tiene(13)) ponerNota(r.notas, 14);
+    } else if (tipo == "sus2") {
+        if (!dism && r.notas.size() <= 3) {
+            quitarNota(r.notas, 3);
+            quitarNota(r.notas, 4);
+            ponerNota(r.notas, 2);
+        }
+    } else if (tipo == "sus4") {
+        if (!dism && r.notas.size() <= 3) {
+            quitarNota(r.notas, 3);
+            quitarNota(r.notas, 4);
+            ponerNota(r.notas, 5);
+        }
+    } else if (tipo == "septima") {
+        septima();
+    } else if (tipo == "novena") {
+        septima();
+        if (!tiene(13)) ponerNota(r.notas, 14);
+    } else if (tipo == "oncena") {
+        septima();
+        if (!tiene(13)) ponerNota(r.notas, 14);
+        if (menor || dism) ponerNota(r.notas, 17);  // 11.ª en menores
+        else ponerNota(r.notas, 21);                // 13.ª en mayores y dominantes (la 11.ª choca con la 3.ª)
     }
+    std::sort(r.notas.begin(), r.notas.end());
     return r;
+}
+
+std::vector<int> voicing(const Acorde& a, int tonica, const OpcionesVoicing& o) {
+    // Notas por prioridad.
+    auto tiene = [&](int x) { return std::find(a.notas.begin(), a.notas.end(), x) != a.notas.end(); };
+    std::vector<int> prioridad;
+    auto anade = [&](int x) {
+        if (tiene(x) && std::find(prioridad.begin(), prioridad.end(), x % 12) == prioridad.end()) prioridad.push_back(x % 12);
+    };
+    const int tercera = tiene(3) ? 3 : tiene(4) ? 4 : tiene(2) ? 2 : tiene(5) ? 5 : -1;
+    const int septima = tiene(10) ? 10 : tiene(11) ? 11 : tiene(9) && tiene(6) ? 9 : -1;
+    const int quinta = tiene(7) ? 7 : tiene(6) ? 6 : tiene(8) ? 8 : -1;
+    if (o.estilo == "quinta") {
+        prioridad = {0, quinta >= 0 ? quinta : 7};
+    } else if (o.estilo == "sin_fundamental") {
+        // Voicing de jazz: 3.ª, 7.ª y tensiones; la fundamental la pone el bajo (que P.Midi no genera).
+        if (tercera >= 0) anade(tercera);
+        if (septima >= 0) anade(septima);
+        for (int x : {14, 13, 17, 21}) anade(x);
+        if (quinta >= 0) anade(quinta);
+        if (prioridad.size() < 3) anade(0);
+    } else {
+        anade(0);
+        if (tercera >= 0) anade(tercera);
+        if (septima >= 0) anade(septima);
+        for (int x : {14, 13, 17, 21}) anade(x);
+        if (quinta >= 0) anade(quinta);
+    }
+    // Siempre caben las notas que definen el acorde (todas menos la 5.ª, que se puede quitar).
+    size_t necesarias = 0;
+    for (int x : prioridad)
+        if (x != quinta % 12 || quinta < 0) ++necesarias;
+    const size_t pedidas = static_cast<size_t>(std::max(2, o.notas));
+    const size_t n = std::min(prioridad.size(), std::min<size_t>(5, std::max(pedidas, necesarias)));
+    std::vector<int> pcs(prioridad.begin(), prioridad.begin() + static_cast<long>(n));
+    for (auto& x : pcs) x = (x + a.raiz + tonica) % 12;
+    std::sort(pcs.begin(), pcs.end());
+
+    // Todas las inversiones cerradas, en todas las octavas; gana la que menos se mueve y deja sitio a la melodía.
+    std::vector<int> mejor;
+    double mejorPena = 1e18;
+    for (size_t rot = 0; rot < pcs.size(); ++rot) {
+        for (int oct = 2; oct <= 7; ++oct) {
+            std::vector<int> v;
+            int ant = -1;
+            for (size_t k = 0; k < pcs.size(); ++k) {
+                int nota = pcs[(rot + k) % pcs.size()] + 12 * oct;
+                while (ant >= 0 && nota <= ant) nota += 12;
+                v.push_back(nota);
+                ant = nota;
+            }
+            if (o.estilo == "quinta" && v.size() == 2) v.push_back(v[0] + 12);  // quinta + octava
+            const int bajo = v.front(), alto = v.back();
+            if (bajo < o.lo - 2 || alto > o.hi + 2) continue;
+            double pena = 0;
+            if (bajo < o.lo) pena += 3.0 * (o.lo - bajo);
+            if (alto > o.hi) pena += 3.0 * (alto - o.hi);
+            if (alto >= o.techo) pena += 4.0 * (alto - o.techo + 1);
+            // Graves sin barro: por debajo de MIDI 52, nada de terceras ni segundas juntas.
+            for (size_t k = 0; k + 1 < v.size(); ++k)
+                if (v[k] < 52 && v[k + 1] - v[k] < 5) pena += 6.0;
+            double centro = 0;
+            for (int x : v) centro += x;
+            centro /= static_cast<double>(v.size());
+            pena += o.centroPrevio >= 0 ? std::abs(centro - o.centroPrevio) : std::abs(centro - 0.5 * (o.lo + o.hi)) * 0.5;
+            if (pena < mejorPena) {
+                mejorPena = pena;
+                mejor = v;
+            }
+        }
+    }
+    if (mejor.empty()) {  // registro imposible: tríada cerrada en el centro
+        int ant = -1;
+        for (int pc : pcs) {
+            int nota = pc + 12 * ((o.lo + o.hi) / 24);
+            while (ant >= 0 && nota <= ant) nota += 12;
+            mejor.push_back(nota);
+            ant = nota;
+        }
+    }
+    return mejor;
 }
 
 }  // namespace pmidi

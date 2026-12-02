@@ -112,6 +112,19 @@ Perfil leerPerfil(const std::string& id, const json& j) {
 
     p.extensiones = mapaTexto(j.value("extensiones", json::object()));
     if (p.extensiones.empty()) p.extensiones["triada"] = 1;
+    if (j.contains("acordes")) {
+        const auto& c = j["acordes"];
+        p.acordes.ritmos = mapaTexto(c.value("ritmos", json::object()));
+        p.acordes.voicings = mapaTexto(c.value("voicings", json::object()));
+        p.acordes.notas_min = c.value("notas_min", 3);
+        p.acordes.notas_max = c.value("notas_max", 4);
+        p.acordes.reg_lo = c.at("registro").at(0).get<int>();
+        p.acordes.reg_hi = c.at("registro").at(1).get<int>();
+        p.acordes.vel_min = c.at("velocity").at(0).get<int>();
+        p.acordes.vel_max = c.at("velocity").at(1).get<int>();
+    }
+    if (p.acordes.ritmos.empty()) p.acordes.ritmos["sostenido"] = 1;
+    if (p.acordes.voicings.empty()) p.acordes.voicings["cerrado"] = 1;
     if (j.contains("revisar")) p.revisar = j["revisar"].get<std::vector<std::string>>();
     return p;
 }
@@ -189,6 +202,7 @@ Perfil Reglas::resolver(const std::string& estilo, const std::string& productor)
     p.transiciones = pp->transiciones;
     p.intervalos = pp->intervalos;
     p.rafaga = pp->rafaga;
+    p.extensiones = pp->extensiones;  // tipo de acorde del productor (add9, sus2...) [REVISAR]
     for (const auto& r : pp->revisar) p.revisar.push_back("(productor) " + r);
     return p;
 }

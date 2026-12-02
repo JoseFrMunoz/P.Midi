@@ -133,8 +133,8 @@ int main(int argc, char** argv) {
         inf << "- Perfil: " << res.perfil.fuente << ".\n";
         if (!res.aviso.empty()) inf << "- **Aviso:** " << res.aviso << "\n";
         inf << "\n## Opciones\n\n";
-        inf << "| # | Carácter | Escala | Progresión oculta (compases 1–4) | Bucle | Forma | Notas/compás | % acorde | % acorde en pulso | % ráfaga | Rango | Registro |\n";
-        inf << "|---|---|---|---|---|---|---|---|---|---|---|---|\n";
+        inf << "| # | Carácter | Escala | Progresión (compases 1–4) | Acordes | Bucle | Forma | Notas/compás | % acorde | % acorde en pulso | % ráfaga | Rango | Registro |\n";
+        inf << "|---|---|---|---|---|---|---|---|---|---|---|---|---|\n";
 
         std::vector<Metricas> ms;
         for (size_t i = 0; i < res.opciones.size(); ++i) {
@@ -146,7 +146,7 @@ int main(int argc, char** argv) {
             std::string forma;
             for (const auto& b : m.forma) forma += (forma.empty() ? "" : " ") + b;
             inf << "| " << i + 1 << " | " << m.caracter << " | " << reglas.escala(m.escala).nombre << " | " << prog << " | "
-                << m.bucle << " | " << forma << " | " << f1(x.notasPorCompas) << " | " << f1(x.pctAcorde) << " | "
+                << m.tipoAcorde << " · " << m.voicing << " · " << m.ritmoAcordes << " | " << m.bucle << " | " << forma << " | " << f1(x.notasPorCompas) << " | " << f1(x.pctAcorde) << " | "
                 << f1(x.pctAcordePulso) << " | " << f1(x.pctRafaga) << " | " << x.rango << " | " << nombreNotaFL(x.registroMediana)
                 << " |\n";
 

@@ -1,6 +1,7 @@
 // Pruebas del motor de P.Midi (parte 1).
 #include <catch2/catch_test_macros.hpp>
 
+#include <map>
 #include <set>
 
 #include "generador.h"
@@ -52,16 +53,23 @@ TEST_CASE("Siempre 5 opciones de 8 compases, monofónicas y sin notas fuera de l
             const auto r = Generador(reglas()).generar(peticion(e, p, s));
             REQUIRE(r.opciones.size() == kOpciones);
             for (const auto& m : r.opciones) {
-                REQUIRE(m.notas.size() >= 6);
+                std::vector<Nota> mel;
+                for (const auto& n : m.notas) {
+                    REQUIRE(n.inicio >= 0);
+                    REQUIRE(n.inicio + n.duracion <= kCompases * kCompas);
+                    if (!n.acorde) mel.push_back(n);
+                }
+                REQUIRE(mel.size() >= 6);
+                REQUIRE(mel.size() < m.notas.size());  // hay capa de acordes
                 std::set<int> compases;
-                for (size_t i = 0; i < m.notas.size(); ++i) {
-                    const auto& n = m.notas[i];
+                for (size_t i = 0; i < mel.size(); ++i) {
+                    const auto& n = mel[i];
                     REQUIRE(n.inicio >= 0);
                     REQUIRE(n.duracion > 0);
                     REQUIRE(n.inicio + n.duracion <= kCompases * kCompas);
                     REQUIRE(n.velocity >= 1);
                     REQUIRE(n.velocity <= 127);
-                    if (i + 1 < m.notas.size()) REQUIRE(n.inicio + n.duracion <= m.notas[i + 1].inicio);
+                    if (i + 1 < mel.size()) REQUIRE(n.inicio + n.duracion <= mel[i + 1].inicio);
                     compases.insert(n.inicio / kCompas);
                 }
                 // La melodía ocupa los 8 compases (empieza en el 1 y llega al 7 u 8).
@@ -80,6 +88,7 @@ TEST_CASE("Las notas respetan el rango de octavas del usuario") {
         p.semilla = s;
         for (const auto& m : Generador(reglas()).generar(p).opciones)
             for (const auto& n : m.notas) {
+                if (n.acorde) continue;
                 REQUIRE(n.altura >= 59);  // la apoyatura puede bajar un semitono desde la nota más grave
                 REQUIRE(n.altura <= 83);
             }
@@ -158,4 +167,55 @@ TEST_CASE("Cifrado romano") {
     REQUIRE(tonicaDesdeTexto("F#") == 6);
     REQUIRE(tonicaDesdeTexto("Bb") == 10);
     REQUIRE(nombreNotaFL(60) == "C5");
+}
+
+TEST_CASE("Capa de acordes: complejidad según el estilo y por debajo de la melodía") {
+    auto notasPorGolpe = [](const Melodia& m) {
+        // Golpes: notas de acorde que empiezan a menos de 100 ticks de la anterior (el arpegiado dura pocos ms).
+        int golpes = 0, notas = 0, ultimo = -1000;
+        for (const auto& n : m.notas) {
+            if (!n.acorde) continue;
+            ++notas;
+            if (n.inicio - ultimo > 100) ++golpes;
+            ultimo = n.inicio;
+        }
+        return golpes ? static_cast<double>(notas) / golpes : 0.0;
+    };
+    double trap = 0, neo = 0;
+    int encima = 0, total = 0;
+    for (uint64_t s = 1; s <= 20; ++s) {
+        for (const auto& m : Generador(reglas()).generar(peticion("trap", "ninguno", s)).opciones) trap += notasPorGolpe(m) / 100;
+        for (const auto& m : Generador(reglas()).generar(peticion("neo_soul", "ninguno", s)).opciones) {
+            neo += notasPorGolpe(m) / 100;
+            for (const auto& a : m.notas) {
+                if (!a.acorde) continue;
+                ++total;
+                for (const auto& n : m.notas)
+                    if (!n.acorde && !n.adorno && n.inicio <= a.inicio && n.inicio + n.duracion > a.inicio && a.altura > n.altura) {
+                        ++encima;
+                        break;
+                    }
+            }
+        }
+    }
+    INFO("trap " << trap << " notas por acorde, neo soul " << neo << "; acordes por encima de la melodía: " << encima << "/" << total);
+    REQUIRE(trap >= 2.8);
+    REQUIRE(neo > trap);              // neo soul más denso que trap
+    REQUIRE(encima < total * 0.1);   // casi nunca por encima de la melodía
+}
+
+TEST_CASE("Tipos de acorde") {
+    const Escala& e = reglas().escala("menor_natural");
+    const Acorde i = leerAcorde("i");
+    REQUIRE(adaptarAcorde(i, e, true, "novena").notas == std::vector<int>{0, 3, 7, 10, 14});
+    REQUIRE(adaptarAcorde(i, e, true, "oncena").notas == std::vector<int>{0, 3, 7, 10, 14, 17});
+    REQUIRE(adaptarAcorde(leerAcorde("V7"), e, true, "oncena").notas == std::vector<int>{0, 4, 7, 10, 14, 21});
+    REQUIRE(adaptarAcorde(i, e, true, "sus2").notas == std::vector<int>{0, 2, 7});
+    REQUIRE(adaptarAcorde(i, e, true, "add9").notas == std::vector<int>{0, 3, 7, 14});
+    OpcionesVoicing o;
+    o.estilo = "sin_fundamental";
+    o.notas = 4;
+    const auto v = voicing(adaptarAcorde(i, e, true, "novena"), 0, o);  // Cm9 sin fundamental
+    REQUIRE(v.size() == 4);
+    for (int n : v) REQUIRE(n % 12 != 0);
 }

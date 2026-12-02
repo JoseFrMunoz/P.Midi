@@ -16,7 +16,7 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 >
 > **Reglas que no se saltan:**
 > - Las decisiones de `docs/decisiones.md` no se cambian sin preguntar.
-> - Solo melodía. La armonía es interna y no se exporta.
+> - Melodía con su capa de acordes (complejidad según el estilo, `docs/estudio/acordes-por-estilo.md`). Ni bajo ni batería.
 > - Siempre 8 compases y 5 opciones.
 > - Cada melodía nace de un motivo de 2–4 notas que se desarrolla.
 > - Nunca copiar melodías ni patrones concretos de los productores ni de los temas analizados. Las reglas son probabilidades, no fragmentos.
@@ -116,7 +116,7 @@ Entrada:
 Salida: 5 melodías de 8 compases (notas con inicio, duración, altura y velocity) y su huella.
 
 1. **Perfil.** Mezcla estilo y productor como dice el apartado 3. Si el BPM cae fuera del rango del estilo, prueba la mitad o el doble. Si sigue fuera, genera igual y avisa.
-2. **Escala y progresión oculta.** Sortea con los pesos del perfil. Elige el largo del bucle armónico (1, 2 o 4 compases) y repártelo en los 8 compases. La progresión no se exporta.
+2. **Escala y progresión.** Sortea con los pesos del perfil, y también el tipo de acorde (tríada, quinta, add9, sus, 7.ª, 9.ª, 11.ª), el voicing y el ritmo de los acordes. Reparte la progresión en los 8 compases.
 3. **Motivo (2–4 notas).**
    - Ritmo: ataques sorteados con la probabilidad por semicorchea y las distancias entre ataques.
    - Altura: cadena de Markov con las transiciones entre grados y los pesos de intervalo.
@@ -147,11 +147,12 @@ Salida: 5 melodías de 8 compases (notas con inicio, duración, altura y velocit
    - Arpegio: notas del acorde en orden.
    - Pregunta-resp.: forma A–A′ marcada.
    - La **variedad** (0–100 %) controla cuánto se separan entre sí. Con 0 son variaciones del mismo motivo; con 100, cada una tiene su propio motivo, progresión y carácter fuerte.
-9. **Huella y parecido.**
+9. **Capa de acordes.** Voicings que enlazan con poco movimiento, por debajo de la melodía, sin terceras en el grave, con el ritmo del estilo. En el MIDI, la melodía va en el canal 1 y los acordes en el 2, en la misma pista.
+10. **Huella y parecido.**
    - Huella: estilo, tonalidad, progresión, máscara rítmica de 8 compases y secuencia de intervalos del esqueleto.
    - Si coincide con el historial o pasa del 80 % de parecido (intervalos y ritmo), se descarta y se vuelve a sortear.
    - Las 5 opciones tampoco se pueden parecer entre sí por encima de lo que permita la variedad.
-10. **Compases bloqueados.** Se quedan como están. El resto se genera de nuevo, pero sigue el motivo y la progresión de los compases bloqueados para que no se note el corte.
+11. **Compases bloqueados.** Se quedan como están. El resto se genera de nuevo, pero sigue el motivo y la progresión de los compases bloqueados para que no se note el corte.
 
 **Misma semilla = mismo resultado**, para poder repetir pruebas.
 

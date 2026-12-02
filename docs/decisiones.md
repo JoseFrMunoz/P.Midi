@@ -11,7 +11,7 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 
 ## Generación
 
-- **Solo melodía:** ni acordes, ni bajo, ni batería.
+- **Melodía con acordes** (cambiado el 2 dic. 2026): cada opción lleva la melodía y su capa de acordes, con la complejidad de cada estilo (tríadas, quintas, add9, sus, 7.ª, 9.ª, 11.ª/13.ª). Ni bajo ni batería. Detalle en `docs/estudio/acordes-por-estilo.md`.
 - **Longitud:** 8 compases siempre.
 - **Opciones:** 5 por generación, dinámicas y con progresiones complejas, nada repetitivas.
 - **Variedad (0–100 %):** controla cuánto se diferencian las 5 opciones entre sí, de menos a más variables.

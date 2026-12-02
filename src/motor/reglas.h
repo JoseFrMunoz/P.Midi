@@ -32,6 +32,15 @@ struct Rafaga {
     double ioi1 = 0.5;            // proporción a semicorchea (el resto, a corchea)
 };
 
+// Capa de acordes que acompaña a la melodía.
+struct CapaAcordes {
+    std::map<std::string, double> ritmos;  // sostenido, pulso, charleston, empujado, gospel, shuffle, golpes
+    std::map<std::string, double> voicings;  // cerrado, sin_fundamental, quinta
+    int notas_min = 3, notas_max = 4;
+    int reg_lo = 48, reg_hi = 67;  // MIDI
+    int vel_min = 55, vel_max = 80;
+};
+
 struct Perfil {
     std::string id, nombre, tipo, fuente;
 
@@ -69,7 +78,8 @@ struct Perfil {
     int swing_rejilla = 16;
     int vel_min = 70, vel_max = 110, vel_acento = 10;
 
-    std::map<std::string, double> extensiones;  // triada, septima, novena, oncena
+    std::map<std::string, double> extensiones;  // tipo de acorde: triada, quinta, add9, sus2, septima, novena, oncena
+    CapaAcordes acordes;
     std::vector<std::string> revisar;
 };
 

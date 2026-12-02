@@ -55,7 +55,7 @@ std::vector<uint8_t> midiBytes(const Melodia& m, double bpm, const std::string& 
     meta(t, 0x2F, {});
     pista(out, t);
 
-    // Pista 2: notas (canal 1).
+    // Pista 2: notas. Una sola pista para que FL la importe entera al arrastrarla.
     struct Ev {
         int tick;
         int orden;  // note off antes que note on en el mismo tick
@@ -65,8 +65,9 @@ std::vector<uint8_t> midiBytes(const Melodia& m, double bpm, const std::string& 
     for (const auto& n : m.notas) {
         const int a = std::clamp(n.altura, 0, 127);
         const int v = std::clamp(n.velocity, 1, 127);
-        ev.push_back({n.inicio, 1, 0x90, static_cast<uint8_t>(a), static_cast<uint8_t>(v)});
-        ev.push_back({n.inicio + std::max(1, n.duracion), 0, 0x80, static_cast<uint8_t>(a), 0});
+        const uint8_t canal = n.acorde ? 1 : 0;  // melodía en el canal 1, acordes en el 2
+        ev.push_back({n.inicio, 1, static_cast<uint8_t>(0x90 | canal), static_cast<uint8_t>(a), static_cast<uint8_t>(v)});
+        ev.push_back({n.inicio + std::max(1, n.duracion), 0, static_cast<uint8_t>(0x80 | canal), static_cast<uint8_t>(a), 0});
     }
     std::stable_sort(ev.begin(), ev.end(), [](const Ev& x, const Ev& y) {
         return x.tick != y.tick ? x.tick < y.tick : x.orden < y.orden;
