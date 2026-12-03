@@ -55,7 +55,12 @@ docs/diseno/                    Especificación visual, capturas y fuente del bo
 referencias/estilos/<estilo>/   Temas, MIDIs o loops de referencia por estilo
 referencias/productores/<prod>/ Unos 10 temas de referencia por productor
 src/                            Código (cuando empiece el desarrollo)
+herramientas/                   Herramientas utilizadas para P.Midi (P.MidiExtractor)
 ```
+
+## Herramientas utilizadas
+
+- [P.MidiExtractor](https://github.com/JoseFrMunoz/P.MidiExtractor): extrae los MIDI melódicos de mis proyectos de FL Studio como referencias para P.Midi. Más en [herramientas](herramientas/README.md).
 
 ## Hoja de ruta
 
