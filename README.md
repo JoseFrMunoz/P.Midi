@@ -54,7 +54,6 @@ docs/estudio/                   Estudio de los 8 estilos y de los productores
 docs/diseno/                    Especificación visual, capturas y fuente del boceto
 referencias/estilos/<estilo>/   Temas, MIDIs o loops de referencia por estilo
 referencias/productores/<prod>/ Unos 10 temas de referencia por productor
-herramientas/P.MidiExtractor/   Herramienta para extraer MIDI de mis .flp como referencias
 src/                            Código (cuando empiece el desarrollo)
 ```
 
