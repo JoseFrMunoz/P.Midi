@@ -17,7 +17,7 @@ Referencia visual de la interfaz. Las capturas salen del boceto de interfaz; `fu
 
 1. **Cabecera (42 px):** logo y «P.Midi», píldora con el tempo leído de FL («140 BPM de FL»). A la derecha, botones de historial y configuración (rueda dentada).
 2. **Barra de filtros (50 px):** Estilo, Productor, Tonalidad, Escala; a la derecha, botón «Ajustes» (abre el desplegable) y botón principal «Generar».
-3. **Lista de 5 opciones (58 px cada una):** botón de preescucha (play/pausa), nombre y carácter («Cantable», «Rítmica», «Con saltos», «Arpegio», «Pregunta-resp.»), mini piano roll de 8 compases, 8 botones de compás para bloquear (candado) y asa para arrastrar a FL.
+3. **Lista de 5 opciones (58 px cada una):** *(el boceto muestra 5; en la primera versión habrá **un solo resultado** con esta misma fila. Las 5 opciones y la rueda de variedad quedan para versiones futuras.)* botón de preescucha (play/pausa), nombre y carácter («Cantable», «Rítmica», «Con saltos», «Arpegio», «Pregunta-resp.»), mini piano roll de 8 compases, 8 botones de compás para bloquear (candado) y asa para arrastrar a FL.
 4. **Pie (26 px):** «Ninguna opción repite una melodía del historial» y «Bloquea compases y pulsa Generar para rehacer el resto», con la esquina para redimensionar.
 
 ![Ajustes](capturas/ajustes.png) ![Configuración](capturas/configuracion.png)

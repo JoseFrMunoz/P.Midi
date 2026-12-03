@@ -13,8 +13,9 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 
 - **Melodía en sentido amplio:** líneas de una nota, acordes y arpegios; para P.P. los acordes también son melodía. Ni bajo ni batería. *(Cambiado el 3 dic. 2026; antes ponía «ni acordes».)*
 - **Longitud:** 8 compases siempre.
-- **Opciones:** 5 por generación, dinámicas y con progresiones complejas, nada repetitivas.
-- **Variedad (0–100 %):** controla cuánto se diferencian las 5 opciones entre sí, de menos a más variables.
+- **Resultados:** uno solo por generación, dinámico y con progresiones complejas, nada repetitivo. *(Cambiado el 3 dic. 2026; antes eran 5 opciones.)*
+- **Versiones futuras:** ampliar a varios resultados, con variaciones del primero o resultados ligeramente distintos.
+- **Variedad (0–100 %):** se aplaza a versiones futuras, cuando haya varios resultados (controlará cuánto se diferencian entre sí).
 
 ## Filtros
 
@@ -36,7 +37,7 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 ## Aspecto visual
 
 - Filtros en la parte de arriba.
-- Rango de octavas, humanizar, swing y variedad en un desplegable («Ajustes»).
+- Rango de octavas, humanizar y swing en un desplegable («Ajustes»). La variedad se añadirá ahí en versiones futuras.
 - Paleta y tamaño en una ventana de configuración (botón arriba a la derecha).
 - Paletas monocromas, nada de neón; la de por defecto, oscura (Pizarra).
 - Plugin compacto: al menos un 25 % más pequeño por defecto. Ventana redimensionable.

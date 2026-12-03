@@ -9,7 +9,7 @@ Plugin para FL Studio que genera **melodías MIDI desde cero** según estilo, pr
 ## Qué hace
 
 - Genera **melodía en sentido amplio**: líneas de una nota, acordes y arpegios, todo dinámico. Ni bajo ni batería.
-- Cada vez que se genera salen **5 opciones de 8 compases**, sin repetir combinaciones (huella e historial).
+- Cada vez que se genera sale **un solo resultado de 8 compases**, sin repetir combinaciones (huella e historial). En versiones futuras se ampliará a más resultados, con variaciones o resultados ligeramente distintos.
 - Melodías complejas, completas, dinámicas y con sentido dentro del estilo.
 
 ## Filtros (arriba)
@@ -26,13 +26,13 @@ Plugin para FL Studio que genera **melodías MIDI desde cero** según estilo, pr
 
 - Rango de octavas (desde / hasta).
 - Swing y humanización de tiempos y velocities (por defecto, el valor del perfil del estilo).
-- Rueda de **variedad** (0–100 %): cuanto más alta, más distintas son las 5 opciones entre sí.
+- Rueda de **variedad** (0–100 %): queda para versiones futuras, cuando haya varios resultados.
 
 ## Otras funciones
 
 - Preescucha con sonido interno.
 - Bloquear compases y regenerar solo el resto.
-- Arrastrar cada opción al Piano Roll o la Playlist de FL.
+- Arrastrar el resultado al Piano Roll o la Playlist de FL.
 - Historial de generaciones anteriores.
 - Descartado: elegir nota de inicio o de cierre.
 

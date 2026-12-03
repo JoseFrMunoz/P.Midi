@@ -17,17 +17,17 @@ P.Midi es un plugin para FL Studio que genera melodía MIDI (líneas, acordes y 
 **Generación**
 
 - **Longitud:** cada melodía dura siempre 8 compases, en todos los estilos (el blues usa su forma de 8 compases).
-- **Opciones:** cada vez que se genera salen 5 melodías distintas para escuchar y arrastrar a FL.
+- **Resultados:** cada vez que se genera sale un solo resultado para escuchar y arrastrar a FL. *(Cambiado el 3 dic. 2026; antes eran 5 opciones.)* Más adelante se ampliará a varios.
 - **Carácter:** dinámicas, nada repetitivas ni monótonas, sobre progresiones complejas del estilo elegido.
-- **Rueda de variedad (0–100 %):** controla cuánto se diferencian las 5 melodías entre sí. Con valores bajos son variaciones de una misma idea; con valores altos cada una va por su lado (una más rítmica, otra más cantable, otra con más saltos, etc.).
+- **Rueda de variedad (0–100 %):** aplazada a versiones futuras, cuando haya varios resultados. Controlará cuánto se diferencian entre sí. Con valores bajos son variaciones de una misma idea; con valores altos cada una va por su lado (una más rítmica, otra más cantable, otra con más saltos, etc.).
 - **Otros controles:** de momento ninguno más.
 
 **Funciones añadidas**
 
 - **Swing y humanización:** control para ajustar el swing y la variación humana de tiempos y velocities; por defecto toma el valor del perfil del estilo.
 - **Bloquear compases:** marcar compases de una melodía que gusten y regenerar solo el resto.
-- **Arrastrar a FL:** cada una de las 5 melodías se arrastra directamente al Piano Roll o a la Playlist como MIDI.
-- **Preescucha:** sonido interno sencillo para escuchar cada opción antes de arrastrarla.
+- **Arrastrar a FL:** el resultado se arrastra directamente al Piano Roll o a la Playlist como MIDI.
+- **Preescucha:** sonido interno sencillo para escuchar el resultado antes de arrastrarlo.
 - **Historial:** guarda las generaciones anteriores para recuperar opciones que se hayan perdido.
 - **Descartado:** elegir la nota de inicio o de cierre.
 
@@ -237,7 +237,7 @@ Metro es oscuro, cinematográfico y con espacio. Sus beats se apoyan en melodía
 | Armonía interna | Progresiones menores lentas, un acorde cada 2 compases; i–bVI–bIII–bVII y i–iv con el V mayor de la menor armónica para el tono de película (*propuesta*) |
 | Motivo | Arpegio menor de la tríada o frase de campana de 3–5 notas, ciclo de 2 compases con el 2.º compás como respuesta |
 | Espacio | Densidad baja: notas largas y silencios; nunca más de 6 notas por compás (*propuesta*) |
-| Carácter | Modo "orquestal" opcional dentro de las 5 opciones: frase más larga y épica tipo cuerdas o metales, con saltos de 5ª y octava (*propuesta*) |
+| Carácter | Modo "orquestal" opcional (con un solo resultado, se elige al azar o queda para versiones futuras): frase más larga y épica tipo cuerdas o metales, con saltos de 5ª y octava (*propuesta*) |
 | Registro | Campanas y sintes: C6–C7 · piano y cuerdas: C4–C6 (notación de FL) |
 | Swing | Ligero, para dar bote (0–10 %) |
 
@@ -251,7 +251,7 @@ Southside, cofundador de 808 Mafia, es más agresivo y callejero que Metro. Se l
 | Escalas | Menor natural y menor armónica (peso alto); movimientos de semitono (b2 y 7ª mayor contra la tónica) para tensión (*propuesta*) |
 | Armonía interna | 1–2 acordes, muy estática: i–bVI o i–bII; la tensión sale de la melodía, no del cambio de acorde (*propuesta*) |
 | Motivo | Loop minimalista de campanas o piano, corto y repetitivo (1 compás), con notas cortas en semicorcheas y algún tresillo; cambio solo en el último compás de cada 4 (*propuesta*) |
-| Carácter | Dos variantes dentro de las 5 opciones: campana agresiva (staccato, acentuada) y piano melancólico (notas más largas y cantables) |
+| Carácter | Dos variantes (con un solo resultado, se elige una al azar): campana agresiva (staccato, acentuada) y piano melancólico (notas más largas y cantables) |
 | Registro | Campanas: C6–C7 · piano: C4–C6 (notación de FL) |
 | Velocity | Alta y acentuada en campanas (95–120); piano más suave (70–100) (*propuesta*) |
 
