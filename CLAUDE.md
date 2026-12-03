@@ -18,7 +18,7 @@ Plugin para FL Studio que genera melodías MIDI desde cero. Lee primero:
 ## Reglas del generador
 
 - Melodía en sentido amplio: líneas de una nota, acordes y arpegios, y todo se exporta. La progresión de acordes guía también las notas fuertes de la línea. Ni bajo ni batería.
-- **[REVISAR]** El estudio de estilos se hizo pensando en una armonía oculta. Antes de programar, propón cómo combinar acordes, arpegios y líneas en el resultado.
+- **Pendiente de decidir:** cómo combinar acordes, arpegios y líneas en el resultado. Se decide **después de analizar los MIDI reales de P.P. sacados con P.MidiExtractor**. Opciones: por secciones, por capas o selector de modo. No lo programes hasta que P.P. lo decida.
 - Siempre 8 compases y **un solo resultado** por generación. Varios resultados y la rueda de variedad quedan para versiones futuras; no los programes ahora.
 - Cada melodía parte de un motivo corto (2–4 notas) que se desarrolla; nada de notas encadenadas al azar.
 - Huella de cada melodía (estilo, tonalidad, progresión, ritmo, intervalos) para descartar repeticiones o casi repeticiones.

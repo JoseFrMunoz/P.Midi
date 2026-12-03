@@ -12,6 +12,7 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 ## Generación
 
 - **Melodía en sentido amplio:** líneas de una nota, acordes y arpegios; para P.P. los acordes también son melodía. Ni bajo ni batería. *(Cambiado el 3 dic. 2026; antes ponía «ni acordes».)*
+- **Mezcla dentro del resultado:** pendiente. Cómo mezclar acordes, arpegios y líneas dentro del resultado: **se decide después de analizar mis MIDI reales** sacados con P.MidiExtractor, para ver cómo los mezclo yo en mis proyectos. Opciones sobre la mesa: por secciones (unos compases con acordes y otros con arpegio o línea), por capas (acordes de fondo y línea encima) o un selector de modo (acordes, arpegio, línea o mezcla).
 - **Longitud:** 8 compases siempre.
 - **Resultados:** uno solo por generación, dinámico y con progresiones complejas, nada repetitivo. *(Cambiado el 3 dic. 2026; antes eran 5 opciones.)*
 - **Versiones futuras:** ampliar a varios resultados, con variaciones del primero o resultados ligeramente distintos.
