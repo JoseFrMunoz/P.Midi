@@ -4,10 +4,10 @@
 
 ## Decisiones de P.Midi
 
-P.Midi es un plugin para FL Studio que genera solo melodía MIDI, desde cero y sin repetir combinaciones; este estudio y las decisiones de abajo servirán para escribir el prompt para Claude Code.
+P.Midi es un plugin para FL Studio que genera melodía MIDI (líneas, acordes y arpegios) desde cero y sin repetir combinaciones; este estudio y las decisiones de abajo servirán para escribir el prompt para Claude Code.
 
 - **Nombre:** P.Midi (solo la P y la M en mayúscula).
-- **Qué genera:** solo melodía. Ni acordes, ni bajo, ni batería.
+- **Qué genera:** melodía en sentido amplio: líneas de una nota, acordes y arpegios. Ni bajo ni batería. *(Cambiado el 3 dic. 2026; antes ponía «ni acordes».)*
 - **Filtros:** estilo, escala, rango de octavas. El tempo se lee del proyecto de FL.
 - **Paleta de color:** fría por defecto (de momento), con más paletas para que el plugin pueda cambiar de color.
 - **Ventana:** se puede cambiar de tamaño.
@@ -45,7 +45,7 @@ P.Midi tiene que crear melodías lo más complejas y completas posible, y que te
 - [ ] P.P. pasa la lista de temas a analizar (títulos o archivos MIDI) de cada estilo y de cada productor.
 - [x] Boceto visual v2 de la interfaz: [P.Midi — Boceto de interfaz](https://claude.ai/artifact/SkvFaTxAc3VauUkEnR5v5i). Se deja así de momento.
 
-En los perfiles de cada estilo, la armonía se usa solo por dentro, como progresión oculta para que la melodía caiga en notas que suenen al estilo; no se exporta. Las filas de bajo quedan como referencia y P.Midi no las genera.
+En los perfiles de cada estilo, la armonía guía la melodía para que caiga en notas que suenen al estilo, y también se puede exportar como acordes o arpegios. Las filas de bajo quedan como referencia y P.Midi no las genera.
 
 ## Cómo se usa este estudio
 

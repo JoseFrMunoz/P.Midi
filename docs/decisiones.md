@@ -11,7 +11,7 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 
 ## Generación
 
-- **Solo melodía:** ni acordes, ni bajo, ni batería.
+- **Melodía en sentido amplio:** líneas de una nota, acordes y arpegios; para P.P. los acordes también son melodía. Ni bajo ni batería. *(Cambiado el 3 dic. 2026; antes ponía «ni acordes».)*
 - **Longitud:** 8 compases siempre.
 - **Opciones:** 5 por generación, dinámicas y con progresiones complejas, nada repetitivas.
 - **Variedad (0–100 %):** controla cuánto se diferencian las 5 opciones entre sí, de menos a más variables.

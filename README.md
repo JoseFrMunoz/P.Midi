@@ -8,7 +8,7 @@ Plugin para FL Studio que genera **melodías MIDI desde cero** según estilo, pr
 
 ## Qué hace
 
-- Genera **solo melodía**: ni acordes, ni bajo, ni batería.
+- Genera **melodía en sentido amplio**: líneas de una nota, acordes y arpegios, todo dinámico. Ni bajo ni batería.
 - Cada vez que se genera salen **5 opciones de 8 compases**, sin repetir combinaciones (huella e historial).
 - Melodías complejas, completas, dinámicas y con sentido dentro del estilo.
 
