@@ -23,7 +23,7 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 >
 > **Reglas que no se saltan:**
 > - Las decisiones de `docs/decisiones.md` no se cambian sin preguntar.
-> - Cada opción es **un MIDI** con varias capas juntas (acordes, capa de encima, adorno). Lo importante son unos **acordes buenos y complejos**. Ni bajo ni batería.
+> - **De momento, solo acordes:** cada opción es **un MIDI** con la progresión, sus voicings y el ritmo de acordes del estilo. Las capas de encima (apartado 4, paso 5) quedan desactivadas hasta que P.P. diga. Ni bajo ni batería.
 > - Siempre 8 compases y **3 opciones**.
 > - La capa de encima parte de una figura corta (2–4 notas) sacada del acorde, que se repite y se desarrolla. Nada de notas encadenadas al azar.
 > - Las reglas salen de los proyectos de P.P. (`docs/analisis/midis_pp/`). **Ten siempre en cuenta también la investigación de estilos, progresiones y acordes** (`docs/estudio/`): rellena lo que esos datos no cubren y apoya cada recurso técnico (tabla «Recursos técnicos» en `reglas-midis-pp.md`).
@@ -172,6 +172,12 @@ Todas las probabilidades salen de `docs/analisis/midis_pp/perfiles_estilo.json` 
 10. **Compases bloqueados.** Se quedan como están. El resto se rehace siguiendo la progresión de los bloqueados.
 
 **Misma semilla = mismo resultado**, para poder repetir pruebas.
+
+**Calibración por estilo (maqueta v4, tras la escucha de la v3).** Los recursos técnicos van con intensidad distinta según el estilo (`TECNICAS` en `maqueta.py`):
+
+- **Trap:** acordes largos (pocos cambios de 2 tiempos), sin acordes de paso, cambio de color solo en acordes de 2 compases, giros finales solo con acordes de la menor natural (♭VI–♭VII, iv–v, ♭VI–v, ♭III–♭VII). Fuera m7♭5 (ii°), V7 y V7♭9. Un grado sin ningún acorde válido para el estilo no se usa (en trap, el II).
+- **Rage / synth:** a medio camino.
+- **Piano / emocional:** todos los recursos de la v3.
 
 ## 5. Partes del desarrollo
 

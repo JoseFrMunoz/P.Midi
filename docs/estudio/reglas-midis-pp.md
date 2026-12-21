@@ -152,3 +152,9 @@ Lectura:
 - Los recursos técnicos y el desarrollo de las líneas **han mejorado el piano / emocional y han empeorado el trap**.
 - En tus proyectos de trap lo típico son ciclos de 2 acordes, acordes largos y figuras que se repiten. En la v3, el trap cambia de color cada 2 tiempos, mete acordes de paso y no repite ningún compás.
 - Hay que confirmar si el trap empeora por eso o por el cambio de sonido (en la v3 se cambió a la vez el piano sintético por el one-shot) **[REVISAR]**.
+
+## Maqueta v4: solo acordes (21 dic. 2026)
+
+- Tras la escucha de la v3, P.P. marca en el trap «demasiado movimiento» y «acordes que no pegan», y pide «hacerlo más sencillo, solo acordes».
+- La v4 genera solo la capa de acordes. El trap vuelve a acordes largos y de la menor natural (sin ii°, V7 ni acordes de paso), rage queda a medio camino y el piano mantiene los recursos de la v3.
+- Comprobado: 0 notas fuera de la escala en los tres casos.

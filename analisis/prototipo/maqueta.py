@@ -17,7 +17,8 @@ y simples; progresiones más complejas, más técnicas»):
 
 Las probabilidades medidas salen de docs/analisis/midis_pp/. Lo que no está medido va marcado [REVISAR].
 
-Uso: python3 -I analisis/prototipo/maqueta.py <estilo> <tónica 0-11> <bpm> <semilla> <carpeta_salida>
+Uso: python3 -I analisis/prototipo/maqueta.py <estilo> <tónica 0-11> <bpm> <semilla> <carpeta_salida> [acordes]
+     (con «acordes», solo la capa de acordes: versión actual pedida por P.P.)
 """
 import json
 import os
@@ -45,10 +46,15 @@ ESCALONES_MENOR = ["I", "II", "bIII", "IV", "V", "bVI", "bVII"]
 PPQ = 480
 
 # Probabilidad de cada recurso por estilo. No están medidas: son la respuesta a «más técnicas». [REVISAR]
+# v4 (escucha de la v3: trap «demasiado movimiento» y «acordes que no pegan»): el trap vuelve a acordes largos
+# y naturales; rage queda a medio camino; piano / emocional no cambia (le funcionó la v3).
 TECNICAS = {
-    "trap":            {"paso": 0.35, "suspension": 0.30, "color": 0.40, "giro": 0.65, "bajo": 0.45, "pedal": 0.15, "anticipa": 0.30, "armonica": 0.10},
-    "rage_synth":      {"paso": 0.40, "suspension": 0.40, "color": 0.50, "giro": 0.70, "bajo": 0.50, "pedal": 0.20, "anticipa": 0.45, "armonica": 0.25},
-    "piano_emocional": {"paso": 0.55, "suspension": 0.50, "color": 0.50, "giro": 0.80, "bajo": 0.70, "pedal": 0.15, "anticipa": 0.30, "armonica": 0.35},
+    "trap":            {"paso": 0.0, "suspension": 0.15, "color": 0.25, "color_min": 8, "giro": 0.50, "bajo": 0.20, "pedal": 0.15, "anticipa": 0.20, "armonica": 0.0,
+                        "excluir": {"m7b5", "7", "7b9", "dim"}, "giros": "natural", "L2": 0.6, "L4": 1.0, "dur2": 0.3},
+    "rage_synth":      {"paso": 0.20, "suspension": 0.30, "color": 0.35, "color_min": 4, "giro": 0.60, "bajo": 0.35, "pedal": 0.20, "anticipa": 0.40, "armonica": 0.10,
+                        "excluir": {"7b9"}, "giros": "todos", "L2": 0.45, "L4": 1.2, "dur2": 0.7},
+    "piano_emocional": {"paso": 0.55, "suspension": 0.50, "color": 0.50, "color_min": 4, "giro": 0.80, "bajo": 0.70, "pedal": 0.15, "anticipa": 0.30, "armonica": 0.35,
+                        "excluir": set(), "giros": "todos", "L2": 0.3, "L4": 1.4, "dur2": 1.0},
 }
 # Patrones de arpegio: índices sobre las notas del acorde (de grave a agudo). [REVISAR: no medidos]
 PATRONES = {
@@ -76,6 +82,7 @@ class Maqueta:
         self.estilo, self.tonica, self.bpm = estilo, tonica, bpm
         self.r = random.Random(semilla)
         self.modo = "menor"  # selector de escala y modo: pendiente para futuras versiones
+        self.solo_acordes = False
         self.esc = [(tonica + i) % 12 for i in ESC[self.modo]]
         self.ciclos_pp = set()  # ciclos (grado, tipo) de P.P.: no se puede repetir uno entero
         for p in json.load(open(os.path.join(DATOS, "proyectos.json"), encoding="utf-8")):
@@ -94,10 +101,20 @@ class Maqueta:
 
     def tipo(self, grado):
         pesos = dict(self.P[f"{self.modo}_tipo_por_grado"].get(grado, {"menor": 1, "mayor": 1}))
-        pesos = {k: v * (0.5 if k in SIMPLES else 1.0) for k, v in pesos.items() if k in TIPOS and self.en_escala(grado, k)}
+        pesos = {k: v * (0.5 if k in SIMPLES else 1.0) for k, v in pesos.items()
+                 if k in TIPOS and k not in self.T["excluir"] and self.en_escala(grado, k)}
         if not pesos:
-            pesos = {k: 1.0 for k in ("m7", "maj7", "m7b5", "m9", "maj9") if self.en_escala(grado, k)}
-        return elegir(self.r, pesos) if pesos else "quinta"
+            pesos = {k: 1.0 for k in ("m7", "maj7", "m7b5", "m9", "maj9") if k not in self.T["excluir"] and self.en_escala(grado, k)}
+        if not pesos:  # grado sin ningún acorde válido para el estilo: tríada o quinta de la escala
+            pesos = {k: 1.0 for k in ("menor", "mayor", "sus2", "quinta") if self.en_escala(grado, k)}
+        return elegir(self.r, pesos) if pesos else None
+
+    def valido(self, grado):
+        """Un grado se usa solo si tiene algún acorde válido para el estilo (en escala y no excluido)."""
+        if grado not in GRADOS:
+            return False
+        candidatos = set(TIPOS) - self.T["excluir"]
+        return any(self.en_escala(grado, k) for k in candidatos)
 
     def clases(self, a):
         raiz = (self.tonica + GRADOS[a["grado"]]) % 12
@@ -107,13 +124,14 @@ class Maqueta:
     def ciclo_base(self):
         P, r = self.P, self.r
         tr = P[f"{self.modo}_transiciones"]
-        pesos_L = {k: v * (0.3 if int(k) == 2 else 1.4 if int(k) >= 4 else 1.0)
+        pesos_L = {k: v * (self.T["L2"] if int(k) == 2 else self.T["L4"] if int(k) >= 4 else 1.0)
                    for k, v in P[f"{self.modo}_acordes_por_ciclo"].items() if 2 <= int(k) <= 6}
         for _ in range(500):
             L = int(elegir(r, pesos_L))
-            seq = [elegir(r, P[f"{self.modo}_inicio"])]
+            ini = {k: v for k, v in P[f"{self.modo}_inicio"].items() if self.valido(k)}
+            seq = [elegir(r, ini)]
             while len(seq) < L:
-                sig = {k: v for k, v in tr.get(seq[-1], {}).items() if k != seq[-1] and k in GRADOS}
+                sig = {k: v for k, v in tr.get(seq[-1], {}).items() if k != seq[-1] and self.valido(k)}
                 if not sig:
                     break
                 seq.append(elegir(r, sig))
@@ -130,7 +148,7 @@ class Maqueta:
         raise RuntimeError("no sale progresión")
 
     def duraciones(self, L, total):
-        pesos = {int(k): v for k, v in self.P["duracion_acorde_tiempos"].items() if int(k) in (2, 4, 6, 8)}
+        pesos = {int(k): v * (self.T["dur2"] if int(k) == 2 else 1.0) for k, v in self.P["duracion_acorde_tiempos"].items() if int(k) in (2, 4, 6, 8)}
         for _ in range(300):
             d = [int(elegir(self.r, pesos)) for _ in range(L)]
             if sum(d) == total:
@@ -153,6 +171,9 @@ class Maqueta:
         if r.random() < T["giro"]:
             giros = [[("bVI", 4), ("V", 4)], [("IV", 4), ("V", 4)], [("II", 4), ("V", 4)],
                      [("bVI", 2), ("bVII", 2), ("I", 4)], [("IV", 2), ("bVI", 2), ("V", 4)], [("bIII", 4), ("bVII", 4)]]
+            if T["giros"] == "natural":  # trap: giros con acordes de la menor natural, sin ii° ni V mayor
+                giros = [[("bVI", 4), ("bVII", 4)], [("IV", 4), ("V", 4)], [("bVI", 4), ("V", 4)], [("bIII", 4), ("bVII", 4)]]
+            giros = [gi for gi in giros if all(self.valido(x) for x, _ in gi)] or [[("bVI", 4), ("bVII", 4)]]
             g = r.choice(giros)
             prog = [a for a in prog if a["inicio"] + a["dur"] <= 24] + [
                 {"grado": x, "tipo": "", "dur": d, "inicio": 0, "recurso": "giro"} for x, d in g]
@@ -179,7 +200,7 @@ class Maqueta:
             # Acorde de paso entre dos acordes a una 3.ª (sube o baja por el grado del medio).
             if a["dur"] >= 4 and r.random() < T["paso"] and a["grado"] in ESCALONES_MENOR and sig["grado"] in ESCALONES_MENOR:
                 ia, ib = ESCALONES_MENOR.index(a["grado"]), ESCALONES_MENOR.index(sig["grado"])
-                if (ib - ia) % 7 in (2, 5):
+                if (ib - ia) % 7 in (2, 5) and self.valido(ESCALONES_MENOR[(ia + (1 if (ib - ia) % 7 == 2 else -1)) % 7]):
                     medio = ESCALONES_MENOR[(ia + (1 if (ib - ia) % 7 == 2 else -1)) % 7]
                     nueva.append({**a, "dur": a["dur"] - 2})
                     nueva.append({"grado": medio, "tipo": self.tipo(medio), "inicio": a["inicio"] + a["dur"] - 2, "dur": 2, "recurso": "paso"})
@@ -197,7 +218,7 @@ class Maqueta:
                     continue
             # Cambio de color sobre el mismo acorde (m7 -> m9, m9 -> m11...).
             mas = MAS_COLOR.get(a["tipo"])
-            if a["dur"] >= 4 and mas and self.en_escala(a["grado"], mas) and r.random() < T["color"]:
+            if a["dur"] >= T["color_min"] and mas and mas not in T["excluir"] and self.en_escala(a["grado"], mas) and r.random() < T["color"]:
                 h = 4 if a["dur"] == 6 else a["dur"] // 2
                 nueva.append({**a, "dur": h})
                 nueva.append({**a, "tipo": mas, "inicio": a["inicio"] + h, "dur": a["dur"] - h, "recurso": "color"})
@@ -430,13 +451,19 @@ class Maqueta:
         return notas
 
     # ------------------------------------------------------------------ opción
-    def opcion(self, usadas):
+    def opcion(self, usadas, indice=0):
         prog, recursos = self.progresion()
         voces, previo, bajo_previo = [], None, None
         for a in prog:
             previo = self.voicing(a, previo, bajo_previo)
             bajo_previo = previo[0]
             voces.append(previo)
+        if self.solo_acordes:
+            # «Vamos a hacerlo más sencillo, solo acordes» (P.P., 21 dic. 2026): sin capas por encima.
+            # Opción 1: acordes sostenidos; opciones 2 y 3: con el ritmo de acordes del estilo.
+            rec = {"voces"} if indice == 0 else {"bloque"}
+            notas = self.sin_solapes(sorted(self.capa_acordes(prog, voces, rec)))
+            return {"progresion": prog, "voces": voces, "receta": sorted(rec), "recursos": recursos, "notas": notas}
         rec = self.receta(usadas)
         notas = self.capa_acordes(prog, voces, rec)
         if "encima" in rec:
@@ -491,12 +518,13 @@ def simbolo(a):
     return a["grado"] + ("" if t == "mayor" else "m" if t == "menor" else "5" if t == "quinta" else t)
 
 
-def main(estilo, tonica, bpm, semilla, salida):
+def main(estilo, tonica, bpm, semilla, salida, modo="completo"):
     mq = Maqueta(estilo, int(tonica), float(bpm), int(semilla))
+    mq.solo_acordes = modo == "acordes"
     os.makedirs(salida, exist_ok=True)
     usadas, resumen = set(), []
     for i in range(3):
-        op = mq.opcion(usadas)
+        op = mq.opcion(usadas, i)
         usadas.add(frozenset(op["receta"]))
         archivo = f"opcion{i + 1}.mid"
         mq.escribir(op, os.path.join(salida, archivo), f"P.Midi {estilo} opción {i + 1}")
@@ -511,4 +539,4 @@ def main(estilo, tonica, bpm, semilla, salida):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:7])
