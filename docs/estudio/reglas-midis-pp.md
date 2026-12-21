@@ -4,7 +4,7 @@
 
 ## Qué se ha analizado
 
-- **176 proyectos** de FL Studio de la carpeta `TRAP_RAP_BEATS`, exportados con P.MidiExtractor: 1053 MIDI, uno por canal, sin batería. Están en `referencias/midis/`.
+- **176 proyectos** de FL Studio de la carpeta `TRAP_RAP_BEATS`, exportados con P.MidiExtractor: 1053 MIDI, uno por canal, sin batería. No se suben al repositorio (`referencias/midis/` está en `.gitignore`): para repetir el análisis hay que volver a ponerlos en esa carpeta.
 - Casi todos los patrones son de **8 compases** (870 de 1053).
 - Tus proyectos se construyen **por capas**: varios canales, cada uno con una voz del acorde, un acorde entero, una línea por encima, un ostinato o un adorno. Por eso no se analiza canal por canal, sino **todo el proyecto junto** (menos el bajo, que solo sirve para saber la fundamental).
 - Código: `analisis/midis_pp/` (`inventario.py`, `analisis.py`, `agregado.py`). Datos: `docs/analisis/midis_pp/`.
