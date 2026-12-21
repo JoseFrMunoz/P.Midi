@@ -1,3806 +1,2372 @@
 {
- "version": 1,
- "nota": "Archivo generado por herramientas/compilar_reglas.py. No editar a mano: cambiar el script y volver a generarlo.",
- "escalas": {
-  "menor_natural": {
-   "nombre": "Menor natural",
-   "notas": [
-    0,
-    2,
-    3,
-    5,
-    7,
-    8,
-    10
-   ],
-   "pasos": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ]
+ "version": 2,
+ "fecha": "2026-12-21",
+ "fuente": "docs/analisis/midis_pp (176 proyectos de P.P.) y maqueta v6",
+ "ajustes": {
+  "peso_acordes_distintos": {
+   "1": 0.12,
+   "2": 1.0,
+   "3": 2.2,
+   "4": 2.0
   },
-  "menor_armonica": {
-   "nombre": "Menor armónica",
-   "notas": [
-    0,
-    2,
-    3,
-    5,
-    7,
-    8,
-    11
-   ],
-   "pasos": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ]
+  "peso_variacion": {
+   "====": 0.25,
+   "xxxx": 1.3,
+   "===x": 3.0,
+   "==xx": 3.5,
+   "===c": 2.0,
+   "cccc": 2.0
   },
-  "frigia": {
-   "nombre": "Frigia",
-   "notas": [
-    0,
-    1,
-    3,
-    5,
-    7,
-    8,
-    10
-   ],
-   "pasos": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ]
-  },
-  "dorica": {
-   "nombre": "Dórica",
-   "notas": [
-    0,
-    2,
-    3,
-    5,
-    7,
-    9,
-    10
-   ],
-   "pasos": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ]
-  },
-  "mayor": {
-   "nombre": "Mayor",
-   "notas": [
-    0,
-    2,
-    4,
-    5,
-    7,
-    9,
-    11
-   ],
-   "pasos": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ]
-  },
-  "mixolidia": {
-   "nombre": "Mixolidia",
-   "notas": [
-    0,
-    2,
-    4,
-    5,
-    7,
-    9,
-    10
-   ],
-   "pasos": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ]
-  },
-  "menor_melodica": {
-   "nombre": "Menor melódica",
-   "notas": [
-    0,
-    2,
-    3,
-    5,
-    7,
-    9,
-    11
-   ],
-   "pasos": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ]
-  },
-  "blues": {
-   "nombre": "Blues",
-   "notas": [
-    0,
-    3,
-    5,
-    6,
-    7,
-    10
-   ],
-   "pasos": [
-    "1",
-    "3",
-    "4",
-    "b5",
-    "5",
-    "7"
-   ]
-  },
-  "pentatonica_menor": {
-   "nombre": "Pentatónica menor",
-   "notas": [
-    0,
-    3,
-    5,
-    7,
-    10
-   ],
-   "pasos": [
-    "1",
-    "3",
-    "4",
-    "5",
-    "7"
-   ]
-  },
-  "pentatonica_mayor": {
-   "nombre": "Pentatónica mayor",
-   "notas": [
-    0,
-    2,
-    4,
-    7,
-    9
-   ],
-   "pasos": [
-    "1",
-    "2",
-    "3",
-    "5",
-    "6"
-   ]
-  }
+  "factor_dos_acordes": 1.9,
+  "max_pct_dos_acordes": 60.0,
+  "partir_factor": 0.8,
+  "peso_simples": 0.5,
+  "prob_inversion_A2": 0.4,
+  "max_tiempos_acorde": 8,
+  "grave_minimo": 50
  },
- "escalas_filtro": [
-  "menor_natural",
-  "menor_armonica",
-  "frigia",
-  "dorica",
-  "mayor",
-  "blues"
- ],
- "familias": {
-  "menor": [
-   "menor_natural",
-   "menor_armonica",
-   "frigia",
-   "dorica",
-   "menor_melodica",
-   "pentatonica_menor",
-   "blues"
-  ],
-  "mayor": [
-   "mayor",
-   "mixolidia",
-   "pentatonica_mayor"
-  ]
- },
- "combinar": {
-  "nota": "Estilo + productor (aprobado el 1 dic. 2026): del productor, grados, transiciones, intervalos y ráfagas; el resto, del estilo. Desde el 2 dic. también el tipo de acorde (add9, sus2...) es del productor. [REVISAR]",
-  "del_productor": [
-   "grados",
-   "transiciones",
-   "intervalos",
-   "adornos.rafaga",
-   "extensiones"
-  ]
- },
- "caracteres": [
-  "Sostenida",
-  "Rítmica",
-  "Arpegiada",
-  "Con adornos",
-  "Pregunta-resp."
- ],
  "estilos": {
   "trap": {
    "nombre": "Trap",
-   "tipo": "estilo",
-   "fuente": "Análisis de 108 temas, grupo «TODOS» (108 temas)",
-   "tempo": {
-    "min": 130,
-    "max": 155,
-    "medio_tiempo": true
+   "proyectos": 114,
+   "bpm": {
+    "p25": 130.0,
+    "mediana": 140.0,
+    "p75": 140.0
    },
-   "grados": {
-    "por_paso": {
-     "1": 0.2477,
-     "2": 0.0972,
-     "3": 0.1668,
-     "4": 0.129,
-     "5": 0.2231,
-     "6": 0.1034,
-     "7": 0.0328
-    },
-    "colores": {
-     "b2": 0.008,
-     "7": 0.008
-    },
-    "inicio_frase": {
-     "1": 0.2264,
-     "2": 0.085,
-     "3": 0.1629,
-     "4": 0.1322,
-     "5": 0.2541,
-     "6": 0.1014,
-     "7": 0.0379
-    },
-    "fin_frase": {
-     "1": 0.2407,
-     "2": 0.0919,
-     "3": 0.1705,
-     "4": 0.1529,
-     "5": 0.219,
-     "6": 0.0919,
-     "7": 0.0331
-    }
+   "inicio": {
+    "I": 0.5667,
+    "IV": 0.1556,
+    "V": 0.1222,
+    "bVI": 0.0778,
+    "bIII": 0.0333,
+    "II": 0.0222,
+    "bVII": 0.0111,
+    "bII": 0.0111
    },
    "transiciones": {
-    "1": {
-     "1": 0.2341,
-     "2": 0.0812,
-     "3": 0.2081,
-     "4": 0.103,
-     "5": 0.2279,
-     "6": 0.1051,
-     "7": 0.0406
+    "I": {
+     "V": 0.2549,
+     "IV": 0.2549,
+     "bIII": 0.1569,
+     "bVI": 0.1373,
+     "II": 0.0882,
+     "bVII": 0.0686,
+     "bII": 0.0196,
+     "VI": 0.0196
     },
-    "2": {
-     "1": 0.1797,
-     "2": 0.1432,
-     "3": 0.2069,
-     "4": 0.0669,
-     "5": 0.2612,
-     "6": 0.07,
-     "7": 0.0721
+    "V": {
+     "I": 0.3393,
+     "IV": 0.2143,
+     "bVI": 0.1607,
+     "bIII": 0.1607,
+     "II": 0.0893,
+     "VI": 0.0179,
+     "bVII": 0.0179
     },
-    "3": {
-     "1": 0.2365,
-     "2": 0.135,
-     "3": 0.1594,
+    "bVI": {
+     "I": 0.3889,
+     "V": 0.2222,
+     "bVII": 0.1111,
+     "bIII": 0.1111,
+     "IV": 0.1111,
+     "bII": 0.0278,
+     "II": 0.0278
+    },
+    "bIII": {
+     "I": 0.45,
+     "V": 0.225,
+     "IV": 0.2,
+     "bVI": 0.1,
+     "II": 0.025
+    },
+    "II": {
+     "I": 0.4,
+     "V": 0.25,
+     "bIII": 0.15,
+     "IV": 0.1,
+     "bVI": 0.05,
+     "bVII": 0.05
+    },
+    "IV": {
+     "I": 0.4603,
+     "bIII": 0.1111,
+     "bVI": 0.0952,
+     "V": 0.0952,
+     "III": 0.0952,
+     "bVII": 0.0635,
+     "II": 0.0317,
+     "bII": 0.0159,
+     "VI": 0.0159,
+     "#IV": 0.0159
+    },
+    "bVII": {
+     "I": 0.5,
+     "IV": 0.2222,
+     "II": 0.1111,
+     "bVI": 0.0556,
+     "bIII": 0.0556,
+     "III": 0.0556
+    },
+    "bII": {
+     "I": 0.75,
+     "bVI": 0.25
+    },
+    "VI": {
+     "V": 0.5,
+     "IV": 0.25,
+     "I": 0.25
+    },
+    "#IV": {
+     "I": 1.0
+    },
+    "III": {
+     "IV": 0.8571,
+     "bVII": 0.1429
+    }
+   },
+   "tipo_por_grado": {
+    "I": {
+     "menor": 0.2237,
+     "m9": 0.1385,
+     "quinta": 0.137,
+     "m11": 0.1339,
+     "sus2": 0.1035,
+     "m7": 0.0928,
+     "madd9": 0.0731,
+     "9sus4": 0.0304,
+     "m(b6)": 0.0198,
+     "sus4": 0.0183,
+     "m(b9)": 0.0091,
+     "7sus4": 0.0061,
+     "m7b5": 0.0046,
+     "m6": 0.003,
+     "mayor": 0.003,
+     "dim": 0.003
+    },
+    "V": {
+     "sus4": 0.3779,
+     "quinta": 0.186,
+     "m11": 0.1686,
+     "m9": 0.0698,
+     "menor": 0.0523,
+     "7sus4": 0.0407,
+     "m7": 0.0407,
+     "m(b6)": 0.0291,
+     "7": 0.0233,
+     "madd9": 0.0058,
+     "9sus4": 0.0058
+    },
+    "bVI": {
+     "mayor": 0.4194,
+     "maj7": 0.1613,
+     "maj7#11": 0.129,
+     "6": 0.0968,
+     "quinta": 0.0968,
+     "maj9": 0.0484,
+     "sus4": 0.0323,
+     "add9": 0.0161
+    },
+    "bIII": {
+     "6": 0.2619,
+     "13": 0.2024,
+     "mayor": 0.131,
+     "quinta": 0.1071,
+     "maj7": 0.0952,
+     "menor": 0.0595,
+     "add9": 0.0357,
+     "maj9": 0.0238,
+     "m(b9)": 0.0238,
+     "sus2": 0.0238,
+     "sus4": 0.0119,
+     "m(maj7)": 0.0119,
+     "9": 0.0119
+    },
+    "II": {
+     "quinta": 0.3529,
+     "m7": 0.2941,
+     "m7b5": 0.1176,
+     "7sus4": 0.0588,
+     "m11": 0.0588,
+     "menor": 0.0588,
+     "sus4": 0.0294,
+     "7": 0.0294
+    },
+    "IV": {
+     "m9": 0.4721,
+     "m7": 0.1066,
+     "m11": 0.0812,
+     "quinta": 0.0711,
+     "9sus4": 0.066,
+     "madd9": 0.0558,
+     "menor": 0.0355,
+     "sus2": 0.0305,
+     "m7b5": 0.0254,
+     "dim": 0.0102,
+     "m(b9)": 0.0102,
+     "13": 0.0102,
+     "sus4": 0.0051,
+     "m6": 0.0051,
+     "9": 0.0051,
+     "6": 0.0051,
+     "dim7": 0.0051
+    },
+    "bVII": {
+     "13": 0.2667,
+     "sus2": 0.1667,
+     "9sus4": 0.1667,
+     "9": 0.1333,
+     "m9": 0.1,
+     "add9": 0.0667,
+     "6": 0.0333,
+     "7sus4": 0.0333,
+     "m7": 0.0333
+    },
+    "bII": {
+     "mayor": 0.4545,
+     "maj7#11": 0.1818,
+     "maj9": 0.1818,
+     "6": 0.0909,
+     "quinta": 0.0909
+    },
+    "VI": {
+     "m7b5": 0.8333,
+     "7sus4": 0.1667
+    },
+    "#IV": {
+     "dim": 1.0
+    },
+    "III": {
+     "m(maj7)": 0.8571,
+     "m7b5": 0.1429
+    }
+   },
+   "excluir": [
+    "m7b5",
+    "7",
+    "7b9",
+    "dim"
+   ],
+   "formas": {
+    "AAAA": 36.6,
+    "AABB": 18.3,
+    "ABAB": 17.2,
+    "ABAA": 4.3,
+    "ABAC": 4.3,
+    "AABC": 3.2,
+    "ABCB": 3.2,
+    "ABCD": 3.2,
+    "ABCC": 3.2,
+    "AAAB": 3.2,
+    "AABA": 2.2,
+    "ABBB": 1.1
+   },
+   "variaciones": {
+    "====": 45.2,
+    "xxxx": 15.1,
+    "===x": 5.4,
+    "cccc": 5.4,
+    "===c": 3.2,
+    "==xx": 2.2
+   },
+   "cambios_otro_grado": {
+    "IV → I": 16.9,
+    "I → V": 15.3,
+    "I → IV": 10.2,
+    "bVI → V": 5.1,
+    "V → I": 5.1,
+    "VI → V": 5.1,
+    "bII → I": 5.1,
+    "IV → V": 3.4,
+    "I → bIII": 3.4,
+    "V → IV": 3.4,
+    "bIII → V": 3.4,
+    "II → bVII": 3.4,
+    "I → II": 1.7,
+    "bVII → IV": 1.7
+   },
+   "cambios_compas_8": {
+    "I → V": 12.5,
+    "IV → I": 7.5,
+    "V → I": 5.0,
+    "bVI → IV": 5.0,
+    "I → IV": 5.0,
+    "IV → bVII": 5.0,
+    "II → bVII": 2.5,
+    "bVII → IV": 2.5,
+    "IV → bIII": 2.5
+   },
+   "pct_dos_acordes": 28.0,
+   "ritmo": {
+    "pos16": [
+     0.569,
+     0.004,
+     0.009,
+     0.007,
+     0.046,
+     0.0,
+     0.05,
+     0.0,
+     0.139,
+     0.011,
+     0.049,
+     0.0,
+     0.073,
+     0.015,
+     0.027,
+     0.0
+    ],
+    "duracion_negras": {
+     "0.25": 0.072,
+     "0.5": 0.208,
+     "1": 0.119,
+     "2": 0.187,
+     "4": 0.29,
+     "8": 0.124
+    },
+    "golpes_mediana": 1.0
+   },
+   "voicing": {
+    "notas_distintas": {
+     "3": 0.2253,
+     "4": 0.2179,
+     "5": 0.1667,
+     "6": 0.0736
+    },
+    "abertura": 14.0,
+    "grave": 57.0,
+    "doblaje": 0.496
+   }
+  },
+  "rage_synth": {
+   "nombre": "Rage / synth",
+   "proyectos": 46,
+   "bpm": {
+    "p25": 130.0,
+    "mediana": 140.0,
+    "p75": 142.75
+   },
+   "inicio": {
+    "I": 0.5128,
+    "IV": 0.2564,
+    "V": 0.0769,
+    "bVII": 0.0769,
+    "bVI": 0.0513,
+    "II": 0.0256
+   },
+   "transiciones": {
+    "V": {
+     "I": 0.7037,
+     "IV": 0.1481,
+     "bVI": 0.0741,
+     "bVII": 0.0741
+    },
+    "I": {
+     "IV": 0.3103,
+     "V": 0.2241,
+     "bIII": 0.1897,
+     "bVI": 0.1552,
+     "VI": 0.0517,
+     "bVII": 0.0517,
+     "II": 0.0172
+    },
+    "VI": {
+     "V": 0.5,
+     "IV": 0.5
+    },
+    "IV": {
+     "I": 0.6571,
+     "V": 0.1714,
+     "bIII": 0.0857,
+     "bVI": 0.0571,
+     "bVII": 0.0286
+    },
+    "bVII": {
+     "I": 0.375,
+     "bII": 0.25,
+     "bIII": 0.25,
+     "IV": 0.125
+    },
+    "bII": {
+     "I": 0.5,
+     "bIII": 0.5
+    },
+    "bVI": {
+     "I": 0.4286,
+     "V": 0.2143,
+     "IV": 0.2143,
+     "bIII": 0.0714,
+     "III": 0.0714
+    },
+    "bIII": {
+     "IV": 0.2778,
+     "I": 0.2778,
+     "V": 0.1667,
+     "bVII": 0.1111,
+     "bVI": 0.0556,
+     "#IV": 0.0556,
+     "VI": 0.0556
+    },
+    "II": {
+     "I": 1.0
+    },
+    "#IV": {
+     "IV": 1.0
+    },
+    "III": {
+     "IV": 1.0
+    }
+   },
+   "tipo_por_grado": {
+    "V": {
+     "m11": 0.3333,
+     "m9": 0.2381,
+     "quinta": 0.1143,
+     "sus4": 0.0952,
+     "m7": 0.0857,
+     "13": 0.0571,
+     "7sus4": 0.0286,
+     "9sus4": 0.019,
+     "m(b9)": 0.0095,
+     "madd9": 0.0095,
+     "sus2": 0.0095
+    },
+    "I": {
+     "m9": 0.2659,
+     "menor": 0.2022,
+     "m11": 0.1423,
+     "m7": 0.0899,
+     "quinta": 0.0861,
+     "madd9": 0.0637,
+     "sus2": 0.0449,
+     "7sus4": 0.03,
+     "sus4": 0.0187,
+     "dim7": 0.015,
+     "m6": 0.0112,
+     "9sus4": 0.0112,
+     "maj9": 0.0075,
+     "m(b6)": 0.0075,
+     "dim": 0.0037
+    },
+    "VI": {
+     "m11": 0.4545,
+     "9sus4": 0.3636,
+     "m(maj7)": 0.0909,
+     "m7b5": 0.0909
+    },
+    "IV": {
+     "m11": 0.2818,
+     "m9": 0.2364,
+     "7sus4": 0.2273,
+     "m7": 0.0636,
+     "quinta": 0.0455,
+     "13": 0.0455,
+     "sus2": 0.0364,
+     "6": 0.0364,
+     "9sus4": 0.0182,
+     "madd9": 0.0091
+    },
+    "bVII": {
+     "m11": 0.3,
+     "sus2": 0.2,
+     "9sus4": 0.2,
+     "7sus4": 0.1,
+     "m7": 0.05,
+     "m9": 0.05,
+     "13": 0.05,
+     "mayor": 0.05
+    },
+    "bII": {
+     "maj7": 0.6667,
+     "13": 0.3333
+    },
+    "bVI": {
+     "maj7": 0.2571,
+     "quinta": 0.2286,
+     "maj7#11": 0.2,
+     "maj9": 0.1143,
+     "6": 0.1143,
+     "sus2": 0.0286,
+     "mayor": 0.0286,
+     "m11": 0.0286
+    },
+    "bIII": {
+     "6": 0.3684,
+     "quinta": 0.1579,
+     "9sus4": 0.0789,
+     "mayor": 0.0789,
+     "sus2": 0.0789,
+     "sus4": 0.0526,
+     "m11": 0.0526,
+     "add9": 0.0526,
+     "13": 0.0526,
+     "madd9": 0.0263
+    },
+    "II": {
+     "quinta": 1.0
+    },
+    "#IV": {
+     "sus2": 1.0
+    },
+    "III": {
+     "m11": 1.0
+    }
+   },
+   "excluir": [
+    "7",
+    "7b9"
+   ],
+   "formas": {
+    "AAAA": 43.2,
+    "AABB": 22.7,
+    "ABAB": 13.6,
+    "ABCC": 6.8,
+    "ABBB": 4.5,
+    "ABCA": 2.3,
+    "ABCB": 2.3,
+    "ABAC": 2.3,
+    "ABCD": 2.3
+   },
+   "variaciones": {
+    "====": 45.5,
+    "xxxx": 15.9,
+    "===c": 6.8,
+    "===x": 2.3
+   },
+   "cambios_otro_grado": {
+    "I → V": 31.4,
+    "IV → I": 22.9,
+    "V → I": 14.3,
+    "bVII → bII": 5.7,
+    "bVI → V": 5.7,
+    "I → bIII": 5.7,
+    "I → bVI": 2.9,
+    "bVI → bIII": 2.9,
+    "bVII → bIII": 2.9,
+    "bIII → I": 2.9,
+    "bIII → V": 2.9
+   },
+   "cambios_compas_8": {
+    "IV → I": 17.6,
+    "I → V": 17.6,
+    "bVI → V": 5.9,
+    "VI → bVI": 5.9,
+    "V → I": 5.9,
+    "IV → V": 5.9,
+    "bVII → bIII": 5.9,
+    "I → IV": 5.9
+   },
+   "pct_dos_acordes": 25.6,
+   "ritmo": {
+    "pos16": [
+     0.34,
+     0.016,
+     0.058,
+     0.016,
+     0.087,
+     0.012,
+     0.058,
+     0.012,
+     0.139,
+     0.016,
+     0.068,
+     0.016,
+     0.106,
+     0.009,
+     0.038,
+     0.006
+    ],
+    "duracion_negras": {
+     "0.25": 0.537,
+     "0.5": 0.16,
+     "1": 0.035,
+     "2": 0.061,
      "4": 0.134,
-     "5": 0.2416,
-     "6": 0.065,
-     "7": 0.0284
+     "8": 0.072
     },
-    "4": {
-     "1": 0.2004,
-     "2": 0.0992,
-     "3": 0.1315,
-     "4": 0.1879,
-     "5": 0.2129,
-     "6": 0.142,
-     "7": 0.0261
-    },
-    "5": {
-     "1": 0.2487,
-     "2": 0.0962,
-     "3": 0.2016,
-     "4": 0.131,
-     "5": 0.172,
-     "6": 0.1064,
-     "7": 0.044
-    },
-    "6": {
-     "1": 0.2515,
-     "2": 0.0472,
-     "3": 0.0873,
-     "4": 0.1386,
-     "5": 0.2474,
-     "6": 0.1869,
-     "7": 0.0411
-    },
-    "7": {
-     "1": 0.1911,
-     "2": 0.1624,
-     "3": 0.1401,
-     "4": 0.0881,
-     "5": 0.1762,
-     "6": 0.1253,
-     "7": 0.1168
-    }
+    "golpes_mediana": 1.0
    },
-   "intervalos": {
-    "-13": 0.009,
-    "-12": 0.028,
-    "-11": 0.005,
-    "-10": 0.011,
-    "-9": 0.012,
-    "-8": 0.02,
-    "-7": 0.04,
-    "-6": 0.006,
-    "-5": 0.061,
-    "-4": 0.06,
-    "-3": 0.055,
-    "-2": 0.059,
-    "-1": 0.051,
-    "0": 0.168,
-    "1": 0.049,
-    "2": 0.059,
-    "3": 0.062,
-    "4": 0.049,
-    "5": 0.068,
-    "6": 0.005,
-    "7": 0.034,
-    "8": 0.026,
-    "9": 0.012,
-    "10": 0.007,
-    "11": 0.006,
-    "12": 0.029,
-    "13": 0.009
-   },
-   "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.531,
-     0.392,
-     0.424,
-     0.312,
-     0.496,
-     0.361,
-     0.402,
-     0.293,
-     0.509,
-     0.363,
-     0.398,
-     0.319,
-     0.484,
-     0.335,
-     0.393,
-     0.306
-    ],
-    "ioi": {
-     "1": 0.272,
-     "2": 0.222,
-     "3": 0.193,
-     "4": 0.146,
-     "6": 0.041,
-     "8": 0.021,
-     "5": 0.045,
-     "7": 0.045,
-     "12": 0.015
+   "voicing": {
+    "notas_distintas": {
+     "5": 0.258,
+     "6": 0.1963,
+     "4": 0.1941,
+     "3": 0.1553
     },
-    "notas_por_compas": {
-     "min": 4,
-     "defecto": 5,
-     "max": 6
-    },
-    "legato": 0.95,
-    "tresillos_pct": 6.3,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "1": 0.0926,
-    "2": 0.3426,
-    "4": 0.3796,
-    "8": 0.1852
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "i",
-      "i",
-      "i",
-      "i"
-     ],
-     "peso": 3.0311,
-     "peso_medido": 75
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "i",
-      "iv"
-     ],
-     "peso": 6.0828,
-     "peso_medido": 37
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "i",
-      "i"
-     ],
-     "peso": 5.831,
-     "peso_medido": 34
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "iv",
-      "iv"
-     ],
-     "peso": 4.6904,
-     "peso_medido": 22
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "bVI",
-      "i"
-     ],
-     "peso": 4.4721,
-     "peso_medido": 20
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "iv",
-      "bVI"
-     ],
-     "peso": 4.0,
-     "peso_medido": 16
-    },
-    {
-     "acordes": [
-      "i",
-      "iv",
-      "iv",
-      "iv"
-     ],
-     "peso": 3.873,
-     "peso_medido": 15
-    },
-    {
-     "acordes": [
-      "i",
-      "iv",
-      "i",
-      "iv"
-     ],
-     "peso": 3.873,
-     "peso_medido": 15
-    },
-    {
-     "acordes": [
-      "i",
-      "bIII",
-      "i",
-      "i"
-     ],
-     "peso": 3.6056,
-     "peso_medido": 13
-    },
-    {
-     "acordes": [
-      "i",
-      "bVII",
-      "i",
-      "i"
-     ],
-     "peso": 3.6056,
-     "peso_medido": 13
-    },
-    {
-     "acordes": [
-      "iv",
-      "iv",
-      "iv",
-      "iv"
-     ],
-     "peso": 1.2124,
-     "peso_medido": 12
-    },
-    {
-     "acordes": [
-      "i",
-      "iv",
-      "bII",
-      "V"
-     ],
-     "peso": 1.5
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "i",
-      "V"
-     ],
-     "peso": 1.5
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.15,
-     "largo": {
-      "2": 0.7652,
-      "3": 0.1558,
-      "4": 0.0789
-     },
-     "ioi1": 0.62
-    },
-    "melisma": {
-     "prob": 0.0
-    },
-    "apoyatura": {
-     "prob": 0.0
-    }
-   },
-   "notas_acorde_pct": 68,
-   "registro": {
-    "centro": 69,
-    "rango": 19
-   },
-   "humanizar": {
-    "tiempo_ms": 12,
-    "velocity": 8,
-    "retraso_ms": 0
-   },
-   "swing": {
-    "pct": 50,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 80,
-    "max": 112,
-    "acento": 10
-   },
-   "extensiones": {
-    "triada": 0.4,
-    "add9": 0.2,
-    "septima": 0.15,
-    "sus2": 0.1,
-    "quinta": 0.1,
-    "novena": 0.05
-   },
-   "revisar": [
-    "progresiones: pesos aplanados con raíz cuadrada",
-    "velocity",
-    "humanizar.velocity",
-    "registro.rango (+2 semitonos de margen)",
-    "ritmo.tresillos_pct (medido 9 %, con falsos positivos hasta 3 %)",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
-   ],
-   "escalas": {
-    "menor_natural": 0.85,
-    "menor_armonica": 0.08,
-    "frigia": 0.07
-   },
-   "acordes": {
-    "voicings": {
-     "cerrado": 1.0
-    },
-    "ritmos": {
-     "sostenido": 0.65,
-     "pulso": 0.2,
-     "empujado": 0.15
-    },
-    "notas_min": 3,
-    "notas_max": 4,
-    "registro": [
-     50,
-     67
-    ],
-    "velocity": [
-     55,
-     78
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       320,
-       640
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       480,
-       960,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       720,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       160,
-       320,
-       480,
-       640,
-       800
-      ],
-      "peso": 1
-     }
-    ],
-    "inicio": {
-     "0": 3,
-     "8": 3,
-     "12": 2,
-     "4": 1
-    },
-    "paso_escala": 0.15,
-    "rango": 14,
-    "velocity": [
-     70,
-     100
-    ],
-    "legato": 0.8,
-    "densidad": 0.55
-   },
-   "arpegios_acorde": {
-    "arp8": 0.4,
-    "tresillo": 0.35,
-    "arp16": 0.25
+    "abertura": 23.0,
+    "grave": 55.0,
+    "doblaje": 0.639
    }
   },
-  "drill": {
-   "nombre": "Drill",
-   "tipo": "estilo",
-   "fuente": "Estudio: tabla de drill (UK y Nueva York)",
-   "tempo": {
-    "min": 138,
-    "max": 150,
-    "medio_tiempo": true
+  "piano_emocional": {
+   "nombre": "Piano / emocional",
+   "proyectos": 16,
+   "bpm": {
+    "p25": 128.5,
+    "mediana": 130.0,
+    "p75": 130.0
    },
-   "escalas": {
-    "menor_natural": 0.65,
-    "menor_armonica": 0.25,
-    "frigia": 0.1
+   "inicio": {
+    "I": 0.4286,
+    "IV": 0.2143,
+    "bIII": 0.2143,
+    "V": 0.0714,
+    "bVI": 0.0714
    },
-   "grados": {
-    "por_paso": {
-     "1": 0.24,
-     "2": 0.1,
-     "3": 0.18,
-     "4": 0.13,
-     "5": 0.22,
-     "6": 0.08,
-     "7": 0.05
+   "transiciones": {
+    "IV": {
+     "I": 0.4615,
+     "bVI": 0.1538,
+     "V": 0.1538,
+     "II": 0.1538,
+     "bVII": 0.0769
     },
-    "colores": {
-     "b2": 0.02
+    "I": {
+     "IV": 0.3889,
+     "bVI": 0.2222,
+     "V": 0.2222,
+     "bIII": 0.1111,
+     "bVII": 0.0556
     },
-    "inicio_frase": {
-     "1": 0.3,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.06,
-     "4": 0.06,
-     "6": 0.05,
-     "7": 0.03
+    "bVII": {
+     "IV": 0.5,
+     "I": 0.5
     },
-    "fin_frase": {
-     "1": 0.4,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.04,
-     "4": 0.03,
-     "6": 0.02,
-     "7": 0.01
+    "bVI": {
+     "I": 0.4286,
+     "IV": 0.2857,
+     "V": 0.1429,
+     "bIII": 0.1429
+    },
+    "V": {
+     "I": 0.4545,
+     "bIII": 0.2727,
+     "IV": 0.1818,
+     "II": 0.0909
+    },
+    "bIII": {
+     "V": 0.4286,
+     "I": 0.2857,
+     "II": 0.1429,
+     "bVI": 0.1429
+    },
+    "II": {
+     "I": 0.25,
+     "IV": 0.25,
+     "V": 0.25,
+     "bIII": 0.25
     }
    },
-   "transiciones": {},
-   "intervalos": {
-    "0": 0.2,
-    "1": 0.04,
-    "-1": 0.04,
-    "2": 0.1,
-    "-2": 0.1,
-    "3": 0.06,
-    "-3": 0.06,
-    "4": 0.06,
-    "-4": 0.06,
-    "5": 0.045,
-    "-5": 0.045,
-    "7": 0.045,
-    "-7": 0.045,
-    "6": 0.005,
-    "-6": 0.005,
-    "8": 0.0037,
-    "-8": 0.0037,
-    "9": 0.0037,
-    "-9": 0.0037,
-    "10": 0.0037,
-    "-10": 0.0037,
-    "11": 0.0037,
-    "-11": 0.0037,
-    "12": 0.03,
-    "-12": 0.03,
-    "13": 0.0,
-    "-13": 0.0
-   },
-   "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.62,
-     0.08,
-     0.1,
-     0.55,
-     0.1,
-     0.08,
-     0.52,
-     0.12,
-     0.56,
-     0.08,
-     0.1,
-     0.5,
-     0.1,
-     0.08,
-     0.45,
-     0.15
-    ],
-    "ioi": {
-     "1": 0.05,
-     "2": 0.15,
-     "3": 0.35,
-     "4": 0.12,
-     "5": 0.05,
-     "6": 0.12,
-     "8": 0.1,
-     "12": 0.06
+   "tipo_por_grado": {
+    "IV": {
+     "m7": 0.3333,
+     "m9": 0.2564,
+     "mayor": 0.1026,
+     "menor": 0.0769,
+     "quinta": 0.0769,
+     "m11": 0.0513,
+     "dim7": 0.0513,
+     "madd9": 0.0256,
+     "sus2": 0.0256
     },
-    "notas_por_compas": {
-     "min": 2,
-     "defecto": 3,
-     "max": 4
+    "I": {
+     "m9": 0.2941,
+     "menor": 0.1373,
+     "m11": 0.1275,
+     "m7": 0.0882,
+     "quinta": 0.0882,
+     "sus4": 0.0882,
+     "m(maj7)": 0.0882,
+     "7sus4": 0.0392,
+     "madd9": 0.0294,
+     "m(b6)": 0.0098,
+     "9sus4": 0.0098
     },
-    "legato": 0.7,
-    "tresillos_pct": 2,
-    "compas_par_densidad": 0.45
-   },
-   "bucle_melodico": {
-    "1": 0.1,
-    "2": 0.6,
-    "4": 0.3
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "i",
-      "i",
-      "i",
-      "i"
-     ],
-     "peso": 4
+    "bVII": {
+     "9sus4": 0.5,
+     "13": 0.5
     },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "bVI",
-      "bVI"
-     ],
-     "peso": 3
+    "bVI": {
+     "maj7": 0.5,
+     "maj9": 0.3125,
+     "13": 0.125,
+     "6": 0.0625
     },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "iv",
-      "iv"
-     ],
-     "peso": 2
+    "V": {
+     "m9": 0.4,
+     "m7": 0.25,
+     "sus4": 0.2,
+     "quinta": 0.075,
+     "m11": 0.05,
+     "madd9": 0.025
     },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "bII",
-      "bII"
-     ],
-     "peso": 1
+    "bIII": {
+     "6": 0.3333,
+     "mayor": 0.2667,
+     "maj7": 0.2667,
+     "maj9": 0.1333
     },
-    {
-     "acordes": [
-      "i",
-      "iv",
-      "i",
-      "iv"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "iiø7",
-      "V"
-     ],
-     "peso": 1
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.1,
-     "largo": {
-      "2": 0.8,
-      "3": 0.2
-     },
-     "ioi1": 0.6
-    },
-    "melisma": {
-     "prob": 0.0
-    },
-    "apoyatura": {
-     "prob": 0.0
+    "II": {
+     "m11": 0.5,
+     "menor": 0.25,
+     "m(b6)": 0.25
     }
    },
-   "notas_acorde_pct": 65,
-   "registro": {
-    "centro": 70,
-    "rango": 17
-   },
-   "humanizar": {
-    "tiempo_ms": 10,
-    "velocity": 8,
-    "retraso_ms": 0
-   },
-   "swing": {
-    "pct": 50,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 85,
-    "max": 115,
-    "acento": 12
-   },
-   "extensiones": {
-    "triada": 0.45,
-    "sus4": 0.2,
-    "septima": 0.15,
-    "quinta": 0.1,
-    "add9": 0.1
-   },
-   "revisar": [
-    "grados (plantilla, no medido)",
-    "intervalos (repartidos desde la descripción del estudio)",
-    "ritmo.ataque_pos16 e ioi (plantilla)",
-    "velocity",
-    "humanizar",
-    "registro",
-    "compas_par_densidad 0,45 («compases alternos casi vacíos»)",
-    "ráfagas en drill (no medidas)",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)",
-    "modo acordes: complemento y arpegios provisionales (pendiente tras validar trap y neo soul)"
-   ],
-   "acordes": {
-    "voicings": {
-     "cerrado": 1.0
-    },
-    "ritmos": {
-     "sostenido": 0.7,
-     "pulso": 0.3
-    },
-    "notas_min": 3,
-    "notas_max": 4,
-    "registro": [
-     48,
-     65
-    ],
-    "velocity": [
-     55,
-     78
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       320,
-       640
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       480,
-       960,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       720,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       160,
-       320,
-       480,
-       640,
-       800
-      ],
-      "peso": 1
-     }
-    ],
-    "inicio": {
-     "0": 3,
-     "8": 3,
-     "12": 2,
-     "4": 1
-    },
-    "paso_escala": 0.15,
-    "rango": 14,
-    "velocity": [
-     70,
-     100
-    ],
-    "legato": 0.8,
-    "densidad": 0.55
-   },
-   "arpegios_acorde": {
-    "arp8": 1.0
-   }
-  },
-  "boom_bap": {
-   "nombre": "Boom bap",
-   "tipo": "estilo",
-   "fuente": "Estudio: tabla de boom bap",
-   "tempo": {
-    "min": 85,
-    "max": 95,
-    "medio_tiempo": false
-   },
-   "escalas": {
-    "menor_natural": 0.4,
-    "dorica": 0.35,
-    "pentatonica_menor": 0.15,
-    "mayor": 0.1
-   },
-   "grados": {
-    "por_paso": {
-     "1": 0.24,
-     "2": 0.1,
-     "3": 0.18,
-     "4": 0.13,
-     "5": 0.22,
-     "6": 0.08,
-     "7": 0.05
-    },
-    "colores": {},
-    "inicio_frase": {
-     "1": 0.3,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.06,
-     "4": 0.06,
-     "6": 0.05,
-     "7": 0.03
-    },
-    "fin_frase": {
-     "1": 0.4,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.04,
-     "4": 0.03,
-     "6": 0.02,
-     "7": 0.01
-    }
-   },
-   "transiciones": {},
-   "intervalos": {
-    "0": 0.2,
-    "1": 0.06,
-    "-1": 0.06,
-    "2": 0.09,
-    "-2": 0.09,
-    "3": 0.055,
-    "-3": 0.055,
-    "4": 0.055,
-    "-4": 0.055,
-    "5": 0.045,
-    "-5": 0.045,
-    "7": 0.045,
-    "-7": 0.045,
-    "6": 0.005,
-    "-6": 0.005,
-    "8": 0.0063,
-    "-8": 0.0063,
-    "9": 0.0063,
-    "-9": 0.0063,
-    "10": 0.0063,
-    "-10": 0.0063,
-    "11": 0.0063,
-    "-11": 0.0063,
-    "12": 0.02,
-    "-12": 0.02,
-    "13": 0.0,
-    "-13": 0.0
-   },
-   "ritmo": {
-    "modo": "chops",
-    "ataque_pos16": [
-     0.6,
-     0.15,
-     0.35,
-     0.15,
-     0.55,
-     0.15,
-     0.35,
-     0.15,
-     0.58,
-     0.15,
-     0.35,
-     0.15,
-     0.5,
-     0.15,
-     0.35,
-     0.12
-    ],
-    "ioi": {
-     "1": 0.08,
-     "2": 0.3,
-     "3": 0.15,
-     "4": 0.27,
-     "6": 0.1,
-     "8": 0.07,
-     "12": 0.03
-    },
-    "notas_por_compas": {
-     "min": 3,
-     "defecto": 4,
-     "max": 5
-    },
-    "legato": 0.6,
-    "tresillos_pct": 2,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "2": 0.35,
-    "4": 0.65
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "i7",
-      "iv7",
-      "i7",
-      "iv7"
-     ],
-     "peso": 3
-    },
-    {
-     "acordes": [
-      "i9",
-      "i9",
-      "bVImaj7",
-      "bVImaj7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "i7",
-      "v7",
-      "i7",
-      "v7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "i7",
-      "bvii7",
-      "bvi7",
-      "bv7"
-     ],
-     "peso": 1
-    },
-    {
-     "acordes": [
-      "Imaj7",
-      "IVmaj7",
-      "Imaj7",
-      "IVmaj7"
-     ],
-     "peso": 1
-    },
-    {
-     "acordes": [
-      "iv7",
-      "iv7",
-      "i7",
-      "i7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "ii7",
-      "V7",
-      "Imaj7",
-      "Imaj7"
-     ],
-     "peso": 1
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.0,
-     "largo": {
-      "2": 1.0
-     },
-     "ioi1": 0.5
-    },
-    "melisma": {
-     "prob": 0.0
-    },
-    "apoyatura": {
-     "prob": 0.0
-    }
-   },
-   "notas_acorde_pct": 65,
-   "registro": {
-    "centro": 70,
-    "rango": 17
-   },
-   "humanizar": {
-    "tiempo_ms": 12,
-    "velocity": 10,
-    "retraso_ms": 10
-   },
-   "swing": {
-    "pct": 58,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 75,
-    "max": 110,
-    "acento": 10
-   },
-   "extensiones": {
-    "septima": 0.45,
-    "novena": 0.4,
-    "oncena": 0.1,
-    "triada": 0.05
-   },
-   "revisar": [
-    "grados (plantilla, no medido)",
-    "intervalos (repartidos desde la descripción del estudio)",
-    "ritmo.ataque_pos16 e ioi (plantilla)",
-    "velocity",
-    "humanizar",
-    "registro",
-    "modo de ritmo «chops» (grupos de 1–3 notas y silencio)",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)",
-    "modo acordes: complemento y arpegios provisionales (pendiente tras validar trap y neo soul)"
+   "excluir": [
+    "7",
+    "7b9"
    ],
    "formas": {
-    "4": [
-     {
-      "forma": [
-       "A",
-       "A'"
-      ],
-      "peso": 1.0
-     }
-    ],
-    "2": [
-     {
-      "forma": [
-       "A",
-       "A'",
-       "A",
-       "A''"
-      ],
-      "peso": 1.0
-     }
-    ]
+    "ABCD": 1.3,
+    "AAAB": 7.9,
+    "AABB": 22.65,
+    "AABA": 4.1,
+    "ABBB": 1.0,
+    "ABAB": 14.1,
+    "AABC": 1.0,
+    "AAAA": 27.7,
+    "ABCA": 3.75,
+    "ABCB": 1.3,
+    "ABAA": 4.75,
+    "ABAC": 1.65,
+    "ABCC": 8.85
    },
-   "acordes": {
-    "voicings": {
-     "cerrado": 0.6,
-     "sin_fundamental": 0.4
-    },
-    "ritmos": {
-     "golpes": 0.45,
-     "sostenido": 0.35,
-     "pulso": 0.2
-    },
-    "notas_min": 4,
-    "notas_max": 4,
-    "registro": [
-     50,
-     67
-    ],
-    "velocity": [
-     55,
-     80
-    ]
+   "variaciones": {
+    "xxxx": 17.25,
+    "===x": 5.4,
+    "==xx": 4.1,
+    "===c": 8.85,
+    "cccc": 1.65,
+    "====": 40.95
    },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       320,
-       640
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       480,
-       960,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       720,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       160,
-       320,
-       480,
-       640,
-       800
-      ],
-      "peso": 1
-     }
-    ],
-    "inicio": {
-     "0": 3,
-     "8": 3,
-     "12": 2,
-     "4": 1
-    },
-    "paso_escala": 0.15,
-    "rango": 14,
-    "velocity": [
-     70,
-     100
-    ],
-    "legato": 0.8,
-    "densidad": 0.55
+   "cambios_otro_grado": {
+    "I → bIII": 1.8,
+    "IV → I": 8.1,
+    "IV → V": 0.9,
+    "bVII → IV": 3.85,
+    "I → IV": 12.85,
+    "bII → I": 1.35,
+    "I → V": 9.0,
+    "bVI → I": 7.25,
+    "VI → II": 2.95,
+    "VI → V": 1.35,
+    "I → II": 7.25,
+    "bIII → V": 8.15,
+    "I → bVI": 10.6,
+    "V → I": 13.75,
+    "bVI → V": 2.25
    },
-   "arpegios_acorde": {
-    "arp8": 1.0
-   }
-  },
-  "jazz_rap": {
-   "nombre": "Jazz rap",
-   "tipo": "estilo",
-   "fuente": "Estudio: tabla de jazz rap",
-   "tempo": {
-    "min": 80,
-    "max": 100,
-    "medio_tiempo": false
+   "cambios_compas_8": {
+    "IV → I": 4.55,
+    "IV → bVI": 5.55,
+    "bVII → IV": 0.75,
+    "I → IV": 14.9,
+    "I → V": 6.05,
+    "bVI → IV": 1.5,
+    "IV → bVII": 1.5,
+    "VI → II": 5.55,
+    "II → bVII": 0.75,
+    "V → I": 2.25,
+    "bIII → I": 5.55
    },
-   "escalas": {
-    "dorica": 0.5,
-    "mayor": 0.25,
-    "menor_melodica": 0.1,
-    "mixolidia": 0.15
-   },
-   "grados": {
-    "por_paso": {
-     "1": 0.16,
-     "2": 0.15,
-     "3": 0.18,
-     "4": 0.12,
-     "5": 0.17,
-     "6": 0.1,
-     "7": 0.12
-    },
-    "colores": {
-     "b2": 0.02,
-     "#4": 0.02
-    },
-    "inicio_frase": {
-     "1": 0.3,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.06,
-     "4": 0.06,
-     "6": 0.05,
-     "7": 0.03
-    },
-    "fin_frase": {
-     "1": 0.4,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.04,
-     "4": 0.03,
-     "6": 0.02,
-     "7": 0.01
-    }
-   },
-   "transiciones": {},
-   "intervalos": {
-    "0": 0.12,
-    "1": 0.07,
-    "-1": 0.07,
-    "2": 0.13,
-    "-2": 0.13,
-    "3": 0.065,
-    "-3": 0.065,
-    "4": 0.065,
-    "-4": 0.065,
-    "5": 0.035,
-    "-5": 0.035,
-    "7": 0.035,
-    "-7": 0.035,
-    "6": 0.005,
-    "-6": 0.005,
-    "8": 0.0063,
-    "-8": 0.0063,
-    "9": 0.0063,
-    "-9": 0.0063,
-    "10": 0.0063,
-    "-10": 0.0063,
-    "11": 0.0063,
-    "-11": 0.0063,
-    "12": 0.01,
-    "-12": 0.01,
-    "13": 0.0,
-    "-13": 0.0
-   },
+   "pct_dos_acordes": 21.9,
    "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.55,
-     0.15,
-     0.42,
-     0.2,
-     0.48,
-     0.15,
-     0.42,
-     0.2,
-     0.52,
-     0.15,
-     0.42,
-     0.2,
-     0.45,
-     0.15,
-     0.42,
-     0.2
+    "pos16": [
+     0.676,
+     0.0,
+     0.0,
+     0.0,
+     0.097,
+     0.0,
+     0.0,
+     0.0,
+     0.092,
+     0.0,
+     0.0,
+     0.0,
+     0.135,
+     0.0,
+     0.0,
+     0.0
     ],
-    "ioi": {
-     "1": 0.08,
-     "2": 0.3,
-     "3": 0.15,
-     "4": 0.27,
-     "6": 0.1,
-     "8": 0.07,
-     "12": 0.03
-    },
-    "notas_por_compas": {
-     "min": 4,
-     "defecto": 5,
-     "max": 6
-    },
-    "legato": 0.8,
-    "tresillos_pct": 2,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "1": 0.2,
-    "2": 0.5,
-    "4": 0.3
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "i9",
-      "IV9",
-      "i9",
-      "IV9"
-     ],
-     "peso": 3
-    },
-    {
-     "acordes": [
-      "i7",
-      "i7",
-      "i7",
-      "i7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "iiø7",
-      "V7",
-      "i9",
-      "i9"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "ii9",
-      "V13",
-      "Imaj9",
-      "Imaj9"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "Imaj7",
-      "vi7",
-      "ii7",
-      "V7"
-     ],
-     "peso": 1
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.0,
-     "largo": {
-      "2": 1.0
-     },
-     "ioi1": 0.5
-    },
-    "melisma": {
-     "prob": 0.0
-    },
-    "apoyatura": {
-     "prob": 0.1
-    }
-   },
-   "notas_acorde_pct": 62,
-   "registro": {
-    "centro": 70,
-    "rango": 17
-   },
-   "humanizar": {
-    "tiempo_ms": 14,
-    "velocity": 10,
-    "retraso_ms": 10
-   },
-   "swing": {
-    "pct": 60,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 65,
-    "max": 100,
-    "acento": 10
-   },
-   "extensiones": {
-    "novena": 0.45,
-    "oncena": 0.35,
-    "septima": 0.2
-   },
-   "revisar": [
-    "grados (plantilla, no medido)",
-    "intervalos (repartidos desde la descripción del estudio)",
-    "ritmo.ataque_pos16 e ioi (plantilla)",
-    "velocity",
-    "humanizar",
-    "registro",
-    "apoyatura cromática (teoría de jazz general)",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)",
-    "modo acordes: complemento y arpegios provisionales (pendiente tras validar trap y neo soul)"
-   ],
-   "acordes": {
-    "voicings": {
-     "sin_fundamental": 0.75,
-     "cerrado": 0.25
-    },
-    "ritmos": {
-     "charleston": 0.45,
-     "sostenido": 0.3,
-     "empujado": 0.25
-    },
-    "notas_min": 4,
-    "notas_max": 4,
-    "registro": [
-     50,
-     67
-    ],
-    "velocity": [
-     50,
-     75
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       480,
-       960
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       120
-      ],
-      "peso": 2
-     }
-    ],
-    "inicio": {
-     "8": 3,
-     "12": 2,
-     "4": 1,
-     "0": 1
-    },
-    "paso_escala": 0.35,
-    "rango": 12,
-    "velocity": [
-     50,
-     80
-    ],
-    "legato": 1.0,
-    "densidad": 0.5
-   },
-   "arpegios_acorde": {
-    "arp8": 1.0
-   }
-  },
-  "rnb": {
-   "nombre": "R&B",
-   "tipo": "estilo",
-   "fuente": "Estudio: tabla de R&B contemporáneo",
-   "tempo": {
-    "min": 60,
-    "max": 100,
-    "medio_tiempo": false
-   },
-   "escalas": {
-    "menor_natural": 0.4,
-    "dorica": 0.3,
-    "mayor": 0.3
-   },
-   "grados": {
-    "por_paso": {
-     "1": 0.17,
-     "2": 0.15,
-     "3": 0.17,
-     "4": 0.13,
-     "5": 0.17,
-     "6": 0.12,
-     "7": 0.09
-    },
-    "colores": {},
-    "inicio_frase": {
-     "1": 0.3,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.06,
-     "4": 0.06,
-     "6": 0.05,
-     "7": 0.03
-    },
-    "fin_frase": {
-     "1": 0.4,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.04,
-     "4": 0.03,
-     "6": 0.02,
-     "7": 0.01
-    }
-   },
-   "transiciones": {},
-   "intervalos": {
-    "0": 0.12,
-    "1": 0.065,
-    "-1": 0.065,
-    "2": 0.16,
-    "-2": 0.16,
-    "3": 0.0625,
-    "-3": 0.0625,
-    "4": 0.0625,
-    "-4": 0.0625,
-    "5": 0.03,
-    "-5": 0.03,
-    "7": 0.03,
-    "-7": 0.03,
-    "6": 0.0,
-    "-6": 0.0,
-    "8": 0.005,
-    "-8": 0.005,
-    "9": 0.005,
-    "-9": 0.005,
-    "10": 0.005,
-    "-10": 0.005,
-    "11": 0.005,
-    "-11": 0.005,
-    "12": 0.01,
-    "-12": 0.01,
-    "13": 0.0,
-    "-13": 0.0
-   },
-   "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.52,
-     0.15,
-     0.4,
-     0.22,
-     0.45,
-     0.15,
-     0.4,
-     0.22,
-     0.5,
-     0.15,
-     0.4,
-     0.22,
-     0.45,
-     0.15,
-     0.4,
-     0.2
-    ],
-    "ioi": {
-     "1": 0.2,
-     "2": 0.3,
-     "3": 0.18,
-     "4": 0.18,
-     "6": 0.07,
-     "8": 0.05,
-     "12": 0.02
-    },
-    "notas_por_compas": {
-     "min": 4,
-     "defecto": 5,
-     "max": 7
-    },
-    "legato": 1.0,
-    "tresillos_pct": 2,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "1": 0.15,
-    "2": 0.55,
-    "4": 0.3
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "bVImaj7",
-      "iv7",
-      "v7",
-      "i7"
-     ],
-     "peso": 3
-    },
-    {
-     "acordes": [
-      "i7",
-      "iv7",
-      "bVII7",
-      "bIIImaj7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "i9",
-      "ii7",
-      "i9",
-      "ii7"
-     ],
-     "peso": 1
-    },
-    {
-     "acordes": [
-      "iii7",
-      "IVmaj7",
-      "ii7",
-      "ii7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "Imaj7",
-      "vi7",
-      "ii7",
-      "V7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "Imaj9",
-      "vii7",
-      "Imaj9",
-      "vii7"
-     ],
-     "peso": 1
-    },
-    {
-     "acordes": [
-      "Imaj7",
-      "IVmaj7",
-      "Imaj7",
-      "IVmaj7"
-     ],
-     "peso": 3
-    },
-    {
-     "acordes": [
-      "ii7",
-      "V7",
-      "Imaj7",
-      "Imaj7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "bVIImaj7",
-      "Imaj7",
-      "bVIImaj7",
-      "Imaj7"
-     ],
-     "peso": 1
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.0,
-     "largo": {
-      "2": 1.0
-     },
-     "ioi1": 0.5
-    },
-    "melisma": {
-     "prob": 0.35
-    },
-    "apoyatura": {
-     "prob": 0.0
-    }
-   },
-   "notas_acorde_pct": 60,
-   "registro": {
-    "centro": 67,
-    "rango": 17
-   },
-   "humanizar": {
-    "tiempo_ms": 10,
-    "velocity": 8,
-    "retraso_ms": 0
-   },
-   "swing": {
-    "pct": 52,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 60,
-    "max": 95,
-    "acento": 8
-   },
-   "extensiones": {
-    "novena": 0.45,
-    "septima": 0.35,
-    "oncena": 0.2
-   },
-   "revisar": [
-    "grados (plantilla, no medido)",
-    "intervalos (repartidos desde la descripción del estudio)",
-    "ritmo.ataque_pos16 e ioi (plantilla)",
-    "velocity",
-    "humanizar",
-    "registro",
-    "melisma al final de frase (sin cifras en las fuentes)",
-    "registro G3–C5 leído en notación científica",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)",
-    "modo acordes: complemento y arpegios provisionales (pendiente tras validar trap y neo soul)"
-   ],
-   "acordes": {
-    "voicings": {
-     "cerrado": 0.5,
-     "sin_fundamental": 0.5
-    },
-    "ritmos": {
-     "sostenido": 0.55,
-     "empujado": 0.25,
-     "pulso": 0.2
-    },
-    "notas_min": 4,
-    "notas_max": 4,
-    "registro": [
-     48,
-     64
-    ],
-    "velocity": [
-     48,
-     72
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       480,
-       960
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       120
-      ],
-      "peso": 2
-     }
-    ],
-    "inicio": {
-     "8": 3,
-     "12": 2,
-     "4": 1,
-     "0": 1
-    },
-    "paso_escala": 0.35,
-    "rango": 12,
-    "velocity": [
-     50,
-     80
-    ],
-    "legato": 1.0,
-    "densidad": 0.5
-   },
-   "arpegios_acorde": {
-    "arp8": 1.0
-   }
-  },
-  "neo_soul": {
-   "nombre": "Neo soul",
-   "tipo": "estilo",
-   "fuente": "Estudio: tabla de neo soul",
-   "tempo": {
-    "min": 65,
-    "max": 100,
-    "medio_tiempo": false
-   },
-   "escalas": {
-    "dorica": 0.45,
-    "mixolidia": 0.15,
-    "menor_natural": 0.15,
-    "mayor": 0.15,
-    "pentatonica_menor": 0.1
-   },
-   "grados": {
-    "por_paso": {
-     "1": 0.17,
-     "2": 0.15,
-     "3": 0.17,
-     "4": 0.13,
-     "5": 0.17,
-     "6": 0.12,
-     "7": 0.09
-    },
-    "colores": {},
-    "inicio_frase": {
-     "1": 0.3,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.06,
-     "4": 0.06,
-     "6": 0.05,
-     "7": 0.03
-    },
-    "fin_frase": {
-     "1": 0.25,
-     "2": 0.2,
-     "3": 0.15,
-     "4": 0.15,
-     "5": 0.2,
-     "6": 0.03,
-     "7": 0.02
-    }
-   },
-   "transiciones": {},
-   "intervalos": {
-    "0": 0.1,
-    "1": 0.08,
-    "-1": 0.08,
-    "2": 0.16,
-    "-2": 0.16,
-    "3": 0.06,
-    "-3": 0.06,
-    "4": 0.06,
-    "-4": 0.06,
-    "5": 0.03,
-    "-5": 0.03,
-    "7": 0.03,
-    "-7": 0.03,
-    "6": 0.0,
-    "-6": 0.0,
-    "8": 0.005,
-    "-8": 0.005,
-    "9": 0.005,
-    "-9": 0.005,
-    "10": 0.005,
-    "-10": 0.005,
-    "11": 0.005,
-    "-11": 0.005,
-    "12": 0.01,
-    "-12": 0.01,
-    "13": 0.0,
-    "-13": 0.0
-   },
-   "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.55,
-     0.05,
-     0.28,
-     0.2,
-     0.4,
-     0.05,
-     0.3,
-     0.2,
-     0.48,
-     0.05,
-     0.28,
-     0.2,
-     0.36,
-     0.05,
-     0.3,
-     0.2
-    ],
-    "ioi": {
-     "2": 0.15,
-     "3": 0.12,
-     "4": 0.3,
-     "6": 0.15,
-     "8": 0.18,
-     "12": 0.1
-    },
-    "notas_por_compas": {
-     "min": 2,
-     "defecto": 3,
-     "max": 4
-    },
-    "legato": 1.0,
-    "tresillos_pct": 2,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "1": 0.1,
-    "2": 0.4,
-    "4": 0.5
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "i7",
-      "IV7",
-      "i7",
-      "IV7"
-     ],
-     "peso": 3
-    },
-    {
-     "acordes": [
-      "i9",
-      "IVmaj9",
-      "i9",
-      "IVmaj9"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "i7",
-      "bVII",
-      "bVImaj7",
-      "bVII"
-     ],
-     "peso": 3
-    },
-    {
-     "acordes": [
-      "Imaj9",
-      "IVmaj9",
-      "iii7",
-      "bVIImaj7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "ii9",
-      "V13sus",
-      "Imaj9",
-      "Imaj9"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "i11",
-      "bVImaj9",
-      "bVII13sus",
-      "i11"
-     ],
-     "peso": 2
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.0,
-     "largo": {
-      "2": 1.0
-     },
-     "ioi1": 0.5
-    },
-    "melisma": {
-     "prob": 0.0
-    },
-    "apoyatura": {
-     "prob": 0.25
-    }
-   },
-   "notas_acorde_pct": 60,
-   "registro": {
-    "centro": 67,
-    "rango": 17
-   },
-   "humanizar": {
-    "tiempo_ms": 16,
-    "velocity": 10,
-    "retraso_ms": 12
-   },
-   "swing": {
-    "pct": 60,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 55,
-    "max": 90,
-    "acento": 8
-   },
-   "extensiones": {
-    "oncena": 0.45,
-    "novena": 0.4,
-    "septima": 0.15
-   },
-   "revisar": [
-    "grados (plantilla, no medido)",
-    "intervalos (repartidos desde la descripción del estudio)",
-    "ritmo.ataque_pos16 e ioi (plantilla)",
-    "velocity",
-    "humanizar",
-    "registro",
-    "fin de frase en 9.ª y 11.ª (pasos 2 y 4)",
-    "registro G3–D5 leído en notación científica",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
-   ],
-   "acordes": {
-    "voicings": {
-     "sin_fundamental": 0.7,
-     "cerrado": 0.3
-    },
-    "ritmos": {
-     "empujado": 0.45,
-     "sostenido": 0.4,
-     "pulso": 0.15
-    },
-    "notas_min": 4,
-    "notas_max": 5,
-    "registro": [
-     48,
-     64
-    ],
-    "velocity": [
-     45,
-     70
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       480,
-       960
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       120
-      ],
-      "peso": 2
-     }
-    ],
-    "inicio": {
-     "8": 3,
-     "12": 2,
-     "4": 1,
-     "0": 1
-    },
-    "paso_escala": 0.35,
-    "rango": 12,
-    "velocity": [
-     50,
-     80
-    ],
-    "legato": 1.0,
-    "densidad": 0.5
-   },
-   "arpegios_acorde": {
-    "rodado": 0.6,
-    "arp8": 0.25,
-    "tresillo": 0.15
-   }
-  },
-  "soul_clasico": {
-   "nombre": "Soul clásico",
-   "tipo": "estilo",
-   "fuente": "Estudio: tabla de soul clásico",
-   "tempo": {
-    "min": 60,
-    "max": 125,
-    "medio_tiempo": false
-   },
-   "escalas": {
-    "mayor": 0.7,
-    "pentatonica_mayor": 0.15,
-    "mixolidia": 0.15
-   },
-   "grados": {
-    "por_paso": {
-     "1": 0.22,
-     "2": 0.12,
-     "3": 0.2,
-     "4": 0.08,
-     "5": 0.2,
-     "6": 0.12,
-     "7": 0.06
-    },
-    "colores": {},
-    "inicio_frase": {
-     "1": 0.3,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.06,
-     "4": 0.06,
-     "6": 0.05,
-     "7": 0.03
-    },
-    "fin_frase": {
-     "1": 0.4,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.04,
-     "4": 0.03,
-     "6": 0.02,
-     "7": 0.01
-    }
-   },
-   "transiciones": {},
-   "intervalos": {
-    "0": 0.15,
-    "1": 0.05,
-    "-1": 0.05,
-    "2": 0.16,
-    "-2": 0.16,
-    "3": 0.0625,
-    "-3": 0.0625,
-    "4": 0.0625,
-    "-4": 0.0625,
-    "5": 0.0325,
-    "-5": 0.0325,
-    "7": 0.0325,
-    "-7": 0.0325,
-    "6": 0.0,
-    "-6": 0.0,
-    "8": 0.0037,
-    "-8": 0.0037,
-    "9": 0.0037,
-    "-9": 0.0037,
-    "10": 0.0037,
-    "-10": 0.0037,
-    "11": 0.0037,
-    "-11": 0.0037,
-    "12": 0.01,
-    "-12": 0.01,
-    "13": 0.0,
-    "-13": 0.0
-   },
-   "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.8,
-     0.08,
-     0.35,
-     0.12,
-     0.55,
-     0.08,
-     0.35,
-     0.12,
-     0.62,
-     0.08,
-     0.35,
-     0.12,
-     0.5,
-     0.08,
-     0.42,
-     0.2
-    ],
-    "ioi": {
-     "1": 0.08,
-     "2": 0.3,
-     "3": 0.15,
-     "4": 0.27,
-     "6": 0.1,
-     "8": 0.07,
-     "12": 0.03
-    },
-    "notas_por_compas": {
-     "min": 3,
-     "defecto": 4,
-     "max": 5
-    },
-    "legato": 0.9,
-    "tresillos_pct": 2,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "2": 0.5,
-    "4": 0.5
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "I",
-      "vi",
-      "IV",
-      "V"
-     ],
-     "peso": 3
-    },
-    {
-     "acordes": [
-      "I",
-      "IV",
-      "I",
-      "V"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "I",
-      "ii7",
-      "IV",
-      "V"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "ii7",
-      "V7",
-      "Imaj7",
-      "Imaj7"
-     ],
-     "peso": 1
-    },
-    {
-     "acordes": [
-      "I",
-      "IV",
-      "I",
-      "IV"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "IV",
-      "iii",
-      "ii",
-      "I"
-     ],
-     "peso": 1
-    },
-    {
-     "acordes": [
-      "Imaj7",
-      "IVmaj7",
-      "V7sus",
-      "Imaj7"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "I",
-      "vi7",
-      "ii7",
-      "V7sus"
-     ],
-     "peso": 2
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.0,
-     "largo": {
-      "2": 1.0
-     },
-     "ioi1": 0.5
-    },
-    "melisma": {
-     "prob": 0.2
-    },
-    "apoyatura": {
-     "prob": 0.0
-    }
-   },
-   "notas_acorde_pct": 82,
-   "registro": {
-    "centro": 67,
-    "rango": 15
-   },
-   "humanizar": {
-    "tiempo_ms": 8,
-    "velocity": 8,
-    "retraso_ms": 0
-   },
-   "swing": {
-    "pct": 50,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 70,
-    "max": 105,
-    "acento": 10
-   },
-   "extensiones": {
-    "triada": 0.45,
-    "septima": 0.45,
-    "novena": 0.1
-   },
-   "revisar": [
-    "grados (plantilla, no medido)",
-    "intervalos (repartidos desde la descripción del estudio)",
-    "ritmo.ataque_pos16 e ioi (plantilla)",
-    "velocity",
-    "humanizar",
-    "registro",
-    "registro G3–C5 leído en notación científica",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)",
-    "modo acordes: complemento y arpegios provisionales (pendiente tras validar trap y neo soul)"
-   ],
-   "acordes": {
-    "voicings": {
-     "cerrado": 1.0
-    },
-    "ritmos": {
-     "gospel": 0.45,
-     "pulso": 0.3,
-     "sostenido": 0.25
-    },
-    "notas_min": 3,
-    "notas_max": 4,
-    "registro": [
-     48,
-     64
-    ],
-    "velocity": [
-     55,
-     80
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       480,
-       960
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       120
-      ],
-      "peso": 2
-     }
-    ],
-    "inicio": {
-     "8": 3,
-     "12": 2,
-     "4": 1,
-     "0": 1
-    },
-    "paso_escala": 0.35,
-    "rango": 12,
-    "velocity": [
-     50,
-     80
-    ],
-    "legato": 1.0,
-    "densidad": 0.5
-   },
-   "arpegios_acorde": {
-    "arp8": 1.0
-   }
-  },
-  "blues": {
-   "nombre": "Blues",
-   "tipo": "estilo",
-   "fuente": "Estudio: tabla de blues (8 compases)",
-   "tempo": {
-    "min": 100,
-    "max": 130,
-    "medio_tiempo": false
-   },
-   "escalas": {
-    "blues": 0.45,
-    "pentatonica_menor": 0.3,
-    "mixolidia": 0.15,
-    "pentatonica_mayor": 0.1
-   },
-   "grados": {
-    "por_paso": {
-     "1": 0.2,
-     "3": 0.1818,
-     "4": 0.1364,
-     "b5": 0.0455,
-     "5": 0.2,
-     "7": 0.1455,
-     "2": 0.0455,
-     "6": 0.0455
-    },
-    "colores": {
-     "3": 0.03
-    },
-    "inicio_frase": {
-     "1": 0.3,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.06,
-     "4": 0.06,
-     "6": 0.05,
-     "7": 0.03
-    },
-    "fin_frase": {
-     "1": 0.4,
-     "3": 0.2,
-     "5": 0.3,
-     "2": 0.04,
-     "4": 0.03,
-     "6": 0.02,
-     "7": 0.01
-    }
-   },
-   "transiciones": {},
-   "intervalos": {
-    "0": 0.18,
-    "1": 0.09,
-    "-1": 0.09,
-    "2": 0.11,
-    "-2": 0.11,
-    "3": 0.0625,
-    "-3": 0.0625,
-    "4": 0.0625,
-    "-4": 0.0625,
-    "5": 0.03,
-    "-5": 0.03,
-    "7": 0.03,
-    "-7": 0.03,
-    "6": 0.01,
-    "-6": 0.01,
-    "8": 0.0013,
-    "-8": 0.0013,
-    "9": 0.0013,
-    "-9": 0.0013,
-    "10": 0.0013,
-    "-10": 0.0013,
-    "11": 0.0013,
-    "-11": 0.0013,
-    "12": 0.01,
-    "-12": 0.01,
-    "13": 0.0,
-    "-13": 0.0
-   },
-   "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.6,
-     0.02,
-     0.48,
-     0.02,
-     0.5,
-     0.02,
-     0.45,
-     0.02,
-     0.55,
-     0.02,
-     0.45,
-     0.02,
-     0.5,
-     0.02,
-     0.45,
-     0.02
-    ],
-    "ioi": {
-     "2": 0.45,
-     "4": 0.3,
-     "6": 0.12,
-     "8": 0.1,
-     "12": 0.03
-    },
-    "notas_por_compas": {
-     "min": 2,
-     "defecto": 3,
-     "max": 5
-    },
-    "legato": 0.85,
-    "tresillos_pct": 2,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "2": 1.0
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "I7",
-      "I7",
-      "IV7",
-      "IV7",
-      "I7",
-      "V7",
-      "I7 IV7",
-      "I7 V7"
-     ],
-     "peso": 3,
-     "escalas": [
-      "menor_natural",
-      "menor_armonica",
-      "frigia",
-      "dorica",
-      "menor_melodica",
-      "pentatonica_menor",
-      "blues",
-      "mayor",
-      "mixolidia",
-      "pentatonica_mayor"
-     ]
-    },
-    {
-     "acordes": [
-      "I7",
-      "V7",
-      "IV7",
-      "IV7",
-      "I7",
-      "V7 IV7",
-      "I7",
-      "V7"
-     ],
-     "peso": 2,
-     "escalas": [
-      "menor_natural",
-      "menor_armonica",
-      "frigia",
-      "dorica",
-      "menor_melodica",
-      "pentatonica_menor",
-      "blues",
-      "mayor",
-      "mixolidia",
-      "pentatonica_mayor"
-     ]
-    },
-    {
-     "acordes": [
-      "i7",
-      "iv7",
-      "i7",
-      "i7",
-      "bVI7",
-      "V7",
-      "i7",
-      "V7"
-     ],
-     "peso": 1
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.0,
-     "largo": {
-      "2": 1.0
-     },
-     "ioi1": 0.5
-    },
-    "melisma": {
-     "prob": 0.0
-    },
-    "apoyatura": {
-     "prob": 0.2
-    }
-   },
-   "notas_acorde_pct": 60,
-   "registro": {
-    "centro": 67,
-    "rango": 17
-   },
-   "humanizar": {
-    "tiempo_ms": 10,
-    "velocity": 10,
-    "retraso_ms": 0
-   },
-   "swing": {
-    "pct": 67,
-    "rejilla": 8
-   },
-   "velocity": {
-    "min": 70,
-    "max": 110,
-    "acento": 12
-   },
-   "extensiones": {
-    "septima": 0.5,
-    "novena": 0.3,
-    "oncena": 0.2
-   },
-   "revisar": [
-    "grados (plantilla, no medido)",
-    "intervalos (repartidos desde la descripción del estudio)",
-    "ritmo.ataque_pos16 e ioi (plantilla)",
-    "velocity",
-    "humanizar",
-    "registro",
-    "tempo por defecto 100–130 (shuffle medio)",
-    "apoyatura b3→3 (en MIDI es propuesta)",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)",
-    "modo acordes: complemento y arpegios provisionales (pendiente tras validar trap y neo soul)"
-   ],
-   "formas": {
-    "2": [
-     {
-      "forma": [
-       "A",
-       "A'",
-       "B",
-       "B'"
-      ],
-      "peso": 1.0
-     }
-    ]
-   },
-   "acordes": {
-    "voicings": {
-     "cerrado": 0.6,
-     "sin_fundamental": 0.4
-    },
-    "ritmos": {
-     "shuffle": 0.65,
-     "pulso": 0.2,
-     "sostenido": 0.15
-    },
-    "notas_min": 4,
-    "notas_max": 4,
-    "registro": [
-     48,
-     65
-    ],
-    "velocity": [
-     58,
-     82
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       480,
-       960
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       960
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       120
-      ],
-      "peso": 2
-     }
-    ],
-    "inicio": {
-     "8": 3,
-     "12": 2,
-     "4": 1,
-     "0": 1
-    },
-    "paso_escala": 0.35,
-    "rango": 12,
-    "velocity": [
-     50,
-     80
-    ],
-    "legato": 1.0,
-    "densidad": 0.5
-   },
-   "arpegios_acorde": {
-    "arp8": 1.0
+    "duracion_negras": {
+     "1": 0.426,
+     "2": 0.003,
+     "4": 0.274,
+     "8": 0.298
+    },
+    "golpes_mediana": 0.94
+   },
+   "voicing": {
+    "notas_distintas": {
+     "6": 0.2622,
+     "4": 0.2378,
+     "5": 0.189,
+     "3": 0.1037
+    },
+    "abertura": 24.0,
+    "grave": 48.5,
+    "doblaje": 0.787
    }
   }
  },
- "productores": {
-  "metro_boomin": {
-   "nombre": "Metro Boomin",
-   "tipo": "productor",
-   "fuente": "Análisis de 108 temas, grupo «Metro Boomin» (53 temas)",
-   "tempo": {
-    "min": 125,
-    "max": 156,
-    "medio_tiempo": true
-   },
-   "grados": {
-    "por_paso": {
-     "1": 0.2423,
-     "2": 0.1053,
-     "3": 0.182,
-     "4": 0.1288,
-     "5": 0.2178,
-     "6": 0.092,
-     "7": 0.0317
-    },
-    "colores": {
-     "b2": 0.008,
-     "7": 0.007
-    },
-    "inicio_frase": {
-     "1": 0.2228,
-     "2": 0.0996,
-     "3": 0.1869,
-     "4": 0.1242,
-     "5": 0.2485,
-     "6": 0.0821,
-     "7": 0.0359
-    },
-    "fin_frase": {
-     "1": 0.2381,
-     "2": 0.1052,
-     "3": 0.1876,
-     "4": 0.1454,
-     "5": 0.2237,
-     "6": 0.0639,
-     "7": 0.0361
-    }
-   },
-   "transiciones": {
-    "1": {
-     "1": 0.2539,
-     "2": 0.0712,
-     "3": 0.2559,
-     "4": 0.0929,
-     "5": 0.2095,
-     "6": 0.0764,
-     "7": 0.0402
-    },
-    "2": {
-     "1": 0.14,
-     "2": 0.1546,
-     "3": 0.1515,
-     "4": 0.0627,
-     "5": 0.3239,
-     "6": 0.0773,
-     "7": 0.0899
-    },
-    "3": {
-     "1": 0.2214,
-     "2": 0.1456,
-     "3": 0.1648,
-     "4": 0.1153,
-     "5": 0.2568,
-     "6": 0.0637,
-     "7": 0.0324
-    },
-    "4": {
-     "1": 0.1994,
-     "2": 0.1028,
-     "3": 0.1454,
-     "4": 0.1796,
-     "5": 0.1724,
-     "6": 0.2004
-    },
-    "5": {
-     "1": 0.2379,
-     "2": 0.0995,
-     "3": 0.2318,
-     "4": 0.1559,
-     "5": 0.1385,
-     "6": 0.0831,
-     "7": 0.0533
-    },
-    "6": {
-     "1": 0.1911,
-     "2": 0.0701,
-     "3": 0.0864,
-     "4": 0.1809,
-     "5": 0.2724,
-     "6": 0.1626,
-     "7": 0.0366
-    },
-    "7": {
-     "1": 0.1576,
-     "2": 0.1617,
-     "3": 0.1443,
-     "4": 0.1075,
-     "5": 0.2149,
-     "6": 0.0942,
-     "7": 0.1198
-    }
-   },
-   "intervalos": {
-    "-13": 0.007,
-    "-12": 0.0261,
-    "-11": 0.004,
-    "-10": 0.012,
-    "-9": 0.016,
-    "-8": 0.017,
-    "-7": 0.0401,
-    "-6": 0.006,
-    "-5": 0.0631,
-    "-4": 0.0691,
-    "-3": 0.0711,
-    "-2": 0.0581,
-    "-1": 0.0441,
-    "0": 0.1473,
-    "1": 0.0331,
-    "2": 0.0521,
-    "3": 0.0772,
-    "4": 0.0551,
-    "5": 0.0681,
-    "6": 0.006,
-    "7": 0.0421,
-    "8": 0.0251,
-    "9": 0.012,
-    "10": 0.007,
-    "11": 0.004,
-    "12": 0.0291,
-    "13": 0.008
-   },
-   "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.585,
-     0.418,
-     0.44,
-     0.346,
-     0.536,
-     0.418,
-     0.404,
-     0.315,
-     0.574,
-     0.406,
-     0.418,
-     0.352,
-     0.511,
-     0.388,
-     0.43,
-     0.326
-    ],
-    "ioi": {
-     "1": 0.288,
-     "2": 0.211,
-     "3": 0.189,
-     "4": 0.149,
-     "6": 0.037,
-     "8": 0.025,
-     "5": 0.042,
-     "7": 0.042,
-     "12": 0.017
-    },
-    "notas_por_compas": {
-     "min": 4,
-     "defecto": 5,
-     "max": 7
-    },
-    "legato": 0.95,
-    "tresillos_pct": 6.3,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "1": 0.0566,
-    "2": 0.3585,
-    "4": 0.3774,
-    "8": 0.2075
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "i",
-      "i",
-      "i",
-      "i"
-     ],
-     "peso": 2.3216,
-     "peso_medido": 44
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "i",
-      "iv"
-     ],
-     "peso": 4.5826,
-     "peso_medido": 21
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "i",
-      "i"
-     ],
-     "peso": 4.2426,
-     "peso_medido": 18
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "bVI",
-      "i"
-     ],
-     "peso": 3.4641,
-     "peso_medido": 12
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "iv",
-      "iv"
-     ],
-     "peso": 3.3166,
-     "peso_medido": 11
-    },
-    {
-     "acordes": [
-      "i",
-      "bVII",
-      "i",
-      "i"
-     ],
-     "peso": 3.0,
-     "peso_medido": 9
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "iv",
-      "bVI"
-     ],
-     "peso": 2.8284,
-     "peso_medido": 8
-    },
-    {
-     "acordes": [
-      "i",
-      "iv",
-      "i",
-      "iv"
-     ],
-     "peso": 2.8284,
-     "peso_medido": 8
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "bVI",
-      "bVI"
-     ],
-     "peso": 2.8284,
-     "peso_medido": 8
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "iv",
-      "i"
-     ],
-     "peso": 2.6458,
-     "peso_medido": 7
-    },
-    {
-     "acordes": [
-      "i",
-      "iv",
-      "iv",
-      "iv"
-     ],
-     "peso": 2.4495,
-     "peso_medido": 6
-    },
-    {
-     "acordes": [
-      "i",
-      "iv",
-      "v",
-      "i"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "i",
-      "bII7",
-      "i",
-      "bII7"
-     ],
-     "peso": 1.5
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.18,
-     "largo": {
-      "2": 0.7407,
-      "3": 0.1562,
-      "4": 0.1031
-     },
-     "ioi1": 0.68
-    },
-    "melisma": {
-     "prob": 0.0
-    },
-    "apoyatura": {
-     "prob": 0.0
-    }
-   },
-   "notas_acorde_pct": 68,
-   "registro": {
-    "centro": 68,
-    "rango": 19
-   },
-   "humanizar": {
-    "tiempo_ms": 13,
-    "velocity": 8,
-    "retraso_ms": 0
-   },
-   "swing": {
-    "pct": 52,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 80,
-    "max": 112,
-    "acento": 10
-   },
-   "extensiones": {
-    "triada": 0.35,
-    "add9": 0.3,
-    "septima": 0.2,
-    "novena": 0.1,
-    "quinta": 0.05
-   },
-   "revisar": [
-    "progresiones: pesos aplanados con raíz cuadrada",
-    "velocity",
-    "humanizar.velocity",
-    "registro.rango (+2 semitonos de margen)",
-    "ritmo.tresillos_pct (medido 9 %, con falsos positivos hasta 3 %)",
-    "swing (estudio: 0–10 %, sin contrastar)",
-    "escalas (color frigio y armónico)",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
-   ],
-   "escalas": {
-    "menor_natural": 0.84,
-    "frigia": 0.08,
-    "menor_armonica": 0.08
-   },
-   "acordes": {
-    "voicings": {
-     "cerrado": 1.0
-    },
-    "ritmos": {
-     "sostenido": 0.7,
-     "pulso": 0.2,
-     "empujado": 0.1
-    },
-    "notas_min": 3,
-    "notas_max": 4,
-    "registro": [
-     50,
-     67
-    ],
-    "velocity": [
-     55,
-     78
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       320,
-       640
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       480,
-       960,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       720,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       160,
-       320,
-       480,
-       640,
-       800
-      ],
-      "peso": 1
-     }
-    ],
-    "inicio": {
-     "0": 3,
-     "8": 3,
-     "12": 2,
-     "4": 1
-    },
-    "paso_escala": 0.15,
-    "rango": 14,
-    "velocity": [
-     70,
-     100
-    ],
-    "legato": 0.8,
-    "densidad": 0.55
-   },
-   "arpegios_acorde": {
-    "arp8": 0.45,
-    "tresillo": 0.35,
-    "arp16": 0.2
-   }
-  },
-  "southside": {
-   "nombre": "Southside",
-   "tipo": "productor",
-   "fuente": "Análisis de 108 temas, grupo «Southside» (17 temas)",
-   "tempo": {
-    "min": 146,
-    "max": 154,
-    "medio_tiempo": true
-   },
-   "grados": {
-    "por_paso": {
-     "1": 0.2865,
-     "2": 0.0714,
-     "3": 0.1158,
-     "4": 0.0651,
-     "5": 0.2844,
-     "6": 0.1531,
-     "7": 0.0238
-    },
-    "colores": {
-     "3": 0.006,
-     "7": 0.023
-    },
-    "inicio_frase": {
-     "1": 0.2503,
-     "2": 0.0531,
-     "3": 0.1113,
-     "4": 0.1062,
-     "5": 0.3248,
-     "6": 0.1124,
-     "7": 0.0419
-    },
-    "fin_frase": {
-     "1": 0.2944,
-     "2": 0.0671,
-     "3": 0.0847,
-     "4": 0.1012,
-     "5": 0.2717,
-     "6": 0.1663,
-     "7": 0.0145
-    }
-   },
-   "transiciones": {
-    "1": {
-     "1": 0.2457,
-     "2": 0.0957,
-     "3": 0.0544,
-     "4": 0.0554,
-     "5": 0.3505,
-     "6": 0.1299,
-     "7": 0.0685
-    },
-    "2": {
-     "1": 0.181,
-     "2": 0.086,
-     "3": 0.494,
-     "4": 0.042,
-     "5": 0.113,
-     "6": 0.038,
-     "7": 0.046
-    },
-    "3": {
-     "1": 0.2574,
-     "2": 0.1298,
-     "3": 0.0691,
-     "4": 0.0883,
-     "5": 0.316,
-     "6": 0.1394
-    },
-    "4": {
-     "1": 0.318,
-     "2": 0.1308,
-     "3": 0.0868,
-     "4": 0.0554,
-     "5": 0.1841,
-     "6": 0.1077,
-     "7": 0.1172
-    },
-    "5": {
-     "1": 0.3867,
-     "2": 0.0801,
-     "3": 0.1349,
-     "4": 0.0421,
-     "5": 0.1728,
-     "6": 0.1707,
-     "7": 0.0126
-    },
-    "6": {
-     "1": 0.2904,
-     "3": 0.0198,
-     "4": 0.0946,
-     "5": 0.3091,
-     "6": 0.1859,
-     "7": 0.1001
-    },
-    "7": {
-     "1": 0.4808,
-     "2": 0.0577,
-     "3": 0.0547,
-     "4": 0.1184,
-     "5": 0.1164,
-     "6": 0.1589,
-     "7": 0.0132
-    }
-   },
-   "intervalos": {
-    "-13": 0.005,
-    "-12": 0.036,
-    "-11": 0.002,
-    "-10": 0.005,
-    "-9": 0.004,
-    "-8": 0.013,
-    "-7": 0.0599,
-    "-6": 0.003,
-    "-5": 0.0659,
-    "-4": 0.048,
-    "-3": 0.031,
-    "-2": 0.035,
-    "-1": 0.0719,
-    "0": 0.1988,
-    "1": 0.0969,
-    "2": 0.043,
-    "3": 0.024,
-    "4": 0.0549,
-    "5": 0.0779,
-    "6": 0.0,
-    "7": 0.034,
-    "8": 0.025,
-    "9": 0.007,
-    "10": 0.012,
-    "11": 0.01,
-    "12": 0.025,
-    "13": 0.012
-   },
-   "ritmo": {
-    "modo": "libre",
-    "ataque_pos16": [
-     0.489,
-     0.387,
-     0.435,
-     0.295,
-     0.484,
-     0.31,
-     0.379,
-     0.32,
-     0.41,
-     0.305,
-     0.417,
-     0.329,
-     0.402,
-     0.283,
-     0.324,
-     0.336
-    ],
-    "ioi": {
-     "1": 0.2643,
-     "2": 0.2262,
-     "3": 0.2112,
-     "4": 0.1371,
-     "6": 0.043,
-     "8": 0.014,
-     "5": 0.0465,
-     "7": 0.0465,
-     "12": 0.011
-    },
-    "notas_por_compas": {
-     "min": 4,
-     "defecto": 5,
-     "max": 6
-    },
-    "legato": 0.95,
-    "tresillos_pct": 6.3,
-    "compas_par_densidad": 1.0
-   },
-   "bucle_melodico": {
-    "1": 0.1765,
-    "2": 0.4118,
-    "4": 0.2941,
-    "8": 0.1176
-   },
-   "progresiones": [
-    {
-     "acordes": [
-      "i",
-      "i",
-      "i",
-      "i"
-     ],
-     "peso": 1.8848,
-     "peso_medido": 29
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "i",
-      "i"
-     ],
-     "peso": 2.2361,
-     "peso_medido": 5
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "i",
-      "iv"
-     ],
-     "peso": 2.2361,
-     "peso_medido": 5
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "i",
-      "v"
-     ],
-     "peso": 2.0,
-     "peso_medido": 4
-    },
-    {
-     "acordes": [
-      "i",
-      "bVI",
-      "bVI",
-      "i"
-     ],
-     "peso": 1.7321,
-     "peso_medido": 3
-    },
-    {
-     "acordes": [
-      "i",
-      "bIII",
-      "i",
-      "i"
-     ],
-     "peso": 1.4142,
-     "peso_medido": 2
-    },
-    {
-     "acordes": [
-      "i",
-      "IV",
-      "i",
-      "i"
-     ],
-     "peso": 1.4142,
-     "peso_medido": 2
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "bII",
-      "i"
-     ],
-     "peso": 3
-    },
-    {
-     "acordes": [
-      "i",
-      "bII",
-      "i",
-      "bII"
-     ],
-     "peso": 2
-    },
-    {
-     "acordes": [
-      "i",
-      "i",
-      "V",
-      "V"
-     ],
-     "peso": 1.5
-    }
-   ],
-   "adornos": {
-    "rafaga": {
-     "prob": 0.13,
-     "largo": {
-      "2": 0.826,
-      "3": 0.132,
-      "4": 0.042
-     },
-     "ioi1": 0.64
-    },
-    "melisma": {
-     "prob": 0.0
-    },
-    "apoyatura": {
-     "prob": 0.0
-    }
-   },
-   "notas_acorde_pct": 72,
-   "registro": {
-    "centro": 70,
-    "rango": 24
-   },
-   "humanizar": {
-    "tiempo_ms": 11,
-    "velocity": 8,
-    "retraso_ms": 0
-   },
-   "swing": {
-    "pct": 50,
-    "rejilla": 16
-   },
-   "velocity": {
-    "min": 90,
-    "max": 120,
-    "acento": 12
-   },
-   "extensiones": {
-    "triada": 0.35,
-    "sus2": 0.25,
-    "quinta": 0.2,
-    "add9": 0.1,
-    "septima": 0.1
-   },
-   "revisar": [
-    "progresiones: pesos aplanados con raíz cuadrada",
-    "velocity",
-    "humanizar.velocity",
-    "registro.rango (+2 semitonos de margen)",
-    "ritmo.tresillos_pct (medido 9 %, con falsos positivos hasta 3 %)",
-    "escalas (peso de la frigia)",
-    "progresiones con bII (sale del 24 % de temas con bII, no de una progresión medida)",
-    "acordes: pesos de tipo, voicing y ritmo (docs/estudio/acordes-por-estilo.md)"
-   ],
-   "escalas": {
-    "menor_natural": 0.72,
-    "frigia": 0.2,
-    "menor_armonica": 0.08
-   },
-   "acordes": {
-    "voicings": {
-     "cerrado": 1.0
-    },
-    "ritmos": {
-     "sostenido": 0.6,
-     "pulso": 0.4
-    },
-    "notas_min": 3,
-    "notas_max": 3,
-    "registro": [
-     50,
-     67
-    ],
-    "velocity": [
-     58,
-     82
-    ]
-   },
-   "complemento": {
-    "figuras": [
-     {
-      "ritmo": [
-       0,
-       320,
-       640
-      ],
-      "peso": 3
-     },
-     {
-      "ritmo": [
-       0,
-       240,
-       480,
-       720
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       480,
-       960,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       720,
-       1440
-      ],
-      "peso": 2
-     },
-     {
-      "ritmo": [
-       0,
-       160,
-       320,
-       480,
-       640,
-       800
-      ],
-      "peso": 1
-     }
-    ],
-    "inicio": {
-     "0": 3,
-     "8": 3,
-     "12": 2,
-     "4": 1
-    },
-    "paso_escala": 0.15,
-    "rango": 14,
-    "velocity": [
-     70,
-     100
-    ],
-    "legato": 0.8,
-    "densidad": 0.55
-   },
-   "arpegios_acorde": {
-    "tresillo": 0.45,
-    "arp16": 0.35,
-    "arp8": 0.2
-   }
-  }
- }
+ "ciclos_pp": [
+  [
+   "#IV:quinta",
+   "I:quinta",
+   "III:quinta",
+   "#IV:quinta",
+   "I:quinta",
+   "III:quinta",
+   "#IV:quinta",
+   "I:quinta"
+  ],
+  [
+   "I:7sus4",
+   "I:m11",
+   "I:7sus4",
+   "I:m11",
+   "bIII:maj9",
+   "I:m11",
+   "bVI:maj7",
+   "bVI:maj9"
+  ],
+  [
+   "I:7sus4",
+   "IV:m11",
+   "bVII:9sus4",
+   "IV:m11",
+   "bVII:9sus4",
+   "I:7sus4",
+   "IV:m11",
+   "bIII:13"
+  ],
+  [
+   "I:9sus4",
+   "IV:6",
+   "I:9sus4",
+   "II:m9",
+   "I:9sus4",
+   "IV:6",
+   "I:9sus4",
+   "II:m9"
+  ],
+  [
+   "I:m11",
+   "I:9sus4",
+   "I:m11",
+   "I:9sus4",
+   "I:m11",
+   "I:9sus4",
+   "I:m11",
+   "I:9sus4"
+  ],
+  [
+   "I:m11",
+   "I:9sus4",
+   "I:sus2",
+   "I:9sus4",
+   "I:m11",
+   "I:9sus4",
+   "I:sus2",
+   "I:9sus4"
+  ],
+  [
+   "I:m11",
+   "I:m9",
+   "I:m11",
+   "I:madd9",
+   "I:m11"
+  ],
+  [
+   "I:m11",
+   "I:quinta",
+   "IV:quinta",
+   "I:menor",
+   "bIII:sus2",
+   "IV:7sus4",
+   "bIII:sus2",
+   "IV:7sus4"
+  ],
+  [
+   "I:m11",
+   "IV:m11",
+   "IV:9sus4",
+   "I:m11",
+   "IV:m11",
+   "IV:m9",
+   "IV:9sus4",
+   "IV:m9"
+  ],
+  [
+   "I:m11",
+   "IV:m7",
+   "I:menor",
+   "bIII:6",
+   "I:m11",
+   "IV:m7",
+   "I:madd9",
+   "bIII:6"
+  ],
+  [
+   "I:m11",
+   "V:m11",
+   "II:m7",
+   "IV:6",
+   "I:m11",
+   "V:m11",
+   "II:m7"
+  ],
+  [
+   "I:m6",
+   "I:m7",
+   "bIII:6",
+   "V:9sus4",
+   "V:m11",
+   "IV:6",
+   "I:m6",
+   "I:m7"
+  ],
+  [
+   "I:m7",
+   "I:m9",
+   "I:m7",
+   "I:m9",
+   "IV:m7",
+   "V:m7",
+   "bVI:maj7",
+   "V:m7"
+  ],
+  [
+   "I:m7",
+   "I:madd9",
+   "II:7sus4",
+   "I:menor",
+   "V:m7",
+   "V:menor",
+   "V:madd9",
+   "VI:7sus4"
+  ],
+  [
+   "I:m7",
+   "bVI:maj7",
+   "bVI:maj9",
+   "I:m7",
+   "bVI:maj7",
+   "bVI:maj9"
+  ],
+  [
+   "I:m9",
+   "I:dim7",
+   "V:m11",
+   "V:m9",
+   "I:m9",
+   "I:dim7",
+   "V:m11",
+   "V:m9"
+  ],
+  [
+   "I:m9",
+   "I:m11",
+   "I:m9",
+   "I:m11",
+   "I:m9",
+   "V:m9",
+   "V:m11",
+   "V:m9"
+  ],
+  [
+   "I:m9",
+   "I:m11",
+   "bVII:13",
+   "IV:m11",
+   "VI:m7b5",
+   "IV:9",
+   "IV:m(b9)",
+   "#IV:dim"
+  ],
+  [
+   "I:m9",
+   "I:m6",
+   "II:7",
+   "IV:m9",
+   "IV:m7b5",
+   "IV:dim7"
+  ],
+  [
+   "I:m9",
+   "I:m7",
+   "I:m9",
+   "I:m7",
+   "I:m9",
+   "I:m7",
+   "I:m9",
+   "I:m7"
+  ],
+  [
+   "I:m9",
+   "I:m7",
+   "V:m7",
+   "I:m9",
+   "I:m7",
+   "V:m7",
+   "I:m9",
+   "I:m7"
+  ],
+  [
+   "I:m9",
+   "I:m7",
+   "V:m9",
+   "V:m7",
+   "I:m9",
+   "I:m7",
+   "I:m9",
+   "V:m9"
+  ],
+  [
+   "I:m9",
+   "I:menor",
+   "I:madd9",
+   "V:m9",
+   "V:m11",
+   "I:m9",
+   "I:menor",
+   "I:m11"
+  ],
+  [
+   "I:m9",
+   "I:sus2",
+   "II:quinta",
+   "I:madd9",
+   "I:m6",
+   "I:madd9",
+   "I:quinta",
+   "V:m9"
+  ],
+  [
+   "I:m9",
+   "IV:m11",
+   "bVI:maj7",
+   "bVI:maj9",
+   "I:m9",
+   "bIII:13",
+   "bVI:maj7",
+   "bII:maj9"
+  ],
+  [
+   "I:m9",
+   "IV:m9",
+   "I:m9",
+   "IV:m9",
+   "I:m9",
+   "IV:m9",
+   "I:m9",
+   "IV:m9"
+  ],
+  [
+   "I:m9",
+   "V:m9",
+   "I:m9",
+   "I:m11",
+   "V:m9"
+  ],
+  [
+   "I:m9",
+   "V:m9",
+   "I:m9",
+   "V:m9"
+  ],
+  [
+   "I:m9",
+   "bIII:6",
+   "IV:m11",
+   "IV:m9",
+   "IV:m11",
+   "I:m9",
+   "bIII:6",
+   "IV:m11"
+  ],
+  [
+   "I:m9",
+   "bVI:maj9",
+   "I:m9"
+  ],
+  [
+   "I:madd9",
+   "I:m9",
+   "I:madd9",
+   "I:m9",
+   "I:m11",
+   "I:m9",
+   "V:madd9",
+   "V:m11"
+  ],
+  [
+   "I:madd9",
+   "I:m9",
+   "I:menor",
+   "I:m9",
+   "IV:madd9",
+   "IV:m9",
+   "IV:madd9",
+   "IV:m9"
+  ],
+  [
+   "I:madd9",
+   "bVI:maj7#11",
+   "I:madd9",
+   "bVI:maj7#11",
+   "bVI:maj9",
+   "I:madd9",
+   "bVI:maj7#11",
+   "IV:m9"
+  ],
+  [
+   "I:maj9",
+   "I:maj7",
+   "VI:m9",
+   "I:maj7",
+   "VII:m(b9)",
+   "I:maj7",
+   "I:maj9",
+   "I:maj7"
+  ],
+  [
+   "I:maj9",
+   "VI:m11",
+   "I:maj9",
+   "VI:m11",
+   "II:m9",
+   "II:m11",
+   "VI:m11"
+  ],
+  [
+   "I:mayor",
+   "I:m7",
+   "II:7",
+   "II:7sus4"
+  ],
+  [
+   "I:mayor",
+   "I:menor",
+   "I:mayor",
+   "I:madd9",
+   "bIII:m(b9)",
+   "bIII:menor",
+   "bIII:m(b9)",
+   "bIII:m(maj7)"
+  ],
+  [
+   "I:menor",
+   "I:m(b6)",
+   "I:sus2",
+   "V:sus4",
+   "I:quinta",
+   "bVI:6",
+   "I:sus2",
+   "V:7sus4"
+  ],
+  [
+   "I:menor",
+   "I:m(b6)",
+   "I:sus2",
+   "bVI:quinta",
+   "I:sus2",
+   "V:sus4",
+   "I:sus2",
+   "I:sus4"
+  ],
+  [
+   "I:menor",
+   "I:m11"
+  ],
+  [
+   "I:menor",
+   "I:m11",
+   "I:m(b6)",
+   "I:menor",
+   "I:madd9",
+   "I:menor",
+   "I:m11",
+   "bVI:maj9"
+  ],
+  [
+   "I:menor",
+   "I:m11",
+   "I:menor",
+   "I:m11",
+   "V:menor",
+   "V:m11",
+   "V:menor",
+   "V:m11"
+  ],
+  [
+   "I:menor",
+   "I:m11",
+   "I:menor",
+   "I:m11",
+   "bIII:13",
+   "IV:m9",
+   "I:menor",
+   "I:m11"
+  ],
+  [
+   "I:menor",
+   "I:m11",
+   "IV:9sus4",
+   "I:menor",
+   "I:madd9",
+   "I:menor",
+   "I:m11",
+   "I:menor"
+  ],
+  [
+   "I:menor",
+   "I:m11",
+   "V:m7",
+   "IV:m6",
+   "IV:m7",
+   "bIII:6",
+   "I:m11",
+   "I:m9"
+  ],
+  [
+   "I:menor",
+   "I:m7",
+   "IV:9sus4",
+   "I:m11",
+   "I:m7",
+   "I:menor",
+   "IV:m9"
+  ],
+  [
+   "I:menor",
+   "I:m7",
+   "bIII:6",
+   "bVI:maj7",
+   "bVI:maj9",
+   "I:m7",
+   "I:menor",
+   "I:m7"
+  ],
+  [
+   "I:menor",
+   "I:madd9",
+   "I:m(b6)",
+   "I:m11",
+   "I:m(b6)",
+   "I:madd9",
+   "I:m(b6)",
+   "I:m11"
+  ],
+  [
+   "I:menor",
+   "I:madd9",
+   "I:menor",
+   "I:m11",
+   "I:menor",
+   "I:madd9",
+   "I:menor",
+   "I:m11"
+  ],
+  [
+   "I:menor",
+   "I:madd9",
+   "I:menor",
+   "I:m6",
+   "I:m7",
+   "I:menor",
+   "I:madd9",
+   "I:menor"
+  ],
+  [
+   "I:menor",
+   "I:madd9",
+   "I:menor",
+   "IV:9sus4",
+   "I:menor",
+   "I:madd9",
+   "I:menor",
+   "I:m11"
+  ],
+  [
+   "I:menor",
+   "I:madd9",
+   "V:sus4",
+   "bIII:mayor",
+   "I:madd9",
+   "V:sus4",
+   "I:menor",
+   "I:madd9"
+  ],
+  [
+   "I:menor",
+   "I:madd9",
+   "bIII:6",
+   "I:sus2",
+   "I:madd9",
+   "I:menor",
+   "II:7sus4",
+   "bIII:6"
+  ],
+  [
+   "I:menor",
+   "I:quinta",
+   "I:menor",
+   "II:quinta",
+   "I:menor",
+   "I:quinta",
+   "I:menor",
+   "II:quinta"
+  ],
+  [
+   "I:menor",
+   "I:quinta",
+   "I:sus4",
+   "bIII:6",
+   "I:menor",
+   "I:quinta",
+   "IV:sus2",
+   "I:m11"
+  ],
+  [
+   "I:menor",
+   "I:sus2",
+   "I:madd9",
+   "I:menor",
+   "I:7sus4",
+   "I:menor",
+   "I:sus2",
+   "I:m9"
+  ],
+  [
+   "I:menor",
+   "I:sus2",
+   "I:menor",
+   "I:sus2",
+   "I:madd9",
+   "I:sus2",
+   "I:madd9"
+  ],
+  [
+   "I:menor",
+   "I:sus2",
+   "I:menor",
+   "I:sus2",
+   "I:menor",
+   "I:sus2",
+   "I:menor",
+   "I:sus2"
+  ],
+  [
+   "I:menor",
+   "I:sus2",
+   "I:menor",
+   "V:sus4",
+   "IV:m9",
+   "I:quinta",
+   "I:menor",
+   "I:m11"
+  ],
+  [
+   "I:menor",
+   "II:quinta",
+   "V:sus4",
+   "bVI:maj7#11",
+   "I:quinta",
+   "bIII:maj7",
+   "I:quinta",
+   "bIII:add9"
+  ],
+  [
+   "I:menor",
+   "V:m11",
+   "I:menor",
+   "V:m11",
+   "I:menor",
+   "V:m11",
+   "I:menor",
+   "V:m11"
+  ],
+  [
+   "I:menor",
+   "bIII:mayor",
+   "bIII:quinta",
+   "I:menor",
+   "bIII:mayor",
+   "bIII:quinta",
+   "I:menor",
+   "I:sus2"
+  ],
+  [
+   "I:menor",
+   "bVI:maj7",
+   "I:menor",
+   "IV:m7"
+  ],
+  [
+   "I:menor",
+   "bVI:maj7#11",
+   "I:sus2",
+   "I:menor",
+   "bVI:maj7#11",
+   "I:madd9",
+   "I:sus2",
+   "I:menor"
+  ],
+  [
+   "I:quinta",
+   "I:m7",
+   "I:quinta",
+   "I:m7"
+  ],
+  [
+   "I:quinta",
+   "I:sus2",
+   "I:quinta",
+   "I:sus2",
+   "I:quinta",
+   "I:sus2",
+   "I:m7",
+   "I:menor"
+  ],
+  [
+   "I:quinta",
+   "I:sus4",
+   "I:menor",
+   "I:m11",
+   "I:menor",
+   "I:quinta",
+   "I:menor",
+   "I:m11"
+  ],
+  [
+   "I:quinta",
+   "I:sus4",
+   "bVI:mayor",
+   "bVI:add9",
+   "bVI:mayor"
+  ],
+  [
+   "I:quinta",
+   "I:sus4",
+   "bVI:sus4",
+   "I:m(b9)",
+   "I:quinta",
+   "I:sus4",
+   "I:m(b9)",
+   "bVI:sus4"
+  ],
+  [
+   "I:quinta",
+   "II:quinta",
+   "III:quinta",
+   "IV:quinta",
+   "V:quinta",
+   "VI:quinta",
+   "I:quinta",
+   "V:quinta"
+  ],
+  [
+   "I:quinta",
+   "IV:m9",
+   "IV:m11",
+   "I:quinta",
+   "IV:m9",
+   "bVI:maj9",
+   "V:quinta",
+   "I:m9"
+  ],
+  [
+   "I:quinta",
+   "IV:madd9",
+   "I:quinta",
+   "bII:maj7#11",
+   "I:quinta",
+   "I:sus4",
+   "I:quinta",
+   "IV:madd9"
+  ],
+  [
+   "I:quinta",
+   "IV:quinta",
+   "I:quinta",
+   "IV:quinta",
+   "I:quinta",
+   "IV:quinta",
+   "I:quinta",
+   "IV:quinta"
+  ],
+  [
+   "I:quinta",
+   "IV:quinta",
+   "II:menor",
+   "I:sus4",
+   "I:quinta",
+   "IV:quinta",
+   "II:menor",
+   "IV:sus2"
+  ],
+  [
+   "I:quinta",
+   "bVI:maj7",
+   "V:quinta",
+   "I:m(b9)"
+  ],
+  [
+   "I:quinta",
+   "bVI:mayor",
+   "I:quinta",
+   "bVI:mayor",
+   "bVI:add9"
+  ],
+  [
+   "I:quinta",
+   "bVI:mayor",
+   "IV:menor",
+   "I:quinta",
+   "I:m7",
+   "bVI:mayor",
+   "II:m7b5"
+  ],
+  [
+   "I:quinta",
+   "bVI:mayor",
+   "bVII:sus2",
+   "I:quinta",
+   "bVII:m7",
+   "I:quinta",
+   "bVI:mayor",
+   "bVII:sus2"
+  ],
+  [
+   "I:sus2",
+   "I:m9",
+   "I:sus2",
+   "V:m11",
+   "I:sus2",
+   "I:m9",
+   "bVII:13",
+   "I:sus2"
+  ],
+  [
+   "I:sus2",
+   "I:madd9",
+   "I:sus2",
+   "I:menor",
+   "I:sus2",
+   "I:madd9",
+   "I:sus2",
+   "I:madd9"
+  ],
+  [
+   "I:sus2",
+   "IV:m9",
+   "V:7sus4",
+   "IV:m9",
+   "IV:9sus4",
+   "I:sus2",
+   "VI:m11",
+   "IV:m9"
+  ],
+  [
+   "I:sus2",
+   "bIII:quinta",
+   "II:quinta",
+   "I:sus2",
+   "bIII:quinta",
+   "IV:quinta",
+   "I:sus2",
+   "bIII:mayor"
+  ],
+  [
+   "I:sus4",
+   "I:9sus4",
+   "V:sus4",
+   "V:m11",
+   "V:sus4",
+   "I:6",
+   "II:m7",
+   "VI:menor"
+  ],
+  [
+   "I:sus4",
+   "IV:m9",
+   "I:m11",
+   "I:sus4",
+   "IV:m9",
+   "bVII:9sus4",
+   "I:m11",
+   "I:sus4"
+  ],
+  [
+   "I:sus4",
+   "IV:mayor",
+   "I:sus4",
+   "I:9sus4",
+   "I:7sus4",
+   "I:sus4",
+   "IV:mayor",
+   "I:sus4"
+  ],
+  [
+   "II:7sus4",
+   "V:7sus4",
+   "I:m11",
+   "II:7sus4",
+   "IV:6",
+   "IV:m7"
+  ],
+  [
+   "II:m11",
+   "II:m9",
+   "II:m11",
+   "II:m9",
+   "II:m11"
+  ],
+  [
+   "II:m7",
+   "I:sus2",
+   "II:m7",
+   "I:sus2",
+   "II:7sus4",
+   "I:sus2",
+   "II:7sus4",
+   "II:m7"
+  ],
+  [
+   "II:m7",
+   "V:9sus4",
+   "II:m11",
+   "II:7sus4",
+   "II:m7",
+   "V:9sus4",
+   "II:m11",
+   "II:7sus4"
+  ],
+  [
+   "II:m7",
+   "V:sus4",
+   "I:madd9",
+   "V:sus4",
+   "II:m7",
+   "V:sus4",
+   "I:madd9",
+   "II:m7"
+  ],
+  [
+   "II:m7",
+   "VI:m7",
+   "V:m6",
+   "VI:m7",
+   "II:m7",
+   "VI:m7",
+   "V:m6",
+   "VI:m7"
+  ],
+  [
+   "II:quinta"
+  ],
+  [
+   "II:quinta",
+   "bIII:quinta",
+   "V:m(b6)",
+   "I:sus2",
+   "I:madd9"
+  ],
+  [
+   "III:menor",
+   "II:menor",
+   "III:m(b6)",
+   "I:9sus4",
+   "III:menor",
+   "II:menor",
+   "III:m(b6)",
+   "I:9sus4"
+  ],
+  [
+   "IV:13",
+   "IV:m9",
+   "IV:13",
+   "I:madd9",
+   "IV:m11"
+  ],
+  [
+   "IV:7sus4",
+   "I:m11",
+   "V:m11",
+   "I:9sus4",
+   "IV:7sus4",
+   "V:m11",
+   "I:7sus4"
+  ],
+  [
+   "IV:9sus4",
+   "I:m11",
+   "I:m7",
+   "IV:9sus4",
+   "I:m11",
+   "I:m9",
+   "I:m11",
+   "IV:9sus4"
+  ],
+  [
+   "IV:add9",
+   "V:9sus4",
+   "IV:add9",
+   "II:m11",
+   "V:7sus4",
+   "IV:add9",
+   "V:9sus4",
+   "IV:add9"
+  ],
+  [
+   "IV:m11",
+   "I:m11"
+  ],
+  [
+   "IV:m11",
+   "V:m11",
+   "IV:m11",
+   "bVII:m11",
+   "IV:m11",
+   "IV:m9",
+   "IV:madd9"
+  ],
+  [
+   "IV:m7",
+   "I:m7",
+   "bVII:9sus4",
+   "IV:menor",
+   "bVI:maj7",
+   "IV:m7",
+   "I:m7",
+   "bVI:maj9"
+  ],
+  [
+   "IV:m7",
+   "I:menor",
+   "I:m7",
+   "V:7",
+   "bIII:13",
+   "IV:m7",
+   "I:m7",
+   "V:7"
+  ],
+  [
+   "IV:m7",
+   "IV:m9",
+   "I:m7",
+   "bIII:6",
+   "IV:m7",
+   "bIII:6"
+  ],
+  [
+   "IV:m7",
+   "IV:m9",
+   "IV:m7",
+   "IV:m9",
+   "IV:m11",
+   "I:m7",
+   "I:m9",
+   "I:m7"
+  ],
+  [
+   "IV:m7",
+   "bIII:add9",
+   "bIII:13",
+   "I:m11",
+   "I:m(b6)",
+   "IV:m7",
+   "bIII:add9",
+   "bIII:13"
+  ],
+  [
+   "IV:m9"
+  ],
+  [
+   "IV:m9",
+   "I:m9"
+  ],
+  [
+   "IV:m9",
+   "I:m9",
+   "IV:m9",
+   "I:m11",
+   "I:m9",
+   "I:m11"
+  ],
+  [
+   "IV:m9",
+   "I:m9",
+   "IV:m9",
+   "I:m9"
+  ],
+  [
+   "IV:m9",
+   "III:m(maj7)",
+   "IV:m9",
+   "III:m(maj7)",
+   "IV:m9",
+   "III:m(maj7)",
+   "IV:m9",
+   "I:m9"
+  ],
+  [
+   "IV:m9",
+   "IV:dim7",
+   "bVII:13",
+   "I:m9",
+   "I:m11",
+   "I:m9",
+   "I:m11",
+   "IV:m9"
+  ],
+  [
+   "IV:m9",
+   "IV:m11",
+   "I:m9",
+   "IV:m9",
+   "IV:m11",
+   "I:m9",
+   "bIII:6",
+   "bIII:quinta"
+  ],
+  [
+   "IV:m9",
+   "IV:m7b5",
+   "I:m9",
+   "I:m7b5",
+   "I:m9"
+  ],
+  [
+   "IV:m9",
+   "IV:menor",
+   "IV:dim",
+   "I:m9",
+   "I:menor",
+   "I:dim"
+  ],
+  [
+   "IV:m9",
+   "IV:menor",
+   "IV:m7",
+   "I:m9",
+   "IV:m9",
+   "IV:menor",
+   "IV:madd9",
+   "I:m9"
+  ],
+  [
+   "IV:madd9",
+   "I:9sus4",
+   "IV:madd9",
+   "I:9sus4",
+   "IV:madd9",
+   "I:9sus4",
+   "IV:madd9",
+   "I:9sus4"
+  ],
+  [
+   "IV:madd9",
+   "bII:maj7#11",
+   "V:7sus4",
+   "IV:madd9",
+   "V:7sus4",
+   "IV:madd9",
+   "bII:maj7#11",
+   "V:7sus4"
+  ],
+  [
+   "IV:maj9",
+   "VI:m9",
+   "II:13",
+   "IV:maj9",
+   "VI:m9",
+   "VI:maj9",
+   "IV:maj9",
+   "VI:m9"
+  ],
+  [
+   "IV:maj9",
+   "VI:m9",
+   "VI:m11",
+   "V:13",
+   "IV:maj9",
+   "VI:m9"
+  ],
+  [
+   "IV:menor",
+   "IV:madd9",
+   "V:7sus4",
+   "IV:m11",
+   "IV:m9",
+   "V:7sus4"
+  ],
+  [
+   "IV:quinta",
+   "I:quinta",
+   "bVI:sus2",
+   "IV:sus2",
+   "IV:quinta",
+   "I:quinta",
+   "VI:m(maj7)",
+   "IV:sus2"
+  ],
+  [
+   "IV:quinta",
+   "IV:menor",
+   "IV:quinta",
+   "IV:9sus4",
+   "I:quinta",
+   "VI:m7b5",
+   "I:quinta",
+   "I:sus4"
+  ],
+  [
+   "IV:quinta",
+   "V:quinta",
+   "bVI:quinta",
+   "V:quinta",
+   "IV:quinta",
+   "V:sus4",
+   "bVI:quinta",
+   "V:quinta"
+  ],
+  [
+   "IV:quinta",
+   "V:sus4",
+   "IV:quinta",
+   "IV:menor",
+   "V:menor",
+   "V:quinta"
+  ],
+  [
+   "IV:quinta",
+   "bIII:quinta",
+   "I:quinta",
+   "bVII:m9",
+   "bVII:sus2",
+   "IV:quinta",
+   "bVII:7sus4",
+   "I:m7"
+  ],
+  [
+   "IV:sus2",
+   "V:sus4",
+   "IV:sus2",
+   "V:quinta",
+   "IV:sus2",
+   "V:sus4",
+   "IV:sus2",
+   "V:quinta"
+  ],
+  [
+   "V:13",
+   "I:maj9",
+   "VI:m11",
+   "V:13",
+   "I:maj9",
+   "VI:9sus4"
+  ],
+  [
+   "V:7sus4",
+   "V:quinta"
+  ],
+  [
+   "V:7sus4",
+   "V:sus4",
+   "IV:sus2",
+   "IV:9sus4",
+   "I:quinta",
+   "I:m9",
+   "I:quinta",
+   "I:m7"
+  ],
+  [
+   "V:7sus4",
+   "bVI:6",
+   "bVII:13",
+   "V:7sus4",
+   "I:quinta",
+   "II:m7b5",
+   "V:7sus4",
+   "bVI:6"
+  ],
+  [
+   "V:9sus4",
+   "V:7sus4"
+  ],
+  [
+   "V:m11",
+   "I:m9",
+   "bIII:6",
+   "I:m7",
+   "V:m11",
+   "I:m9",
+   "bIII:6",
+   "I:m7"
+  ],
+  [
+   "V:m11",
+   "IV:m11",
+   "IV:m9",
+   "V:m11",
+   "IV:m11",
+   "IV:m9",
+   "V:m11",
+   "IV:m11"
+  ],
+  [
+   "V:m9",
+   "V:9sus4",
+   "V:m9",
+   "V:9sus4",
+   "V:m9",
+   "V:9sus4",
+   "V:m9",
+   "V:9sus4"
+  ],
+  [
+   "V:m9",
+   "V:m11",
+   "II:m11",
+   "II:m9",
+   "II:m11",
+   "V:m9",
+   "I:13",
+   "II:m11"
+  ],
+  [
+   "V:m9",
+   "V:m11",
+   "V:m9",
+   "bIII:maj9",
+   "V:m9",
+   "I:m9",
+   "I:m11",
+   "I:m9"
+  ],
+  [
+   "V:quinta",
+   "I:quinta",
+   "V:quinta",
+   "I:quinta",
+   "bIII:quinta",
+   "V:quinta",
+   "I:quinta",
+   "V:quinta"
+  ],
+  [
+   "V:quinta",
+   "II:m11",
+   "II:sus4",
+   "I:m9",
+   "I:m7",
+   "I:m9",
+   "V:quinta",
+   "II:m11"
+  ],
+  [
+   "V:quinta",
+   "IV:quinta",
+   "bVI:quinta",
+   "I:quinta",
+   "I:m(b9)",
+   "I:quinta"
+  ],
+  [
+   "V:quinta",
+   "bVI:quinta",
+   "IV:m7",
+   "bVI:maj7"
+  ],
+  [
+   "V:sus4",
+   "I:menor",
+   "I:quinta",
+   "bII:quinta",
+   "bVI:mayor",
+   "bIII:quinta",
+   "IV:m7",
+   "IV:sus2"
+  ],
+  [
+   "V:sus4",
+   "I:menor",
+   "VI:m7b5",
+   "V:sus4",
+   "I:menor",
+   "I:m7",
+   "I:menor"
+  ],
+  [
+   "V:sus4",
+   "I:sus2",
+   "I:7sus4",
+   "I:quinta",
+   "V:sus4"
+  ],
+  [
+   "V:sus4",
+   "IV:6",
+   "V:sus4",
+   "I:9sus4",
+   "bVII:maj9",
+   "bVII:add9"
+  ],
+  [
+   "V:sus4",
+   "V:quinta",
+   "V:sus4",
+   "V:quinta",
+   "V:sus4",
+   "V:quinta",
+   "V:sus4",
+   "V:quinta"
+  ],
+  [
+   "V:sus4",
+   "bIII:maj7",
+   "V:sus4",
+   "II:quinta",
+   "V:sus4",
+   "bIII:maj7",
+   "V:sus4",
+   "bIII:maj7"
+  ],
+  [
+   "V:sus4",
+   "bVI:mayor",
+   "V:quinta",
+   "V:sus4",
+   "bVI:mayor",
+   "V:quinta",
+   "V:sus4"
+  ],
+  [
+   "V:sus4",
+   "bVI:mayor",
+   "V:sus4",
+   "bVI:mayor",
+   "V:sus4",
+   "bVI:mayor",
+   "V:sus4",
+   "bVI:mayor"
+  ],
+  [
+   "V:sus4",
+   "bVI:quinta",
+   "I:quinta",
+   "bVI:quinta",
+   "V:sus4",
+   "bVI:quinta",
+   "I:quinta",
+   "bVI:quinta"
+  ],
+  [
+   "VI:m7",
+   "I:6",
+   "VI:menor",
+   "I:6",
+   "VI:m7",
+   "I:6",
+   "VI:menor",
+   "V:m7"
+  ],
+  [
+   "bII:maj7#11",
+   "bII:mayor",
+   "bII:6",
+   "bII:mayor",
+   "I:menor",
+   "I:madd9",
+   "I:menor"
+  ],
+  [
+   "bII:quinta",
+   "I:m(b9)",
+   "I:quinta",
+   "bVI:quinta",
+   "V:quinta"
+  ],
+  [
+   "bIII:13",
+   "I:m11",
+   "bIII:13",
+   "I:m11",
+   "V:m11"
+  ],
+  [
+   "bIII:6",
+   "I:m9",
+   "V:m7",
+   "V:m9",
+   "bIII:6",
+   "I:m9",
+   "V:m7",
+   "V:m9"
+  ],
+  [
+   "bIII:add9",
+   "bVI:quinta",
+   "IV:madd9",
+   "II:menor",
+   "bIII:sus2",
+   "V:quinta",
+   "IV:m9",
+   "bIII:quinta"
+  ],
+  [
+   "bIII:maj7",
+   "II:m11",
+   "V:m7",
+   "II:m(b6)",
+   "bIII:maj7",
+   "II:m11",
+   "V:m7",
+   "II:m(b6)"
+  ],
+  [
+   "bIII:mayor",
+   "V:m(b6)",
+   "bIII:6",
+   "I:madd9",
+   "I:sus2",
+   "bIII:mayor",
+   "V:m(b6)",
+   "bIII:6"
+  ],
+  [
+   "bIII:mayor",
+   "V:quinta",
+   "I:menor",
+   "bIII:mayor",
+   "V:quinta",
+   "IV:quinta",
+   "V:sus4",
+   "I:menor"
+  ],
+  [
+   "bVI:6",
+   "bIII:6"
+  ],
+  [
+   "bVI:maj7",
+   "V:sus4",
+   "bVI:maj7#11",
+   "V:sus4"
+  ],
+  [
+   "bVI:maj7",
+   "bVI:13",
+   "I:m(maj7)",
+   "IV:m9",
+   "I:m(maj7)",
+   "bVI:13",
+   "I:m(maj7)",
+   "IV:m9"
+  ],
+  [
+   "bVI:maj7#11",
+   "I:menor",
+   "V:sus4"
+  ],
+  [
+   "bVI:maj7#11",
+   "bVI:mayor",
+   "bVI:maj7#11",
+   "bVI:6",
+   "bVI:mayor",
+   "V:sus4",
+   "bIII:mayor",
+   "V:sus4"
+  ],
+  [
+   "bVI:maj7#11",
+   "bVI:quinta",
+   "bVII:9",
+   "II:m7b5",
+   "bVI:maj7#11",
+   "bVII:9",
+   "bIII:sus4",
+   "V:quinta"
+  ],
+  [
+   "bVI:mayor",
+   "I:quinta",
+   "bVI:mayor",
+   "I:quinta",
+   "bVI:mayor",
+   "I:quinta",
+   "bVI:mayor",
+   "I:quinta"
+  ],
+  [
+   "bVI:mayor",
+   "bIII:13",
+   "I:m(b6)",
+   "IV:sus2",
+   "bVI:mayor",
+   "bIII:13",
+   "I:m(b6)",
+   "V:quinta"
+  ],
+  [
+   "bVI:mayor",
+   "bVI:6",
+   "bVI:maj7#11",
+   "V:sus4",
+   "I:menor",
+   "V:sus4",
+   "bVI:mayor",
+   "IV:menor"
+  ],
+  [
+   "bVI:mayor",
+   "bVI:6",
+   "bVI:mayor",
+   "I:menor"
+  ],
+  [
+   "bVII:13",
+   "bVI:6",
+   "bVII:13",
+   "bVI:mayor",
+   "bVI:maj7",
+   "bVII:13",
+   "bVI:6",
+   "bVII:13"
+  ],
+  [
+   "bVII:7sus4",
+   "bVII:9sus4",
+   "bVII:7sus4",
+   "bVII:9sus4",
+   "bVII:m11",
+   "bII:13",
+   "bIII:9sus4",
+   "bIII:m11"
+  ],
+  [
+   "bVII:m7",
+   "bVII:m9",
+   "I:m7",
+   "bVII:m11",
+   "bII:maj7",
+   "I:m7",
+   "bVI:maj9",
+   "I:m7"
+  ],
+  [
+   "bVII:sus2",
+   "I:m7",
+   "I:7sus4",
+   "bVII:sus2",
+   "I:m7",
+   "I:7sus4",
+   "bVII:sus2",
+   "I:m7"
+  ]
+ ]
 }

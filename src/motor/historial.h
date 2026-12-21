@@ -11,8 +11,10 @@ namespace pmidi {
 
 class Historial {
 public:
-    // Igual o con un parecido mayor que `umbral` a algo del historial.
-    bool contiene(const Huella& h, double umbral = 0.8) const;
+    // Exactamente igual a algo del historial.
+    bool existe(const Huella& h) const;
+    // Igual o con un parecido mayor que `umbral` a algo del historial (mismo estilo, cualquier tonalidad).
+    bool contiene(const Huella& h, double umbral = 0.85) const;
     void anadir(const Huella& h);
     void borrar();
     size_t tam() const { return huellas_.size(); }

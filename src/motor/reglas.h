@@ -1,99 +1,48 @@
-// Reglas de generación: se leen de reglas/pmidi_reglas.json.
+// Reglas de generación: se leen de reglas/pmidi_reglas.json (versión 2, herramientas/compilar_reglas.py).
 #pragma once
 
 #include <array>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
 namespace pmidi {
 
-struct Escala {
-    std::string id;
-    std::string nombre;
-    std::vector<int> notas;          // semitonos desde la tónica
-    std::vector<std::string> pasos;  // función de cada nota: "1", "2", "3", "b5"...
+using Pesos = std::map<std::string, double>;
+
+// Perfil de un estilo, medido en los proyectos de P.P. (modo menor).
+struct Estilo {
+    std::string id, nombre;
+    int proyectos = 0;
+    double bpm_p25 = 120, bpm_mediana = 140, bpm_p75 = 160;
+
+    Pesos inicio;                                 // grado con el que empieza el patrón
+    std::map<std::string, Pesos> transiciones;    // grado -> grado siguiente
+    std::map<std::string, Pesos> tipo_por_grado;  // grado -> tipo de acorde
+    std::set<std::string> excluir;                // tipos que el estilo no usa
+
+    Pesos formas;               // forma del patrón de 4 (AAAA, AABB, ABAB...)
+    Pesos variaciones;          // compases 5–8 frente a 1–4 (====, xxxx, ===x...)
+    Pesos cambios_otro_grado;   // "I → V": salto cuando los compases 5–8 van sobre otro grado
+    Pesos cambios_compas_8;     // "I → V": cambio del acorde del compás 8
+    double pct_dos_acordes = 25;  // % de compases con dos acordes
+
+    std::array<double, 16> pos16{};          // peso de ataque por semicorchea del compás
+    std::map<double, double> duracion_negras;  // duración de golpe (negras) -> peso
+    double golpes_mediana = 1;
+
+    std::map<int, double> notas_voicing;  // notas distintas del voicing -> peso
+    double abertura = 17, grave = 50, doblaje = 0.5;
 };
 
-struct Progresion {
-    std::vector<std::string> acordes;  // un elemento por compás; "I7 IV7" = dos acordes en el compás
-    double peso = 1;
-    std::vector<std::string> escalas;  // escalas compatibles (vacío = según la familia del primer acorde)
-};
-
-struct Forma {
-    std::vector<std::string> bloques;  // "A", "A'", "B"...
-    double peso = 1;
-};
-
-struct Rafaga {
-    double prob = 0;
-    std::map<int, double> largo;  // número de notas -> peso
-    double ioi1 = 0.5;            // proporción a semicorchea (el resto, a corchea)
-};
-
-// Capa de acordes que acompaña a la melodía.
-struct CapaAcordes {
-    std::map<std::string, double> ritmos;  // sostenido, pulso, charleston, empujado, gospel, shuffle, golpes
-    std::map<std::string, double> voicings;  // cerrado, sin_fundamental, quinta
-    int notas_min = 3, notas_max = 4;
-    int reg_lo = 48, reg_hi = 67;  // MIDI
-    int vel_min = 55, vel_max = 80;
-};
-
-// Notas que complementan a los acordes por encima (arpegios y adornos dentro de la escala).
-struct Complemento {
-    std::vector<std::pair<std::vector<int>, double>> figuras;  // ritmo en ticks desde el inicio de la figura -> peso
-    std::map<int, double> inicio;  // semicorchea del compás donde empieza la figura -> peso
-    double paso_escala = 0.2;      // probabilidad de nota de paso de la escala entre dos notas del acorde
-    int rango = 14;                // semitonos por encima del acorde
-    int vel_min = 60, vel_max = 90;
-    double legato = 0.85;
-    double densidad = 0.6;         // proporción de compases con figura (en el carácter «Con adornos»)
-};
-
-struct Perfil {
-    std::string id, nombre, tipo, fuente;
-
-    double tempo_min = 60, tempo_max = 180;
-    bool medio_tiempo = false;
-
-    std::map<std::string, double> escalas;
-
-    std::map<std::string, double> grados;  // por paso
-    std::map<std::string, double> colores;  // notas fuera de escala (grado cromático -> peso)
-    std::map<std::string, double> inicio_frase, fin_frase;
-    std::map<std::string, std::map<std::string, double>> transiciones;
-    std::map<int, double> intervalos;  // semitonos con signo (-13 / 13 = más de una octava)
-
-    std::string modo_ritmo = "libre";
-    std::array<double, 16> pos16{};
-    std::map<int, double> ioi;  // semicorcheas -> peso
-    int npc_min = 3, npc_def = 4, npc_max = 6;  // notas de esqueleto por compás
-    double legato = 0.9;
-    double tresillos_pct = 0;
-    double compas_par = 1;  // densidad de los compases pares (2, 4, 6, 8)
-
-    std::map<int, double> bucle;  // largo del bucle melódico en compases -> peso
-    std::vector<Progresion> progresiones;
-    std::map<int, std::vector<Forma>> formas;
-
-    Rafaga rafaga;
-    double melisma = 0, apoyatura = 0;
-
-    double notas_acorde_pct = 65;
-    int registro_centro = 69, registro_rango = 17;
-
-    double hum_ms = 10, hum_vel = 8, retraso_ms = 0;
-    double swing_pct = 50;
-    int swing_rejilla = 16;
-    int vel_min = 70, vel_max = 110, vel_acento = 10;
-
-    std::map<std::string, double> extensiones;  // tipo de acorde: triada, quinta, add9, sus2, septima, novena, oncena
-    CapaAcordes acordes;
-    Complemento complemento;
-    std::map<std::string, double> arpegios;  // cómo se arpegia el acorde: arp8, arp16, tresillo, rodado
-    std::vector<std::string> revisar;
+// Ajustes de la maqueta v6 («más variedad»). No medidos: [REVISAR].
+struct Ajustes {
+    std::map<int, double> peso_acordes_distintos;  // por número de acordes distintos en el patrón de 4
+    Pesos peso_variacion;
+    double factor_dos_acordes = 1.9, max_pct_dos_acordes = 60, partir_factor = 0.8;
+    double peso_simples = 0.5, prob_inversion_A2 = 0.4;
+    int max_tiempos_acorde = 8, grave_minimo = 50;
 };
 
 class Reglas {
@@ -101,18 +50,15 @@ public:
     static Reglas cargarArchivo(const std::string& ruta);
     static Reglas cargarTexto(const std::string& texto);
 
-    // Perfil final según los filtros. "ninguno" en estilo o productor.
-    // Lanza std::invalid_argument si no existe o si los dos son "ninguno".
-    Perfil resolver(const std::string& estilo, const std::string& productor) const;
+    const Estilo& estilo(const std::string& id) const;  // lanza std::invalid_argument si no existe
+    // ¿La secuencia "grado:tipo" (sin repetidos seguidos) empieza igual que una progresión de P.P.?
+    bool copiaDePP(const std::vector<std::string>& secuencia) const;
 
-    const Escala& escala(const std::string& id) const;
-    bool esFamiliaMenor(const std::string& escala) const;
+    std::map<std::string, Estilo> estilos;
+    Ajustes ajustes;
 
-    std::map<std::string, Escala> escalas;
-    std::vector<std::string> escalas_filtro;
-    std::vector<std::string> familia_menor, familia_mayor;
-    std::vector<std::string> caracteres;
-    std::map<std::string, Perfil> estilos, productores;
+private:
+    std::set<std::string> prefijos_pp_;  // prefijos de 1 a 8 acordes de cada progresión de P.P.
 };
 
 }  // namespace pmidi

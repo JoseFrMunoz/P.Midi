@@ -1,12 +1,9 @@
-// pmidi-cli: genera las 5 opciones de P.Midi sin FL y las guarda como .mid,
-// con un informe que compara cada melodía con su perfil.
+// pmidi-cli: genera las 3 opciones de P.Midi sin FL y las guarda como .mid (con el tempo dentro), con un
+// caso.json para la página de escucha y un informe que compara cada opción con el perfil del estilo.
 //
 // Ejemplo:
-//   pmidi-cli --estilo trap --productor metro_boomin --tonica C --escala auto \
-//             --bpm 140 --variedad 50 --semilla 7 --salida salida/
+//   pmidi-cli --estilo trap --tonica A --bpm 140 --semilla 41 --salida salida/
 
-#include <algorithm>
-#include <cmath>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -21,6 +18,7 @@
 #include "../motor/informe.h"
 #include "../motor/midi.h"
 #include "../motor/teoria.h"
+#include "nlohmann/json.hpp"
 
 namespace fs = std::filesystem;
 using namespace pmidi;
@@ -30,184 +28,141 @@ namespace {
 void ayuda() {
     std::cout <<
         "Uso: pmidi-cli [opciones]\n"
-        "  --reglas RUTA        archivo de reglas (por defecto reglas/pmidi_reglas.json)\n"
-        "  --estilo ID          trap, drill, boom_bap, jazz_rap, rnb, neo_soul, soul_clasico, blues o ninguno\n"
-        "  --productor ID       metro_boomin, southside o ninguno\n"
-        "  --tonica NOTA        C, C#, D... (por defecto C)\n"
-        "  --escala ID          auto, menor_natural, menor_armonica, frigia, dorica, mayor, blues\n"
-        "  --bpm N              tempo del proyecto (por defecto 140)\n"
-        "  --octavas A-B        rango en notación de FL (C5 = Do central), p. ej. 5-6\n"
-        "  --variedad N         0–100 (por defecto 50)\n"
-        "  --swing N            % tipo MPC (50 = recto); por defecto el del perfil\n"
-        "  --humanizar N        0–200 % del valor del perfil (por defecto 100)\n"
-        "  --semilla N          misma semilla = mismo resultado\n"
-        "  --historial RUTA     archivo de historial (lo lee y lo amplía)\n"
-        "  --lote N             hace la media del informe sobre N generaciones\n"
-        "  --salida DIR         carpeta donde guardar los .mid y el informe (por defecto salida/)\n";
+        "  --reglas RUTA     archivo de reglas (por defecto reglas/pmidi_reglas.json)\n"
+        "  --estilo ID       trap, rage_synth o piano_emocional (por defecto trap)\n"
+        "  --tonica NOTA     C, C#, Db... o 0–11 (por defecto C); escala menor natural\n"
+        "  --bpm N           tempo del proyecto (por defecto 140)\n"
+        "  --semilla N       misma semilla = mismo resultado (por defecto 1)\n"
+        "  --historial RUTA  archivo de historial (lo lee y lo amplía)\n"
+        "  --lote N          media del informe sobre N generaciones (no guarda MIDI)\n"
+        "  --salida DIR      carpeta de los .mid, caso.json e informe.txt (por defecto salida/)\n";
 }
 
-std::string sinAcentos(std::string s) {
-    const std::map<std::string, std::string> t = {{"á", "a"}, {"é", "e"}, {"í", "i"}, {"ó", "o"}, {"ú", "u"}, {"ñ", "n"}};
-    for (const auto& [a, b] : t)
-        for (size_t p; (p = s.find(a)) != std::string::npos;) s.replace(p, a.size(), b);
-    std::string out;
-    for (char c : s) {
-        if (std::isalnum(static_cast<unsigned char>(c))) out += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-        else if (!out.empty() && out.back() != '_') out += '_';
-    }
-    while (!out.empty() && out.back() == '_') out.pop_back();
-    return out;
-}
-
-std::string f1(double x) {
+std::string conDecimales(double x, int n = 1) {
     std::ostringstream s;
-    s << std::fixed << std::setprecision(1) << x;
+    s << std::fixed << std::setprecision(n) << x;
     return s.str();
 }
 
-std::string alias(const std::string& p) {
-    if (p == "metro") return "metro_boomin";
-    if (p == "boombap") return "boom_bap";
-    if (p == "soul") return "soul_clasico";
-    if (p == "neosoul") return "neo_soul";
-    if (p == "jazzrap") return "jazz_rap";
-    return p;
+std::string textoAcorde(const Acorde& a) { return simbolo(a.grado, a.tipo) + " (" + std::to_string(a.duracion) + "t)"; }
+
+std::string informeOpcion(int i, const Opcion& o) {
+    const auto m = medir(o);
+    std::ostringstream s;
+    s << "Opción " << i + 1 << " (ritmo " << o.ritmo << ")\n  ";
+    for (size_t k = 0; k < o.acordes.size(); ++k) {
+        s << (k == 0 ? "" : o.acordes[k].inicio == 16 ? "  ‖  " : " – ") << textoAcorde(o.acordes[k]);
+    }
+    s << "\n  forma " << o.forma << ", A′: " << o.variacion << "\n"
+      << "  acordes distintos en 1–4: " << m.distintosEnA << " · compases partidos: " << m.compasesPartidos
+      << " · compases de 5–8 iguales a 1–4: " << m.compasesIgualesEnA2 << "/4 · acorde más largo: " << m.maxTiemposAcorde << "t\n"
+      << "  golpes por compás: " << conDecimales(m.golpesPorCompas) << " · notas por acorde: " << conDecimales(m.notasPorAcorde)
+      << " · acordes con 7.ª o más: " << conDecimales(m.pctColor, 0) << " %\n"
+      << "  registro: " << m.grave << "–" << m.agudo << " · notas fuera de la escala: " << m.notasFueraDeEscala << "\n";
+    return s.str();
+}
+
+nlohmann::json caso(const Peticion& p, const Resultado& r) {
+    nlohmann::json ops = nlohmann::json::array();
+    for (size_t i = 0; i < r.opciones.size(); ++i) {
+        const auto& o = r.opciones[i];
+        nlohmann::json acordes = nlohmann::json::array(), notas = nlohmann::json::array();
+        for (const auto& a : o.acordes) acordes.push_back(textoAcorde(a));
+        for (const auto& n : o.notas)
+            notas.push_back({static_cast<double>(n.inicio) / kPPQ, static_cast<double>(n.duracion) / kPPQ, n.altura,
+                             n.velocity, static_cast<int>(n.capa)});
+        ops.push_back({{"archivo", "opcion" + std::to_string(i + 1) + ".mid"},
+                       {"receta", {o.ritmo == "amplio" ? "amplio" : "bloque"}},
+                       {"recursos", {"forma " + o.forma, "A′: " + o.variacion}},
+                       {"acordes", acordes},
+                       {"notas", notas}});
+    }
+    return {{"estilo", p.estilo}, {"tonalidad", nombreNota(p.tonica) + " menor"}, {"bpm", p.bpm},
+            {"semilla", p.semilla}, {"opciones", ops}};
 }
 
 }  // namespace
 
 int main(int argc, char** argv) {
-    std::map<std::string, std::string> a = {
-        {"reglas", "reglas/pmidi_reglas.json"}, {"estilo", "trap"}, {"productor", "ninguno"}, {"tonica", "C"},
-        {"escala", "auto"}, {"bpm", "140"}, {"variedad", "50"}, {"semilla", "1"}, {"salida", "salida"}};
+    std::map<std::string, std::string> arg;
     for (int i = 1; i < argc; ++i) {
-        std::string k = argv[i];
-        if (k == "-h" || k == "--ayuda" || k == "--help") {
+        const std::string a = argv[i];
+        if (a == "-h" || a == "--ayuda" || a == "--help") {
             ayuda();
             return 0;
         }
-        if (k.rfind("--", 0) != 0 || i + 1 >= argc) {
-            std::cerr << "Opción no válida: " << k << "\n";
+        if (a.rfind("--", 0) != 0 || i + 1 >= argc) {
+            std::cerr << "Opción no válida: " << a << "\n";
             ayuda();
             return 2;
         }
-        a[k.substr(2)] = argv[++i];
+        arg[a.substr(2)] = argv[++i];
     }
+    auto valor = [&](const std::string& k, const std::string& def) { return arg.count(k) ? arg[k] : def; };
 
     try {
-        const Reglas reglas = Reglas::cargarArchivo(a["reglas"]);
+        const Reglas reglas = Reglas::cargarArchivo(valor("reglas", "reglas/pmidi_reglas.json"));
         Peticion p;
-        p.estilo = alias(a["estilo"]);
-        p.productor = alias(a["productor"]);
-        p.tonica = tonicaDesdeTexto(a["tonica"]);
-        if (p.tonica < 0) throw std::invalid_argument("Tónica no válida: " + a["tonica"]);
-        p.escala = a["escala"];
-        p.bpm = std::stod(a["bpm"]);
-        p.variedad = std::stod(a["variedad"]) / 100.0;
-        p.semilla = std::stoull(a["semilla"]);
-        if (a.count("swing")) p.swing = std::stod(a["swing"]);
-        if (a.count("humanizar")) p.humanizar = std::stod(a["humanizar"]) / 100.0;
-        if (a.count("octavas")) {
-            const auto& o = a["octavas"];
-            const auto g = o.find('-');
-            if (g == std::string::npos) throw std::invalid_argument("--octavas va como 5-6");
-            p.nota_min = 12 * std::stoi(o.substr(0, g));
-            p.nota_max = 12 * std::stoi(o.substr(g + 1)) + 11;
-        }
+        p.estilo = valor("estilo", "trap");
+        p.tonica = notaDesdeTexto(valor("tonica", "C"));
+        if (p.tonica < 0) throw std::invalid_argument("tónica no válida: " + valor("tonica", ""));
+        p.bpm = std::stod(valor("bpm", "140"));
+        p.semilla = std::stoull(valor("semilla", "1"));
+        Generador gen(reglas);
 
         Historial hist;
-        const bool conHistorial = a.count("historial") > 0;
-        if (conHistorial) hist.cargar(a["historial"]);
+        const std::string rutaHist = valor("historial", "");
+        if (!rutaHist.empty()) hist.cargar(rutaHist);
+        Historial* h = rutaHist.empty() ? nullptr : &hist;
 
-        const Generador gen(reglas);
-        const Resultado res = gen.generar(p, conHistorial ? &hist : nullptr);
-        const int lote = a.count("lote") ? std::max(1, std::stoi(a["lote"])) : 1;
-        if (conHistorial) hist.guardar(a["historial"]);
-
-        fs::create_directories(a["salida"]);
-        const std::string tonalidad = nombreNota(p.tonica);
-        std::ostringstream inf;
-        inf << "# P.Midi: " << res.perfil.nombre << " en " << tonalidad << "\n\n";
-        inf << "- Filtros: estilo `" << p.estilo << "`, productor `" << p.productor << "`, escala `" << p.escala
-            << "`, " << f1(p.bpm) << " BPM, variedad " << f1(100 * p.variedad) << " %, semilla " << p.semilla << ".\n";
-        inf << "- Perfil: " << res.perfil.fuente << ".\n";
-        if (!res.aviso.empty()) inf << "- **Aviso:** " << res.aviso << "\n";
-        inf << "\n## Opciones\n\n";
-        inf << "| # | Carácter | Escala | Progresión (compases 1–4) | Acordes | Bucle | Forma | Notas/compás | % acorde | % acorde en pulso | % ráfaga | Rango | Registro |\n";
-        inf << "|---|---|---|---|---|---|---|---|---|---|---|---|---|\n";
-
-        std::vector<Metricas> ms;
-        for (size_t i = 0; i < res.opciones.size(); ++i) {
-            const Melodia& m = res.opciones[i];
-            const Metricas x = medir(m, reglas);
-            ms.push_back(x);
-            std::string prog;
-            for (size_t c = 0; c < 4 && c < m.acordes.size(); ++c) prog += (c ? " – " : "") + m.acordes[c];
-            std::string forma;
-            for (const auto& b : m.forma) forma += (forma.empty() ? "" : " ") + b;
-            inf << "| " << i + 1 << " | " << m.caracter << " | " << reglas.escala(m.escala).nombre << " | " << prog << " | "
-                << m.tipoAcorde << " · " << m.voicing << " · " << m.ritmoAcordes << " | " << m.bucle << " | " << forma << " | " << f1(x.notasPorCompas) << " | " << f1(x.pctAcorde) << " | "
-                << f1(x.pctAcordePulso) << " | " << f1(x.pctRafaga) << " | " << x.rango << " | " << nombreNotaFL(x.registroMediana)
-                << " |\n";
-
-            const std::string nombre = "opcion" + std::to_string(i + 1) + "_" + sinAcentos(m.caracter) + ".mid";
-            const std::string pista = "P.Midi - " + res.perfil.nombre + " - " + tonalidad + " - " + m.caracter;
-            if (!escribirMidi((fs::path(a["salida"]) / nombre).string(), m, p.bpm, pista))
-                throw std::runtime_error("No se pudo escribir " + nombre);
+        if (arg.count("lote")) {
+            const int n = std::stoi(arg["lote"]);
+            double distintos = 0, partidos = 0, iguales = 0, golpes = 0, color = 0;
+            int fuera = 0, total = 0;
+            for (int i = 0; i < n; ++i) {
+                Peticion q = p;
+                q.semilla = p.semilla + static_cast<uint64_t>(i);
+                for (const auto& o : gen.generar(q, h).opciones) {
+                    const auto m = medir(o);
+                    distintos += m.distintosEnA;
+                    partidos += m.compasesPartidos;
+                    iguales += m.compasesIgualesEnA2;
+                    golpes += m.golpesPorCompas;
+                    color += m.pctColor;
+                    fuera += m.notasFueraDeEscala;
+                    ++total;
+                }
+            }
+            std::cout << "Lote de " << n << " generaciones (" << total << " opciones), estilo " << p.estilo << "\n"
+                      << "  acordes distintos en 1–4: " << conDecimales(distintos / total, 2) << "\n"
+                      << "  compases partidos: " << conDecimales(partidos / total, 2) << "\n"
+                      << "  compases de 5–8 iguales a 1–4: " << conDecimales(iguales / total, 2) << "/4\n"
+                      << "  golpes por compás: " << conDecimales(golpes / total, 2) << "\n"
+                      << "  acordes con 7.ª o más: " << conDecimales(color / total, 1) << " %\n"
+                      << "  notas fuera de la escala: " << fuera << "\n";
+        } else {
+            const Resultado r = gen.generar(p, h);
+            const fs::path salida = valor("salida", "salida");
+            fs::create_directories(salida);
+            std::ostringstream inf;
+            inf << reglas.estilo(p.estilo).nombre << " en " << nombreNota(p.tonica) << " menor, " << p.bpm
+                << " BPM, semilla " << p.semilla << "\n\n";
+            for (size_t i = 0; i < r.opciones.size(); ++i) {
+                const auto nombre = "opcion" + std::to_string(i + 1) + ".mid";
+                if (!escribirMidi((salida / nombre).string(), r.opciones[i], p.bpm,
+                                  "P.Midi " + p.estilo + " opción " + std::to_string(i + 1)))
+                    throw std::runtime_error("no se puede escribir " + nombre);
+                inf << informeOpcion(static_cast<int>(i), r.opciones[i]) << "\n";
+            }
+            if (!r.aviso.empty()) inf << "Aviso: " << r.aviso << "\n";
+            std::ofstream(salida / "caso.json") << caso(p, r).dump();
+            std::ofstream(salida / "informe.txt") << inf.str();
+            std::cout << inf.str();
         }
-
-        // Con --lote N, la media se hace sobre N generaciones (semillas seguidas, tonalidad al azar).
-        for (int g = 1; g < lote; ++g) {
-            Peticion q = p;
-            q.semilla = p.semilla + static_cast<uint64_t>(g);
-            q.tonica = static_cast<int>((p.tonica + g * 7) % 12);
-            for (const auto& m : gen.generar(q).opciones) ms.push_back(medir(m, reglas));
-        }
-        if (lote > 1) inf << "\nMedia sobre " << lote << " generaciones (" << ms.size() << " melodías).\n";
-
-        // Comparación media con el perfil.
-        const Perfil& P = res.perfil;
-        const double nm = static_cast<double>(ms.size());
-        Metricas media;
-        std::map<std::string, double> grados, interv;
-        double rangoMedio = 0, registroMedio = 0;
-        for (const auto& x : ms) {
-            media.notasPorCompas += x.notasPorCompas / nm;
-            media.pctAcorde += x.pctAcorde / nm;
-            media.pctRafaga += x.pctRafaga / nm;
-            rangoMedio += x.rango / nm;
-            registroMedio += x.registroMediana / nm;
-            for (const auto& [k, v] : x.grados) grados[k] += v / nm;
-            for (const auto& [k, v] : x.intervalos) interv[k] += v / nm;
-        }
-        inf << "\n## Media de las 5 frente al perfil\n\n| Cifra | P.Midi | Perfil |\n|---|---|---|\n";
-        inf << "| Notas de esqueleto por compás | " << f1(media.notasPorCompas) << " | " << P.npc_def << " (" << P.npc_min
-            << "–" << P.npc_max << ") |\n";
-        inf << "| % notas del acorde | " << f1(media.pctAcorde) << " | " << f1(P.notas_acorde_pct) << " |\n";
-        inf << "| % notas con ráfaga | " << f1(media.pctRafaga) << " | " << f1(100 * P.rafaga.prob) << " |\n";
-        inf << "| Rango (semitonos) | " << f1(rangoMedio) << " | " << P.registro_rango << " |\n";
-        inf << "| Registro (mediana) | " << nombreNotaFL(static_cast<int>(std::lround(registroMedio))) << " | " << nombreNotaFL(P.registro_centro) << " |\n";
-
-        inf << "\n**Grados (% de notas del esqueleto)**\n\n| Grado | P.Midi | Perfil |\n|---|---|---|\n";
-        for (const auto& [k, v] : grados) {
-            const auto it = P.grados.find(k);
-            inf << "| " << k << " | " << f1(v) << " | " << (it == P.grados.end() ? "—" : f1(100 * it->second)) << " |\n";
-        }
-        inf << "\n**Intervalos del esqueleto (%)**\n\n| Intervalo | P.Midi | Perfil |\n|---|---|---|\n";
-        const auto ip = categoriasPerfil(P);
-        for (const auto& k : {"repetir", "1-2 st", "3-4 st", "5 y 7 st", "otros saltos", "octava o más"}) {
-            const auto it = interv.find(k);
-            const auto jt = ip.find(k);
-            inf << "| " << k << " | " << f1(it == interv.end() ? 0 : it->second) << " | " << f1(jt == ip.end() ? 0 : jt->second) << " |\n";
-        }
-        inf << "\nLos grados del perfil son por duración (análisis) y los de P.Midi por número de notas: la comparación es orientativa.\n";
-
-        std::ofstream(fs::path(a["salida"]) / "informe.md") << inf.str();
-        std::cout << "Generadas " << res.opciones.size() << " opciones en " << a["salida"] << "\n";
-        if (!res.aviso.empty()) std::cout << "Aviso: " << res.aviso << "\n";
-        return 0;
+        if (h) hist.guardar(rutaHist);
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
     }
+    return 0;
 }

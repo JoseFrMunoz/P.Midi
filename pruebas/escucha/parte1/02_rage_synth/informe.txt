@@ -1,0 +1,23 @@
+Rage / synth en Mi menor, 140 BPM, semilla 42
+
+Opción 1 (ritmo amplio)
+  I5 (8t) – bIIIsus4 (8t)  ‖  IVm9 (8t) – bVImaj9 (8t)
+  forma AABB, A′: compases 5–8 sobre otro grado (V → I)
+  acordes distintos en 1–4: 2 · compases partidos: 0 · compases de 5–8 iguales a 1–4: 0/4 · acorde más largo: 8t
+  golpes por compás: 2.2 · notas por acorde: 4.0 · acordes con 7.ª o más: 50 %
+  registro: 52–79 · notas fuera de la escala: 0
+
+Opción 2 (ritmo estilo)
+  V5 (4t) – Im9 (2t) – IVm9 (6t) – Im9 (4t)  ‖  Imadd9 (4t) – IV7sus4 (2t) – bVII9sus4 (6t) – IV7sus4 (4t)
+  forma ABCB, A′: compases 5–8 sobre otro grado (V → I)
+  acordes distintos en 1–4: 3 · compases partidos: 2 · compases de 5–8 iguales a 1–4: 0/4 · acorde más largo: 6t
+  golpes por compás: 2.0 · notas por acorde: 3.9 · acordes con 7.ª o más: 88 %
+  registro: 55–81 · notas fuera de la escala: 0
+
+Opción 3 (ritmo estilo)
+  bVI5 (4t) – Im9 (4t) – IVm11 (2t) – bVII13 (6t)  ‖  bIII6 (4t) – V5 (4t) – Im9 (2t) – IVm9 (6t)
+  forma ABCD, A′: compases 5–8 sobre otro grado (I → V)
+  acordes distintos en 1–4: 4 · compases partidos: 2 · compases de 5–8 iguales a 1–4: 0/4 · acorde más largo: 6t
+  golpes por compás: 2.5 · notas por acorde: 4.6 · acordes con 7.ª o más: 62 %
+  registro: 50–79 · notas fuera de la escala: 0
+

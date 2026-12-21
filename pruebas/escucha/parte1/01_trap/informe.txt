@@ -1,0 +1,23 @@
+Trap en La menor, 140 BPM, semilla 41
+
+Opción 1 (ritmo amplio)
+  Im9 (2t) – bIII6 (4t) – Im9 (6t) – Vsus4 (4t)  ‖  IVm9 (2t) – bVImaj7 (4t) – IVm9 (6t) – I5 (4t)
+  forma ABAC, A′: compases 5–8 sobre otro grado (I → IV)
+  acordes distintos en 1–4: 3 · compases partidos: 4 · compases de 5–8 iguales a 1–4: 0/4 · acorde más largo: 6t
+  golpes por compás: 3.0 · notas por acorde: 4.2 · acordes con 7.ª o más: 62 %
+  registro: 52–74 · notas fuera de la escala: 0
+
+Opción 2 (ritmo estilo)
+  Imadd9 (4t) – IVm9 (2t) – Vsus4 (6t) – bIII6 (4t)  ‖  Imadd9 (4t) – IVm9 (2t) – Vsus4 (6t) – bIII5 (4t)
+  forma ABCD, A′: compás 8 otro color
+  acordes distintos en 1–4: 4 · compases partidos: 2 · compases de 5–8 iguales a 1–4: 3/4 · acorde más largo: 6t
+  golpes por compás: 2.0 · notas por acorde: 4.1 · acordes con 7.ª o más: 50 %
+  registro: 52–72 · notas fuera de la escala: 0
+
+Opción 3 (ritmo estilo)
+  Im (4t) – IVmadd9 (2t) – bIII6 (6t) – Vsus4 (4t)  ‖  Im (4t) – IVmadd9 (2t) – bIII6 (6t) – Im (4t)
+  forma ABCD, A′: compás 8 otro acorde (V → I)
+  acordes distintos en 1–4: 4 · compases partidos: 2 · compases de 5–8 iguales a 1–4: 3/4 · acorde más largo: 6t
+  golpes por compás: 1.9 · notas por acorde: 3.5 · acordes con 7.ª o más: 25 %
+  registro: 53–81 · notas fuera de la escala: 0
+

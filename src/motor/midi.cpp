@@ -36,7 +36,7 @@ void pista(std::vector<uint8_t>& out, const std::vector<uint8_t>& cuerpo) {
 
 }  // namespace
 
-std::vector<uint8_t> midiBytes(const Melodia& m, double bpm, const std::string& nombrePista) {
+std::vector<uint8_t> midiBytes(const Opcion& m, double bpm, const std::string& nombrePista) {
     std::vector<uint8_t> out;
     out.insert(out.end(), {'M', 'T', 'h', 'd'});
     be32(out, 6);
@@ -65,7 +65,7 @@ std::vector<uint8_t> midiBytes(const Melodia& m, double bpm, const std::string& 
     for (const auto& n : m.notas) {
         const int a = std::clamp(n.altura, 0, 127);
         const int v = std::clamp(n.velocity, 1, 127);
-        const uint8_t canal = n.acorde ? 1 : 0;  // melodía en el canal 1, acordes en el 2
+        const uint8_t canal = static_cast<uint8_t>(n.capa);  // capa = canal (acordes en el canal 1)
         ev.push_back({n.inicio, 1, static_cast<uint8_t>(0x90 | canal), static_cast<uint8_t>(a), static_cast<uint8_t>(v)});
         ev.push_back({n.inicio + std::max(1, n.duracion), 0, static_cast<uint8_t>(0x80 | canal), static_cast<uint8_t>(a), 0});
     }
@@ -90,7 +90,7 @@ std::vector<uint8_t> midiBytes(const Melodia& m, double bpm, const std::string& 
     return out;
 }
 
-bool escribirMidi(const std::string& ruta, const Melodia& m, double bpm, const std::string& nombrePista) {
+bool escribirMidi(const std::string& ruta, const Opcion& m, double bpm, const std::string& nombrePista) {
     const auto b = midiBytes(m, bpm, nombrePista);
     std::ofstream f(ruta, std::ios::binary);
     if (!f) return false;

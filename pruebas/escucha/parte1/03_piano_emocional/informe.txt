@@ -1,0 +1,23 @@
+Piano / emocional en Re menor, 130 BPM, semilla 43
+
+Opción 1 (ritmo amplio)
+  bVImaj7 (2t) – IVm7 (4t) – bVImaj7 (4t) – IVm7 (6t)  ‖  bVImaj7 (2t) – IVm7 (4t) – bVImaj7 (4t) – IVm9 (6t)
+  forma ABAB, A′: compás 8 otro color
+  acordes distintos en 1–4: 2 · compases partidos: 6 · compases de 5–8 iguales a 1–4: 2/4 · acorde más largo: 6t
+  golpes por compás: 2.9 · notas por acorde: 4.8 · acordes con 7.ª o más: 100 %
+  registro: 46–70 · notas fuera de la escala: 0
+
+Opción 2 (ritmo estilo)
+  bIII6 (4t) – Vm7 (4t) – bIII6 (8t)  ‖  bVImaj7 (4t) – Im11 (4t) – bVImaj7 (8t)
+  forma ABAA, A′: compases 5–8 sobre otro grado (V → I)
+  acordes distintos en 1–4: 2 · compases partidos: 0 · compases de 5–8 iguales a 1–4: 0/4 · acorde más largo: 8t
+  golpes por compás: 1.8 · notas por acorde: 4.5 · acordes con 7.ª o más: 67 %
+  registro: 46–77 · notas fuera de la escala: 0
+
+Opción 3 (ritmo estilo)
+  bVImaj7 (2t) – Vm7 (6t) – bVImaj7 (8t)  ‖  bVImaj7 (2t) – Vm7 (6t) – bVImaj7 (4t) – bVImaj9 (4t)
+  forma ABAA, A′: compás 8 otro color
+  acordes distintos en 1–4: 2 · compases partidos: 2 · compases de 5–8 iguales a 1–4: 3/4 · acorde más largo: 8t
+  golpes por compás: 1.9 · notas por acorde: 4.1 · acordes con 7.ª o más: 100 %
+  registro: 48–77 · notas fuera de la escala: 0
+

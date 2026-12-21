@@ -8,10 +8,8 @@ namespace pmidi {
 
 std::string Huella::clave() const {
     std::ostringstream s;
-    s << estilo << '|' << productor << '|' << tonica << '|' << escala << '|' << progresion << '|';
+    s << estilo << '|' << tonica << '|' << progresion << '|';
     for (int r : ritmo) s << r << ',';
-    s << '|';
-    for (int i : intervalos) s << i << ',';
     return s.str();
 }
 
@@ -35,39 +33,37 @@ double parecidoRitmo(const std::vector<int>& a, const std::vector<int>& b) {
     return uni == 0 ? 1.0 : static_cast<double>(comunes) / static_cast<double>(uni);
 }
 
-double parecidoIntervalos(const std::vector<int>& a, const std::vector<int>& b) {
-    const size_t n = a.size(), m = b.size();
-    if (n == 0 && m == 0) return 1;
-    std::vector<size_t> prev(m + 1), cur(m + 1);
-    for (size_t j = 0; j <= m; ++j) prev[j] = j;
-    for (size_t i = 1; i <= n; ++i) {
-        cur[0] = i;
-        for (size_t j = 1; j <= m; ++j) {
-            const size_t c = a[i - 1] == b[j - 1] ? 0 : 1;
-            cur[j] = std::min({prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c});
-        }
-        std::swap(prev, cur);
-    }
-    return 1.0 - static_cast<double>(prev[m]) / static_cast<double>(std::max(n, m));
+std::vector<std::string> trozos(const std::string& s) {
+    std::vector<std::string> out;
+    std::istringstream in(s);
+    for (std::string x; in >> x;) out.push_back(x);
+    return out;
+}
+
+// Proporción de medios compases con el mismo acorde (grado y tipo).
+double parecidoProgresion(const std::string& a, const std::string& b) {
+    const auto x = trozos(a), y = trozos(b);
+    const size_t n = std::max(x.size(), y.size());
+    if (n == 0) return 1;
+    size_t iguales = 0;
+    for (size_t i = 0; i < std::min(x.size(), y.size()); ++i) iguales += x[i] == y[i];
+    return static_cast<double>(iguales) / static_cast<double>(n);
 }
 
 }  // namespace
 
 double parecido(const Huella& a, const Huella& b) {
-    const double r = parecidoRitmo(a.ritmo, b.ritmo);
-    return 0.5 * r + 0.5 * parecidoIntervalos(a.intervalos, b.intervalos);
+    if (a.estilo != b.estilo) return 0;
+    return 0.6 * parecidoProgresion(a.progresion, b.progresion) + 0.4 * parecidoRitmo(a.ritmo, b.ritmo);
 }
 
 // ------------------------------------------------------------ Historial
 
+bool Historial::existe(const Huella& h) const { return claves_.count(h.clave()) > 0; }
+
 bool Historial::contiene(const Huella& h, double umbral) const {
-    if (claves_.count(h.clave())) return true;
-    for (const auto& o : huellas_) {
-        // Para pasar del umbral, el ritmo tiene que parecerse al menos 2·umbral − 1.
-        if (parecidoRitmo(o.ritmo, h.ritmo) < 2 * umbral - 1) continue;
-        if (parecido(o, h) > umbral) return true;
-    }
-    return false;
+    if (existe(h)) return true;
+    return std::any_of(huellas_.begin(), huellas_.end(), [&](const Huella& o) { return parecido(o, h) > umbral; });
 }
 
 void Historial::anadir(const Huella& h) {
