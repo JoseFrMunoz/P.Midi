@@ -106,7 +106,7 @@ pruebas/            Pruebas del motor y escuchas
 
 **Notación** (aprobada): por dentro, números MIDI (60 = Do central); en la interfaz, notación de FL (Do central = C5).
 
-## 4. Cómo genera el motor (lógica v2, probada en la maqueta `analisis/prototipo/maqueta.py`)
+## 4. Cómo genera el motor (lógica v3, probada en la maqueta `analisis/prototipo/maqueta.py`)
 
 Entrada:
 
@@ -130,6 +130,15 @@ Todas las probabilidades salen de `docs/analisis/midis_pp/perfiles_estilo.json` 
    - El ciclo tiene que poder volver al principio.
    - Duración de cada acorde: 2, 4, 6 u 8 tiempos, con los pesos del estilo, cerrando un ciclo de 2, 4 u 8 compases que se repite hasta llenar 8.
    - **No copiar:** si el ciclo (grados + tipos) coincide entero con uno de un proyecto de P.P., se descarta.
+   - **Recursos armónicos** (maqueta v3, tras pedir P.P. «progresiones más complejas, más técnicas»; probabilidades por estilo **[REVISAR]**):
+     - acordes de paso entre dos acordes a una 3.ª;
+     - suspensión que resuelve (sus4, 7sus4 o 9sus4 y luego el acorde con su 3.ª);
+     - cambio de color sobre el mismo acorde (m7 → m9 → m11, maj7 → maj9…);
+     - giro final distinto en los compases 7–8 (♭VI–V, iv–V, ii°–V, ♭VI–♭VII–i…);
+     - V7 o V7♭9 de la menor armónica en el giro (rage y piano);
+     - bajo por grados con inversiones, o nota pedal de tónica;
+     - anticipaciones: el acorde entra una corchea antes.
+   - Los acordes se parten siempre en partes pares (4+2, 2+2, 4+4) para no romper el medio compás.
 3. **Tipo de acorde según el grado.** Se elige con el peso medido para ese grado en ese estilo: por ejemplo, en trap el iv suele ser m9 y el ♭VI mayor o maj7; en rage el v suele ser m11 o m9.
    - Solo valen acordes con todas sus notas en la escala, que es lo que pasa en los proyectos de P.P.
    - Los acordes simples (quinta, tríada, sus) pesan la mitad, para que las opciones sean complejas **[REVISAR]**.
@@ -147,9 +156,13 @@ Todas las probabilidades salen de `docs/analisis/midis_pp/perfiles_estilo.json` 
 5. **Receta de capas.** Cada una de las 3 opciones elige una combinación distinta de las que usa P.P. Siempre lleva acordes (en bloque o voces largas) y algo más (línea encima, línea media u ostinato). Posibles capas:
    - **Acordes en bloque:** golpes con la posición y la duración medidas en el estilo. En trap entra en el 1 y dura; en rage hay golpes cortos repartidos; en piano, golpes en los tiempos.
    - **Voces largas:** el acorde sostenido entero.
-   - **Línea encima / línea media:** figura de 2–4 ataques con las posiciones del estilo, sobre notas del acorde (85 %) y alguna de paso de la escala (12 %). Se repite en cada compás adaptada al acorde. En los compases 4 y 8 cambia, baja y alarga la última nota.
-   - **Ostinato / arpegio:** notas del acorde u octavas en corcheas o semicorcheas por encima **[REVISAR: patrón no medido todavía]**.
-   - **Adorno:** 2–3 notas al final de los compases 4 y 8.
+   - **Línea encima / línea media:** frases de 4 compases: A (pregunta), B (respuesta, contorno al revés), A′ (variación rítmica) y C (cierre que baja y se alarga); la segunda vuelta varía más.
+     - En cada cambio de acorde, una **nota guía** (3.ª, 7.ª o 9.ª) lo más cerca posible de la nota anterior.
+     - Notas del acorde y, a veces, aproximaciones de la escala.
+     - Figuras de 3–5 ataques con las posiciones del estilo y algún tresillo.
+     - Ningún compás se repite igual.
+   - **Arpegio:** semicorcheas, corcheas o tresillos (rage) por encima del acorde. El patrón cambia cada 2 compases en forma A A B C: arriba, abajo, arriba-abajo, quebrado, saltado, 3+3+2, pedal-arriba. Hay desplazamiento de octava en el último bloque y acentos por grupo **[REVISAR: patrones no medidos]**.
+   - **Adorno:** carrerilla de 3–5 notas de la escala que llega a una nota del acorde al final de los compases 4 y 8.
 6. **Límites.** Rango de octavas del usuario: plegar a la octava, nunca cortar notas. Ninguna nota se solapa con su propia repetición dentro de una capa.
 7. **Interpretación.** Velocity con acento en el 1 y una dinámica que crece a lo largo de cada frase de 4 compases, más una variación pequeña. Swing y humanización: los del perfil (P.P. cuantiza; por defecto, recto) **[REVISAR]**.
 8. **Variedad (0–100 %).** Con 0, las 3 opciones comparten progresión y cambian la receta. Con 100, cada una tiene progresión, tipos y receta propios.
