@@ -62,8 +62,19 @@ std::pair<std::string, std::string> partirCambio(const std::string& c) {
 
 class Motor {
 public:
-    Motor(const Reglas& r, const Estilo& e, int tonica, Aleatorio& rnd)
-        : reglas_(r), e_(e), aj_(r.ajustes), tonica_(tonica), rnd_(rnd) {}
+    Motor(const Reglas& r, const Estilo& e, const Peticion& p, Aleatorio& rnd)
+        : reglas_(r), e_(e), aj_(conVariedad(r.ajustes, p.variedad)), tonica_(p.tonica), rnd_(rnd),
+          min_(std::min(p.nota_min, p.nota_max - 12)), max_(std::max(p.nota_max, p.nota_min + 12)) {}
+
+    // Variedad: 50 deja los ajustes de la maqueta v6; 0 los anula (pesos de P.P. tal cual); 100 los dobla. [REVISAR]
+    static Ajustes conVariedad(Ajustes a, double variedad) {
+        const double f = std::clamp(variedad, 0.0, 100.0) / 50.0;
+        for (auto& [k, w] : a.peso_acordes_distintos) w = std::pow(w, f);
+        for (auto& [k, w] : a.peso_variacion) w = std::pow(w, f);
+        a.factor_dos_acordes = 1.0 + (a.factor_dos_acordes - 1.0) * f;
+        a.prob_inversion_A2 = std::min(0.8, a.prob_inversion_A2 * f);
+        return a;
+    }
 
     Opcion opcion(int indice) {
         Opcion o;
@@ -442,6 +453,7 @@ private:
         return notas;
     }
 
+  public:
     // Una nota no se solapa con su propia repetición.
     static std::vector<Nota> sinSolapes(std::vector<Nota> notas) {
         constexpr int kMargen = kPPQ / 50, kMinimo = kPPQ / 20;
@@ -461,6 +473,7 @@ private:
         return notas;
     }
 
+  private:
     // ---------------------------------------------------------------- voicing
     std::vector<int> voicing(const Acorde& a, const std::vector<int>& previo) {
         const int raiz = (tonica_ + semitonosGrado(a.grado)) % 12;
@@ -480,7 +493,7 @@ private:
         std::vector<int> pcs;
         for (int i = 0; i < std::min(n, len); ++i) pcs.push_back((raiz + orden[static_cast<size_t>(i)]) % 12);
 
-        const double grave = std::max<double>(e_.grave, aj_.grave_minimo);
+        const double grave = std::clamp<double>(std::max<double>(e_.grave, aj_.grave_minimo), min_, max_ - 12);
         const double abertura = e_.abertura;
         std::vector<int> mejor;
         double mejorPena = 1e9;
@@ -523,20 +536,37 @@ private:
                 }
             }
             if (voz.back() > 86) pena += 10;
+            for (int x : voz)
+                if (x < min_ || x > max_) pena += 15;  // rango del usuario
             if (pena < mejorPena) {
                 mejor = voz;
                 mejorPena = pena;
             }
         }
-        return mejor;
+        return enRango(mejor);
+    }
+
+    // Lo que quede fuera del rango se quita (si quedan al menos 2 notas) o se mueve de octava.
+    std::vector<int> enRango(std::vector<int> v) const {
+        std::vector<int> dentro;
+        for (int x : v)
+            if (x >= min_ && x <= max_) dentro.push_back(x);
+        if (dentro.size() >= 2 && dentro.size() + 1 >= v.size()) return dentro;
+        for (int& x : v) {
+            while (x < min_) x += 12;
+            while (x > max_) x -= 12;
+        }
+        std::sort(v.begin(), v.end());
+        v.erase(std::unique(v.begin(), v.end()), v.end());
+        return v;
     }
 
     // Sube una octava la nota más grave de las de arriba (el bajo se queda).
-    static std::vector<int> invertir(const std::vector<int>& v) {
+    std::vector<int> invertir(const std::vector<int>& v) {
         if (v.size() < 3) return v;
         std::vector<int> resto(v.begin() + 1, v.end());
         std::sort(resto.begin(), resto.end());
-        if (resto.front() + 12 > 84) return v;
+        if (resto.front() + 12 > std::min(84, max_)) return v;
         std::vector<int> out = {v.front()};
         out.insert(out.end(), resto.begin() + 1, resto.end());
         out.push_back(resto.front() + 12);
@@ -564,10 +594,34 @@ private:
 
     const Reglas& reglas_;
     const Estilo& e_;
-    const Ajustes& aj_;
+    const Ajustes aj_;
     int tonica_;
     Aleatorio& rnd_;
+    int min_, max_;
 };
+
+// Swing y humanización: se aplican al final, con su propio generador, para no cambiar la progresión. [REVISAR]
+void interpretar(Opcion& o, const Peticion& p) {
+    if (p.swing <= 0 && p.humanizar <= 0) return;
+    Aleatorio rnd(Aleatorio::derivar(p.semilla, 0x5157, static_cast<uint64_t>(o.notas.size())));
+    const double s = std::clamp(p.swing, 0.0, 100.0) / 100.0, h = std::clamp(p.humanizar, 0.0, 100.0) / 100.0;
+    const double ticksPorMs = std::max(1.0, p.bpm) / 60.0 * kPPQ / 1000.0;
+    std::map<int, int> desvioGolpe;  // el mismo golpe se mueve junto (las notas del acorde, casi a la vez)
+    for (auto& n : o.notas) {
+        const int pos = n.inicio % kPPQ;
+        int d = 0;
+        if (pos == kPPQ / 2) d = static_cast<int>(std::lround(s * kPPQ / 4.0));                      // corchea débil
+        else if (pos == kPPQ / 4 || pos == 3 * kPPQ / 4) d = static_cast<int>(std::lround(s * kPPQ / 8.0));  // semicorchea débil
+        if (h > 0) {
+            if (!desvioGolpe.count(n.inicio)) desvioGolpe[n.inicio] = static_cast<int>(std::lround(rnd.real(-12, 12) * h * ticksPorMs));
+            d += desvioGolpe[n.inicio] + static_cast<int>(std::lround(rnd.real(0, 4) * h * ticksPorMs));
+            n.velocity = std::clamp(n.velocity + static_cast<int>(std::lround(rnd.real(-10, 10) * h)), 1, 127);
+        }
+        const int nuevo = std::max(0, n.inicio + d);
+        n.duracion = std::max(kPPQ / 20, n.duracion - (nuevo - n.inicio));
+        n.inicio = nuevo;
+    }
+}
 
 std::string claveProgresion(const Opcion& o) {
     std::string s;
@@ -581,7 +635,7 @@ Resultado Generador::generar(const Peticion& p, Historial* historial) const {
     const Estilo& e = reglas_.estilo(p.estilo);
     if (p.tonica < 0 || p.tonica > 11) throw std::invalid_argument("tónica fuera de 0..11");
     Aleatorio rnd(p.semilla);
-    Motor motor(reglas_, e, p.tonica, rnd);
+    Motor motor(reglas_, e, p, rnd);
 
     Resultado r;
     std::set<std::string> progresiones;
@@ -601,6 +655,10 @@ Resultado Generador::generar(const Peticion& p, Historial* historial) const {
     if (parecidas) r.aviso = "el historial está lleno: alguna opción se parece a otra que ya salió";
     if (historial)
         for (const auto& o : r.opciones) historial->anadir(o.huella);
+    for (auto& o : r.opciones) {
+        interpretar(o, p);
+        o.notas = Motor::sinSolapes(std::move(o.notas));
+    }
     return r;
 }
 

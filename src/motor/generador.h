@@ -16,6 +16,11 @@ struct Peticion {
     int tonica = 0;               // 0..11 (C = 0); escala menor natural
     double bpm = 140;             // tempo del proyecto de FL (va dentro del MIDI)
     uint64_t semilla = 1;
+    // Desplegable «Ajustes» (parte 3). [REVISAR: valores por defecto]
+    int nota_min = 48, nota_max = 84;  // rango de los acordes en MIDI (C4–C7 en notación de FL)
+    double swing = 0;                  // 0–100 %: retrasa las corcheas y semicorcheas débiles
+    double humanizar = 0;              // 0–100 %: pequeñas variaciones de tiempo y velocity
+    double variedad = 50;              // 0–100: 0 = pesos tal cual de P.P., 50 = maqueta v6, 100 = más variado
 };
 
 struct Resultado {

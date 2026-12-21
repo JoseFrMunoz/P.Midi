@@ -199,3 +199,52 @@ TEST_CASE("Teoría: grados, tipos y escala") {
     CHECK(notaDesdeTexto("A") == 9);
     CHECK(notaDesdeTexto("Eb") == 3);
 }
+
+TEST_CASE("Ajustes: el rango de octavas se respeta") {
+    for (const auto& e : kEstilos)
+        for (uint64_t s = 1; s <= 30; ++s) {
+            Peticion p;
+            p.estilo = e;
+            p.semilla = s;
+            p.tonica = static_cast<int>(s % 12);
+            p.nota_min = 60;  // C5–C6 en FL: rango estrecho
+            p.nota_max = 72;
+            for (const auto& o : Generador(reglas()).generar(p).opciones)
+                for (const auto& n : o.notas) {
+                    CHECK(n.altura >= 60);
+                    CHECK(n.altura <= 72);
+                }
+        }
+}
+
+TEST_CASE("Ajustes: variedad 0 y 100 generan bien") {
+    for (double v : {0.0, 100.0})
+        for (const auto& e : kEstilos)
+            for (uint64_t s = 1; s <= 20; ++s) {
+                Peticion p;
+                p.estilo = e;
+                p.semilla = s;
+                p.variedad = v;
+                const auto r = Generador(reglas()).generar(p);
+                REQUIRE(r.opciones.size() == 3);
+                for (const auto& o : r.opciones) CHECK(medir(o).notasFueraDeEscala == 0);
+            }
+}
+
+TEST_CASE("Ajustes: swing y humanización no cambian la progresión") {
+    Peticion p;
+    p.estilo = "trap";
+    p.semilla = 9;
+    const auto a = Generador(reglas()).generar(p);
+    p.swing = 60;
+    p.humanizar = 50;
+    const auto b = Generador(reglas()).generar(p);
+    for (size_t i = 0; i < 3; ++i) {
+        CHECK(a.opciones[i].huella.progresion == b.opciones[i].huella.progresion);
+        CHECK(a.opciones[i].notas.size() == b.opciones[i].notas.size());
+        for (const auto& n : b.opciones[i].notas) {
+            CHECK(n.inicio >= 0);
+            CHECK(n.duracion > 0);
+        }
+    }
+}

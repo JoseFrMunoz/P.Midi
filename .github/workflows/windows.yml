@@ -1,0 +1,48 @@
+# Compila P.Midi para Windows (VST3 y versión independiente), pasa las pruebas del motor
+# y deja el .vst3 como artefacto descargable de la ejecución.
+name: Windows
+
+on:
+  push:
+    branches: ["main", "claude/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Caché de JUCE y Catch2
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: deps-${{ runner.os }}-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configurar
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DPMIDI_PRUEBAS=ON -DPMIDI_PLUGIN=ON
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel --target PMidi_VST3 PMidi_Standalone pmidi-cli pmidi_pruebas
+
+      - name: Pruebas del motor
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Prueba de la línea de órdenes
+        shell: bash
+        run: |
+          build/Release/pmidi-cli.exe --estilo trap --tonica A --bpm 140 --semilla 41 --salida salida
+          test -f salida/opcion1.mid && test -f salida/opcion3.mid
+
+      - name: Subir el VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: PMidi-vst3-windows
+          path: build/PMidi_artefacts/Release/VST3/PMidi.vst3
+
+      - name: Subir la versión independiente
+        uses: actions/upload-artifact@v4
+        with:
+          name: PMidi-independiente-windows
+          path: build/PMidi_artefacts/Release/Standalone/PMidi.exe
