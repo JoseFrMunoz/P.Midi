@@ -9,6 +9,7 @@ P.P. sobre la v5 (21 dic. 2026): «demasiado monótonos y repetitivos», «más 
 4. Ritmo: un patrón base y una variante; los compases 2 y 4 llevan la variante, y el compás 8 lleva
    un remate propio. Ninguna opción va sostenida del todo: la opción 1 lleva un ritmo amplio. [REVISAR]
 5. El mismo acorde ya no repite siempre el voicing: en A′ puede cambiar de inversión. [REVISAR]
+6. Ajuste tras la escucha: ningún acorde pasa de 8 tiempos y una mitad con 2 acordes los reparte por igual. [REVISAR]
 
 Las probabilidades de base siguen siendo las de los proyectos de P.P. (estructura_detalle.json); solo se
 reparten los pesos hacia el lado más variado de lo que P.P. ya usa.
@@ -72,9 +73,25 @@ class MaquetaV6(v5.MaquetaV5):
         viejo = apc.get("2", 25)
         apc["2"] = min(60.0, viejo * 1.9)
         try:
-            return super().progresion()
+            for _ in range(200):
+                prog, rec = super().progresion()
+                if self.equilibrada(prog):
+                    return prog, rec
+            return prog, rec
         finally:
             apc["2"] = viejo
+
+    @staticmethod
+    def equilibrada(prog):
+        """Trap opción 2 de la v6 sonó mal (6 + 10 tiempos por mitad): ningún acorde pasa de 8 tiempos y,
+        si una mitad tiene solo 2 acordes, duran lo mismo. [REVISAR]"""
+        if any(a["dur"] > 8 for a in prog):
+            return False
+        for m in (0, 16):
+            durs = [a["dur"] for a in prog if m <= a["inicio"] < m + 16]
+            if len(durs) <= 2 and len(set(durs)) > 1:
+                return False
+        return True
 
     def variante(self, base):
         """Variante del patrón de 1 compás: mueve, quita o añade un golpe (nunca el del tiempo 1)."""

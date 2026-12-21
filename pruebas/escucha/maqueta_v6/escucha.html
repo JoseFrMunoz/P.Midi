@@ -139,7 +139,7 @@ const almacen = {
   leer(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-let votos = almacen.leer("pmidi-votos-maqueta6", {});
+let votos = almacen.leer("pmidi-votos-maqueta6b", {});
 const tempos = {};
 
 // ---------------------------------------------------------------- sonido: onda de sierra
@@ -326,7 +326,7 @@ function pintarCaso(c) {
       b.onclick = () => {
         votos[k] = votos[k] === b.dataset.v ? undefined : b.dataset.v;
         if (!votos[k]) delete votos[k];
-        almacen.guardar("pmidi-votos-maqueta6", votos);
+        almacen.guardar("pmidi-votos-maqueta6b", votos);
         f.querySelectorAll(".voto button").forEach(x => x.setAttribute("aria-pressed", votos[k] === x.dataset.v ? "true" : "false"));
         contar();
       };

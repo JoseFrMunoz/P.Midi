@@ -219,3 +219,4 @@ Escucha: `pruebas/escucha/maqueta_v6/` (trap en La, 140, semilla 41; rage en Mi,
 **Escucha de la v6 (P.P., 21 dic. 2026): 8 de 9 bien.** Trap 2/3, rage 3/3, piano 3/3. «Esto ya está mejor.»
 - Mal: trap opción 2 (`Im9 (6t) – Vsus4 (10t) ‖ bVII7sus4 (6t) – IVm9 (10t)`). Posible causa: solo dos acordes por mitad, con duraciones desiguales (6 + 10 tiempos), por el adelanto de un compás partido. [REVISAR]
 - P.P. pide escuchar con una onda de sierra: la página de escucha v6 ya suena con dos sierras algo desafinadas y un filtro paso bajo, en vez del one-shot de piano.
+- **Ajuste tras la escucha:** ningún acorde pasa de 8 tiempos y, si una mitad tiene solo 2 acordes, duran lo mismo. [REVISAR] Los casos de escucha se regeneraron con esta regla (las mismas semillas dan otras progresiones).
