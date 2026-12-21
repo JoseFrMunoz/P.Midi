@@ -76,4 +76,5 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - [x] Lista de temas de referencia (109 temas de Drive) y análisis de 108.
 - [x] Decidir la tecnología del plugin.
 - [x] Prompt para Claude Code (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
-- [ ] Desarrollo por partes. Parte 1 (motor) hecha el 1 dic. 2026, pendiente del visto bueno de P.P. tras escuchar `pruebas/escucha/parte1/`.
+- [ ] Desarrollo por partes. La parte 1 se rehace con el planteamiento v2 (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
+- [ ] **Pasar a generar 3 MIDI** (P.P., 21 dic. 2026). Pendiente: no se genera nada todavía. **[REVISAR: confirmar si son 3 opciones por generación en vez de 5, o 3 MIDI (capas) por opción]**. Cuando se confirme, cambiar `prompt-desarrollo.md`, `CLAUDE.md` y el boceto.
