@@ -138,3 +138,17 @@ P.P. (21 dic. 2026): «ten siempre en cuenta las reglas y la investigación que 
 
 - ♭II frigio: i–♭II en trap (Adams 2020) y en Southside (24 % de sus temas); i(add9)–♭II7 en Metro. La maqueta lo deja fuera porque solo acepta acordes dentro de la escala menor natural. Propuesta: añadirlo como giro o color con poco peso **[REVISAR]**.
 - La tabla de transiciones y ciclos de los 108 temas (i, i–iv, i–♭VI, i–♭VI–♭VII) como apoyo cuando un estilo tiene pocos proyectos tuyos (piano / emocional: 16).
+
+## Escucha de la maqueta v3 (21 dic. 2026, con el one-shot «Key Piano 06»)
+
+| Caso | Opción 1 | Opción 2 | Opción 3 | Total | En la v2 |
+|---|---|---|---|---|---|
+| Trap, La menor | mal | mal | mal | 0/3 | 3/3 |
+| Rage / synth, Mi menor | mal | mal | bien | 1/3 | 2/3 |
+| Piano / emocional, Re menor | bien | bien | mal | 2/3 | 0/3 |
+
+Lectura:
+
+- Los recursos técnicos y el desarrollo de las líneas **han mejorado el piano / emocional y han empeorado el trap**.
+- En tus proyectos de trap lo típico son ciclos de 2 acordes, acordes largos y figuras que se repiten. En la v3, el trap cambia de color cada 2 tiempos, mete acordes de paso y no repite ningún compás.
+- Hay que confirmar si el trap empeora por eso o por el cambio de sonido (en la v3 se cambió a la vez el piano sintético por el one-shot) **[REVISAR]**.
