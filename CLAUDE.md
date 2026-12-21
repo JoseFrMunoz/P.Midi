@@ -17,6 +17,7 @@ Plugin para FL Studio que genera melodías MIDI desde cero. Lee primero:
 - Se trabaja por fases. Fases 1 (planteamiento), 2 (aspecto visual), 3 (estudio y análisis de 108 temas) y 4 (prompt de desarrollo) están hechas. Toca el desarrollo por partes.
 - El desarrollo se divide en partes. Al terminar cada parte, se prueba y **P.P. da el visto bueno antes de pasar a la siguiente**. No encadenes partes sin ese visto bueno.
 - Lo que sea suposición o invención tuya, márcalo como **[REVISAR]**.
+- **Siempre** ten en cuenta las reglas medidas en los proyectos de P.P. y la investigación de estilos, progresiones y acordes (`docs/estudio/`). Cada recurso nuevo se contrasta con ellas antes de usarlo (tabla «Recursos técnicos» en `reglas-midis-pp.md`).
 - Tecnología: VST3 con JUCE 8 (C++), interfaz nativa, motor como biblioteca aparte. Partes y detalle en `docs/prompt-desarrollo.md`.
 
 ## Reglas del generador

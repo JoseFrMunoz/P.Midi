@@ -115,3 +115,26 @@ Los tipos concretos más usados son m9 (16 %), quinta (13 %), m11 (12 %), tríad
 | Piano / emocional, Re menor | **mal** | **mal** | **mal** |
 
 Trap queda validado. Piano / emocional no funciona: es el estilo con menos proyectos (16) y sus voicings son los más graves (nota grave mediana MIDI 48,5) y anchos.
+
+## Recursos técnicos de la maqueta v3 frente a las reglas y la investigación
+
+P.P. (21 dic. 2026): «ten siempre en cuenta las reglas y la investigación que hiciste de los estilos y progresiones». Cada recurso de la maqueta v3 se contrasta aquí con tus proyectos (`reglas-midis-pp.md`), el análisis de los 108 temas y el estudio de estilos y acordes (`estudio-de-estilos.md`, `acordes-por-estilo.md`).
+
+| Recurso | Qué lo apoya | Estado |
+|---|---|---|
+| Transiciones entre grados, tipo de acorde por grado, voicings, recetas de capas | Medidos en tus 176 proyectos | Reglas tuyas |
+| Giro final distinto (compases 7–8) | Estudio, trap: «pregunta (compás 1–2) y respuesta casi igual (3–4), con el cambio al final», confirmado (PML, Adams) | Apoyado |
+| V7 de la menor armónica en el giro | Estudio, trap: «menor armónica y frigia como color (7.ª elevada)»; Metro: «V mayor de la menor armónica como color»; Southside: menor armónica (ffunk) | Apoyado como color, poco peso |
+| Cambio de color sobre el mismo acorde (m7 → m9 → m11) | Tus proyectos: m9 y m11 sobre la misma fundamental, seguidos (el 183, el 170); acordes-por-estilo: m9 y m11 como base en neo soul y rage | Apoyado |
+| Suspensión que resuelve (sus4 → menor, 9sus4 → m9) | Tus proyectos: el v suele ser sus4 (38 % en trap) y 7sus4/9sus4 aparecen en iv y ♭VII; acordes-por-estilo: 7sus4 gospel y V13sus en neo soul | Apoyado en parte: tú usas el sus, pero no está medido que lo resuelvas **[REVISAR]** |
+| Acorde de paso entre dos acordes a una 3.ª | Estudio, neo soul: «disminuido de paso»; Berklee: enlace de voces por grados | Apoyado en teoría; no medido en tus proyectos ni en el trap **[REVISAR]** |
+| Bajo por grados con inversiones | Estudio, R&B: «bajo descendente bajo voces fijas» (Hudson 2022); tus proyectos: 23 % de inversiones | Apoyado en parte **[REVISAR]** |
+| Nota pedal de tónica | Estudio, Southside: «armonía muy estática»; tus proyectos: parte de los cambios de medio compás son pedal con la voz de arriba moviéndose | Apoyado en parte **[REVISAR]** |
+| Anticipación (el acorde entra una corchea antes) | Estudio, neo soul («empujado») y soul («anticipación de la nota objetivo»); en tu ritmo de acordes de rage hay golpes en el «y» del 4 | Apoyado en parte **[REVISAR]** |
+| Líneas por frases A B A′ C con notas guía | Estudio, trap: forma pregunta–respuesta; jazz rap y soul: pregunta-respuesta; tus capas: 85 % notas del acorde | Apoyado |
+| Arpegios con patrones que cambian cada 2 compases | Tu petición (arpegios menos repetitivos); patrones no medidos | **[REVISAR]** |
+
+**Falta de la investigación en la maqueta v3** (para la siguiente iteración):
+
+- ♭II frigio: i–♭II en trap (Adams 2020) y en Southside (24 % de sus temas); i(add9)–♭II7 en Metro. La maqueta lo deja fuera porque solo acepta acordes dentro de la escala menor natural. Propuesta: añadirlo como giro o color con poco peso **[REVISAR]**.
+- La tabla de transiciones y ciclos de los 108 temas (i, i–iv, i–♭VI, i–♭VI–♭VII) como apoyo cuando un estilo tiene pocos proyectos tuyos (piano / emocional: 16).

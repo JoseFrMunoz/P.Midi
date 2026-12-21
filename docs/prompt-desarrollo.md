@@ -26,7 +26,7 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 > - Cada opción es **un MIDI** con varias capas juntas (acordes, capa de encima, adorno). Lo importante son unos **acordes buenos y complejos**. Ni bajo ni batería.
 > - Siempre 8 compases y **3 opciones**.
 > - La capa de encima parte de una figura corta (2–4 notas) sacada del acorde, que se repite y se desarrolla. Nada de notas encadenadas al azar.
-> - Las reglas salen de los proyectos de P.P. (`docs/analisis/midis_pp/`). La investigación solo rellena lo que esos datos no cubren.
+> - Las reglas salen de los proyectos de P.P. (`docs/analisis/midis_pp/`). **Ten siempre en cuenta también la investigación de estilos, progresiones y acordes** (`docs/estudio/`): rellena lo que esos datos no cubren y apoya cada recurso técnico (tabla «Recursos técnicos» en `reglas-midis-pp.md`).
 > - Nunca copiar progresiones, voicings ni figuras concretas de los proyectos de P.P. ni de los temas analizados. Las reglas son probabilidades, no fragmentos.
 > - Las reglas van en datos (JSON), no en el código.
 > - Marca como [REVISAR] todo lo que sea suposición tuya.
