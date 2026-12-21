@@ -4,11 +4,12 @@ Plugin para FL Studio que genera melodías MIDI desde cero. Lee primero:
 
 1. `README.md`: resumen del plugin.
 2. `docs/decisiones.md`: decisiones cerradas. No se cambian sin preguntar a P.P.
-3. `docs/estudio/estudio-de-estilos.md`: perfiles de reglas por estilo y productor (tempo, swing, escalas, armonía interna, melodía, densidad, rangos, velocity), reglas para P.Midi y reglas para no repetir.
-4. `docs/estudio/acordes-por-estilo.md`: tipos de acorde, voicings y ritmo de los acordes por estilo.
-5. `docs/analisis/README.md` y `docs/analisis/reglas/*.json`: probabilidades medidas en 108 temas (trap, Metro, Southside). El generador las lee como datos.
-6. `docs/prompt-desarrollo.md`: tecnología, cómo genera el motor y partes del desarrollo.
-7. `docs/diseno/README.md` y `docs/diseno/capturas/`: cómo se ve la interfaz.
+3. `docs/estudio/reglas-midis-pp.md`: reglas sacadas de los 176 proyectos MIDI de P.P. (la fuente principal).
+4. `docs/estudio/estudio-de-estilos.md`: perfiles de reglas por estilo y productor (tempo, swing, escalas, armonía interna, melodía, densidad, rangos, velocity), reglas para P.Midi y reglas para no repetir.
+5. `docs/estudio/acordes-por-estilo.md`: tipos de acorde, voicings y ritmo de los acordes por estilo.
+6. `docs/analisis/README.md` y `docs/analisis/reglas/*.json`: probabilidades medidas en 108 temas (trap, Metro, Southside). El generador las lee como datos.
+7. `docs/prompt-desarrollo.md`: tecnología, cómo genera el motor y partes del desarrollo.
+8. `docs/diseno/README.md` y `docs/diseno/capturas/`: cómo se ve la interfaz.
 
 ## Cómo trabajar
 
@@ -20,11 +21,12 @@ Plugin para FL Studio que genera melodías MIDI desde cero. Lee primero:
 
 ## Reglas del generador
 
-- Melodía con su capa de acordes, sin bajo ni batería. La complejidad de los acordes (tríada, quinta, add9, sus, 7.ª, 9.ª, 11.ª/13.ª) depende del estilo: `docs/estudio/acordes-por-estilo.md`. Las notas fuertes de la melodía caen en el acorde.
+- Cada opción son capas sobre una progresión de acordes (acordes, capa de encima, adorno), **un MIDI por capa**. Sin bajo ni batería.
+- Estilos: los de los proyectos de P.P. (trap, rage / synth, piano / emocional). Sin productores. Reglas: `docs/estudio/reglas-midis-pp.md`; la investigación solo rellena huecos.
 - Siempre 8 compases y 5 opciones por generación.
-- Cada melodía parte de un motivo corto (2–4 notas) que se desarrolla; nada de notas encadenadas al azar.
+- La capa de encima parte de una figura corta (2–4 notas) sacada del acorde, que se desarrolla; nada de notas encadenadas al azar.
 - Huella de cada melodía (estilo, tonalidad, progresión, ritmo, intervalos) para descartar repeticiones o casi repeticiones.
-- Productores: extraer reglas, estructura y recursos de su forma de componer. **Nunca copiar sus melodías ni patrones concretos.**
+- **Nunca copiar progresiones, voicings ni figuras concretas** de los proyectos de P.P. ni de los temas analizados: las reglas son probabilidades.
 
 ## Referencias
 
