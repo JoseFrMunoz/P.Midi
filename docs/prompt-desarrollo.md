@@ -99,14 +99,14 @@ pruebas/            Pruebas del motor y escuchas
   - ataques por semicorchea;
   - duraciones;
   - notas por compás.
-- **Recetas de capas:** qué combinaciones de capas aparecen en los proyectos (acordes en bloque, voces repartidas, línea de encima, ostinato, arpegio, adorno) y con qué frecuencia. **[REVISAR: hay que medirlo antes de la parte 1]**
+- **Recetas de capas:** qué combinaciones de capas aparecen en los proyectos (acordes en bloque, voces repartidas, línea de encima, ostinato, arpegio, adorno) y con qué frecuencia. Medidas en `perfiles_estilo.json` (campo `recetas`).
 - **Interpretación:** los MIDI de P.P. van cuantizados y con velocity fija. La variación de velocity y el swing los propone P.Midi a partir de la investigación **[REVISAR]**.
 
 **Escalas.** Se mantiene el filtro de escala. Con «Según estilo», la escala sale de la proporción mayor/menor del estilo **[REVISAR: el análisis no distingue todavía entre dórica, frigia o armónica]**.
 
 **Notación** (aprobada): por dentro, números MIDI (60 = Do central); en la interfaz, notación de FL (Do central = C5).
 
-## 4. Cómo genera el motor
+## 4. Cómo genera el motor (lógica v2, probada en la maqueta `analisis/prototipo/maqueta.py`)
 
 Entrada:
 
@@ -118,27 +118,45 @@ Entrada:
 - semilla
 - historial de huellas
 
-Salida: 3 opciones de 8 compases. Cada opción tiene varias capas (marcadas por dentro, para poder separarlas más adelante), se exporta en un solo MIDI y lleva una huella.
+Salida: 3 opciones de 8 compases. Cada opción es un MIDI con varias capas, cada capa en su canal para poder separarlas más adelante, y lleva una huella.
+
+Todas las probabilidades salen de `docs/analisis/midis_pp/perfiles_estilo.json` y `ritmo_acordes.json` (proyectos de P.P.).
 
 1. **Perfil.** El del estilo. Si el BPM cae fuera de su rango, prueba la mitad o el doble. Si sigue fuera, genera igual y avisa.
-2. **Progresión.** Sortea el número de acordes del ciclo, los grados y el ritmo armónico con los pesos del estilo. Reparte la progresión en los 8 compases. En el modo acordes no hay progresiones de un solo acorde salvo con nota pedal **[REVISAR]**.
-3. **Tipo de acorde y voicing.**
-   - Tipo por acorde o por opción, con los pesos del estilo.
-   - Voicing abierto y en el registro del estilo, con doblajes de octava y el mayor número posible de notas comunes con el acorde anterior.
-   - La voz de arriba se queda quieta o se mueve poco.
-   - Sin terceras en el grave.
-4. **Receta de capas.** Cada opción elige una combinación de capas de las que usa P.P. (por ejemplo: acordes en bloque + línea de encima + adorno; voces largas + arpegio; acordes rítmicos + ostinato).
-5. **Capa de encima.** Figura de 2–4 notas sacada del acorde: ritmo por las posiciones de ataque del estilo e intervalos por sus pesos. Se repite adaptada a cada acorde y cambia en los compases 4 y 8.
-6. **Adorno.** Pocas notas en los huecos y en los finales de frase.
-7. **Límites.**
-   - Rango de octavas del usuario: plegar a la octava, nunca cortar notas.
-   - Ninguna nota se solapa con su propia repetición dentro de una capa.
-8. **Interpretación.** Velocity con dinámica de frase y acentos, swing y humanización. Son propuesta de P.Midi.
-9. **Variedad (0–100 %).** Con 0, las 3 opciones comparten progresión y figura y cambian receta y ritmo. Con 100, cada una tiene progresión, tipo de acorde y figura propios.
-10. **Huella y parecido.**
-    - Huella: estilo, tonalidad, progresión, tipo de acorde, ritmo de las capas e intervalos de la capa de encima.
-    - Se descarta lo que repite el historial o se le parece más de un 80 %, y lo que se parece demasiado a otra de las 3 opciones según la variedad.
-11. **Compases bloqueados.** Se quedan como están. El resto se rehace siguiendo la progresión y la figura de los bloqueados.
+2. **Progresión (cadena de grados).**
+   - Número de acordes del ciclo: de 2 a 6, con los pesos del estilo; los de 2 acordes pesan la mitad para que salgan opciones complejas **[REVISAR]**.
+   - Primer grado: según la frecuencia de inicio en los proyectos de P.P.
+   - Cada grado siguiente: según las transiciones medidas («después de i viene iv o v…»), sin repetir el anterior.
+   - El ciclo tiene que poder volver al principio.
+   - Duración de cada acorde: 2, 4, 6 u 8 tiempos, con los pesos del estilo, cerrando un ciclo de 2, 4 u 8 compases que se repite hasta llenar 8.
+   - **No copiar:** si el ciclo (grados + tipos) coincide entero con uno de un proyecto de P.P., se descarta.
+3. **Tipo de acorde según el grado.** Se elige con el peso medido para ese grado en ese estilo: por ejemplo, en trap el iv suele ser m9 y el ♭VI mayor o maj7; en rage el v suele ser m11 o m9.
+   - Solo valen acordes con todas sus notas en la escala, que es lo que pasa en los proyectos de P.P.
+   - Los acordes simples (quinta, tríada, sus) pesan la mitad, para que las opciones sean complejas **[REVISAR]**.
+4. **Voicing.**
+   - Se colocan primero las notas que definen el acorde (fundamental, 3.ª, 7.ª, extensiones) y la 5.ª al final, si cabe.
+   - Notas distintas: de 3 a 6, con los pesos del estilo.
+   - Voicing abierto: una nota grave cerca del registro del estilo y, por encima, el resto, con un hueco de 5.ª, 6.ª u octava.
+   - Inversión en un 23 % de los acordes.
+   - Doblaje de octava con la probabilidad del estilo (50–79 %).
+   - Se prueban muchas colocaciones y gana la que tiene:
+     - la abertura más cercana a la del estilo (14–24 semitonos);
+     - más notas comunes con el acorde anterior;
+     - la voz de arriba más quieta;
+     - nada de terceras por debajo de MIDI 52.
+5. **Receta de capas.** Cada una de las 3 opciones elige una combinación distinta de las que usa P.P. Siempre lleva acordes (en bloque o voces largas) y algo más (línea encima, línea media u ostinato). Posibles capas:
+   - **Acordes en bloque:** golpes con la posición y la duración medidas en el estilo. En trap entra en el 1 y dura; en rage hay golpes cortos repartidos; en piano, golpes en los tiempos.
+   - **Voces largas:** el acorde sostenido entero.
+   - **Línea encima / línea media:** figura de 2–4 ataques con las posiciones del estilo, sobre notas del acorde (85 %) y alguna de paso de la escala (12 %). Se repite en cada compás adaptada al acorde. En los compases 4 y 8 cambia, baja y alarga la última nota.
+   - **Ostinato / arpegio:** notas del acorde u octavas en corcheas o semicorcheas por encima **[REVISAR: patrón no medido todavía]**.
+   - **Adorno:** 2–3 notas al final de los compases 4 y 8.
+6. **Límites.** Rango de octavas del usuario: plegar a la octava, nunca cortar notas. Ninguna nota se solapa con su propia repetición dentro de una capa.
+7. **Interpretación.** Velocity con acento en el 1 y una dinámica que crece a lo largo de cada frase de 4 compases, más una variación pequeña. Swing y humanización: los del perfil (P.P. cuantiza; por defecto, recto) **[REVISAR]**.
+8. **Variedad (0–100 %).** Con 0, las 3 opciones comparten progresión y cambian la receta. Con 100, cada una tiene progresión, tipos y receta propios.
+9. **Huella y parecido.**
+   - Huella: estilo, tonalidad, progresión con tipos, ritmo de las capas e intervalos de la línea.
+   - Se descarta lo que repite el historial o se le parece más de un 80 %, y lo que se parece demasiado a otra de las 3 opciones según la variedad.
+10. **Compases bloqueados.** Se quedan como están. El resto se rehace siguiendo la progresión de los bloqueados.
 
 **Misma semilla = mismo resultado**, para poder repetir pruebas.
 
@@ -148,9 +166,8 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
 ### Parte 1: motor y reglas (sin interfaz) — se rehace
 
-- Medir las recetas de capas en los proyectos de P.P. y añadirlas al análisis.
 - `compilar_reglas.py` y `reglas/pmidi_reglas.json` con los 3 estilos.
-- Motor con los pasos 1–10 del apartado 4. El bloqueo de compases queda para la parte 4.
+- Motor en C++ con los pasos 1–9 del apartado 4, siguiendo la maqueta validada por P.P. El bloqueo de compases queda para la parte 4.
 - `pmidi-cli` guarda un `.mid` por opción (3), con el tempo dentro, y un informe con las cifras frente al perfil del estilo. Las capas se marcan por dentro para poder separarlas más adelante.
 - Pruebas automáticas:
   - 8 compases y 3 opciones siempre
@@ -187,7 +204,7 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 ### Parte 4: funciones extra
 
 - Preescucha con un sintetizador interno de **piano sencillo** al tempo de FL, con play y pausa por opción y silencio por capa.
-- Bloqueo de compases (paso 11 del apartado 4).
+- Bloqueo de compases (paso 10 del apartado 4).
 - Historial en disco: sobrevive al cerrar FL, recupera opciones antiguas y se puede borrar.
 - Huella contra el historial completo.
 
