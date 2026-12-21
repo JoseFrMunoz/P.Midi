@@ -102,6 +102,6 @@ Los tipos concretos más usados son m9 (16 %), quinta (13 %), m11 (12 %), tríad
 
 ## Preguntas para P.P.
 
-1. **¿Una sola pista o una por capa?** Tú trabajas cada capa en su propio canal con su sonido. ¿Quieres que P.Midi exporte un MIDI por capa (acordes, arpegio, adorno) para arrastrar cada uno a un instrumento distinto, o todo en uno?
+1. **Respondida (21 dic. 2026): un MIDI por capa.** ~~¿Una sola pista o una por capa?~~ Tú trabajas cada capa en su propio canal con su sonido. ¿Quieres que P.Midi exporte un MIDI por capa (acordes, arpegio, adorno) para arrastrar cada uno a un instrumento distinto, o todo en uno?
 2. **¿Con qué estilos nos quedamos?** Tus MIDI son todos trap/rap: general, rage/synth y piano/emocional. Los otros estilos del filtro (drill, boom bap, jazz rap, R&B, neo soul, soul, blues) no salen en tus proyectos. ¿Los mantenemos con la investigación, o cambiamos la lista de estilos a lo que haces tú?
 3. **Los productores** (Metro y Southside): ¿siguen como filtro aparte con las reglas de los 108 temas?

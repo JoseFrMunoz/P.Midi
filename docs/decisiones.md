@@ -12,6 +12,7 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 ## Generación
 
 - **Concepto de melodía** (P.P., 2 dic. 2026): la «melodía» de P.Midi **son los acordes**. La progresión es la base (tríadas, quintas, 7.ª, 9.ª, 11.ª según el estilo; con ritmo, en bloque o arpegiada según el estilo) y sobre ella se trabaja: velocity, swing, arpegios por encima dentro de la escala y notas que complementan. La nota de arriba de los acordes no tiene que formar melodía. Ni bajo ni batería. Siguen 8 compases y 5 opciones. **En prueba con trap y neo soul hasta el visto bueno de P.P.**
+- **Un MIDI por capa** (P.P., 21 dic. 2026): cada opción se exporta en varios MIDI, uno por capa (acordes, arpegio o línea de encima, adorno…), para arrastrar cada uno a un instrumento distinto en FL, como en los proyectos de P.P.
 - **Longitud:** 8 compases siempre.
 - **Opciones:** 5 por generación, dinámicas y con progresiones complejas, nada repetitivas.
 - **Variedad (0–100 %):** controla cuánto se diferencian las 5 opciones entre sí, de menos a más variables.
