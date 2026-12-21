@@ -5,9 +5,9 @@ Plugin para FL Studio que genera melodías MIDI desde cero. Lee primero:
 1. `README.md`: resumen del plugin.
 2. `docs/decisiones.md`: decisiones cerradas. No se cambian sin preguntar a P.P.
 3. `docs/estudio/reglas-midis-pp.md`: reglas sacadas de los 176 proyectos MIDI de P.P. (la fuente principal).
-4. `docs/estudio/estudio-de-estilos.md`: perfiles de reglas por estilo y productor (tempo, swing, escalas, armonía interna, melodía, densidad, rangos, velocity), reglas para P.Midi y reglas para no repetir.
+4. `docs/estudio/estudio-de-estilos.md`: investigación de la versión 1 (8 estilos y productores, ya fuera del filtro) (tempo, swing, escalas, armonía interna, melodía, densidad, rangos, velocity), reglas para P.Midi y reglas para no repetir.
 5. `docs/estudio/acordes-por-estilo.md`: tipos de acorde, voicings y ritmo de los acordes por estilo.
-6. `docs/analisis/README.md` y `docs/analisis/reglas/*.json`: probabilidades medidas en 108 temas (trap, Metro, Southside). El generador las lee como datos.
+6. `docs/analisis/README.md` y `docs/analisis/reglas/*.json`: análisis de 108 temas (trap, Metro, Southside). Queda como referencia; solo rellena huecos.
 7. `docs/prompt-desarrollo.md`: tecnología, cómo genera el motor y partes del desarrollo.
 8. `docs/diseno/README.md` y `docs/diseno/capturas/`: cómo se ve la interfaz.
 
