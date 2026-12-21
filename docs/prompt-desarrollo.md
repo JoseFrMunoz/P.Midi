@@ -106,6 +106,20 @@ pruebas/            Pruebas del motor y escuchas
 
 **Notación** (aprobada): por dentro, números MIDI (60 = Do central); en la interfaz, notación de FL (Do central = C5).
 
+## 4 bis. Estructura 4 + 4 (manda sobre el apartado 4; maqueta v5, `analisis/prototipo/maqueta_v5.py`)
+
+Reanálisis de las referencias de P.P. (21 dic. 2026): el patrón de 8 compases es la copia con variaciones del de 4. Reglas completas en `docs/estudio/reglas-midis-pp.md`, apartado «Estructura 4 + 4».
+
+1. **Patrón A (4 compases):**
+   - forma (AAAA, AABB, ABAB, ABCC…) con los pesos del estilo;
+   - grados por las transiciones de P.P.;
+   - tipo de acorde: solo los que P.P. usa en ese grado y caben en la escala;
+   - 1 acorde por compás (a veces 2).
+2. **A′ (compases 5–8):** copia de A con una variación medida: igual (44 %), todo sobre otro grado (16 %), compás 8 con otro acorde u otro color (10 %), compases 7–8…
+3. **Ritmo de acordes:** un patrón de 1 compás del estilo que se repite y se copia en A′; el compás 8 puede añadir un golpe.
+4. **Mismo acorde, mismo voicing.**
+5. **Fuera de la generación:** los recursos técnicos del apartado 4 que no salen de las referencias (acordes de paso, suspensiones, bajo por grados, pedal, anticipaciones).
+
 ## 4. Cómo genera el motor (lógica v3, probada en la maqueta `analisis/prototipo/maqueta.py`)
 
 Entrada:

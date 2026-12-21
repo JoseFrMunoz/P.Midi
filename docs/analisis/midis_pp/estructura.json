@@ -1,0 +1,263 @@
+{
+ "trap": {
+  "canales_8_compases": 400,
+  "pct_copia_exacta": 46.5,
+  "compases_que_cambian_en_A_prima": {
+   "5": 55.6,
+   "6": 64.0,
+   "7": 67.3,
+   "8": 87.4
+  },
+  "cuantos_compases_cambian": {
+   "0": 46.5,
+   "1": 9.2,
+   "2": 16.2,
+   "3": 7.0,
+   "4": 21.0
+  },
+  "como_cambian": {
+   "transporte": 33.0,
+   "mismo ritmo, otras notas": 24.7,
+   "otro": 19.9,
+   "añade notas": 11.6,
+   "uno vacío": 4.3,
+   "mismas notas, otro ritmo": 2.9,
+   "quita notas": 2.2,
+   "cambio parcial": 1.4
+  },
+  "bucle_dentro_de_los_4": {
+   "4 compases": 80.2,
+   "2 compases": 12.5,
+   "1 compás": 7.2
+  },
+  "copia_exacta_por_papel": {
+   "melodía": 41.1,
+   "acordes": 57.1,
+   "acordes parciales": 43.6,
+   "adorno": 72.2,
+   "arpegio": 57.1
+  },
+  "armonia_proyectos": 93,
+  "armonia_A_prima_igual": 45.2,
+  "armonia_compases_que_cambian": {
+   "5": 32.3,
+   "6": 35.5,
+   "7": 35.5,
+   "8": 43.0
+  },
+  "armonia_como_cambia": {
+   "otro acorde": 63.2,
+   "otro color (misma fundamental)": 36.8
+  },
+  "armonia_compas_8_frente_al_4": {
+   "igual": 57.0,
+   "otro acorde": 29.0,
+   "otro color": 14.0
+  },
+  "acordes_distintos_en_los_4": {
+   "1": 36.6,
+   "2": 46.2,
+   "3": 14.0,
+   "4": 3.2
+  },
+  "acordes_por_compas": {
+   "1": 72.0,
+   "2": 28.0
+  }
+ },
+ "todos": {
+  "canales_8_compases": 807,
+  "pct_copia_exacta": 44.1,
+  "compases_que_cambian_en_A_prima": {
+   "5": 56.5,
+   "6": 65.6,
+   "7": 69.4,
+   "8": 87.8
+  },
+  "cuantos_compases_cambian": {
+   "0": 44.1,
+   "1": 8.6,
+   "2": 16.6,
+   "3": 8.6,
+   "4": 22.2
+  },
+  "como_cambian": {
+   "transporte": 31.0,
+   "mismo ritmo, otras notas": 24.0,
+   "otro": 22.1,
+   "añade notas": 11.3,
+   "uno vacío": 5.1,
+   "cambio parcial": 2.5,
+   "mismas notas, otro ritmo": 2.1,
+   "quita notas": 1.8
+  },
+  "bucle_dentro_de_los_4": {
+   "4 compases": 78.8,
+   "2 compases": 13.6,
+   "1 compás": 7.6
+  },
+  "copia_exacta_por_papel": {
+   "melodía": 40.3,
+   "acordes": 56.3,
+   "acordes parciales": 33.6,
+   "adorno": 63.3,
+   "arpegio": 55.0
+  },
+  "armonia_proyectos": 153,
+  "armonia_A_prima_igual": 44.4,
+  "armonia_compases_que_cambian": {
+   "5": 31.4,
+   "6": 35.9,
+   "7": 35.9,
+   "8": 43.1
+  },
+  "armonia_como_cambia": {
+   "otro acorde": 69.2,
+   "otro color (misma fundamental)": 30.8
+  },
+  "armonia_compas_8_frente_al_4": {
+   "igual": 56.9,
+   "otro acorde": 28.8,
+   "otro color": 14.4
+  },
+  "acordes_distintos_en_los_4": {
+   "1": 36.6,
+   "2": 46.4,
+   "3": 14.4,
+   "4": 2.6
+  },
+  "acordes_por_compas": {
+   "1": 73.4,
+   "2": 26.6
+  }
+ },
+ "rage_synth": {
+  "canales_8_compases": 311,
+  "pct_copia_exacta": 42.1,
+  "compases_que_cambian_en_A_prima": {
+   "5": 57.2,
+   "6": 64.4,
+   "7": 71.7,
+   "8": 85.6
+  },
+  "cuantos_compases_cambian": {
+   "0": 42.1,
+   "1": 8.7,
+   "2": 17.0,
+   "3": 10.0,
+   "4": 22.2
+  },
+  "como_cambian": {
+   "transporte": 31.7,
+   "mismo ritmo, otras notas": 24.3,
+   "otro": 21.3,
+   "añade notas": 10.6,
+   "uno vacío": 6.0,
+   "cambio parcial": 2.8,
+   "mismas notas, otro ritmo": 1.8,
+   "quita notas": 1.6
+  },
+  "bucle_dentro_de_los_4": {
+   "4 compases": 72.3,
+   "2 compases": 18.6,
+   "1 compás": 9.0
+  },
+  "copia_exacta_por_papel": {
+   "melodía": 37.7,
+   "acordes": 53.9,
+   "acordes parciales": 28.6,
+   "arpegio": 58.3,
+   "adorno": 50.0
+  },
+  "armonia_proyectos": 44,
+  "armonia_A_prima_igual": 45.5,
+  "armonia_compases_que_cambian": {
+   "5": 27.3,
+   "6": 36.4,
+   "7": 36.4,
+   "8": 38.6
+  },
+  "armonia_como_cambia": {
+   "otro acorde": 77.0,
+   "otro color (misma fundamental)": 23.0
+  },
+  "armonia_compas_8_frente_al_4": {
+   "igual": 61.4,
+   "otro acorde": 27.3,
+   "otro color": 11.4
+  },
+  "acordes_distintos_en_los_4": {
+   "1": 43.2,
+   "2": 40.9,
+   "3": 13.6,
+   "4": 2.3
+  },
+  "acordes_por_compas": {
+   "1": 74.4,
+   "2": 25.6
+  }
+ },
+ "piano_emocional": {
+  "canales_8_compases": 96,
+  "pct_copia_exacta": 40.6,
+  "compases_que_cambian_en_A_prima": {
+   "5": 57.9,
+   "6": 75.4,
+   "7": 70.2,
+   "8": 96.5
+  },
+  "cuantos_compases_cambian": {
+   "0": 40.6,
+   "1": 5.2,
+   "2": 16.7,
+   "3": 10.4,
+   "4": 27.1
+  },
+  "como_cambian": {
+   "otro": 32.2,
+   "transporte": 22.2,
+   "mismo ritmo, otras notas": 20.5,
+   "añade notas": 12.9,
+   "cambio parcial": 5.8,
+   "uno vacío": 5.3,
+   "quita notas": 1.2
+  },
+  "bucle_dentro_de_los_4": {
+   "4 compases": 93.8,
+   "1 compás": 4.2,
+   "2 compases": 2.1
+  },
+  "copia_exacta_por_papel": {
+   "melodía": 45.6,
+   "acordes parciales": 16.7,
+   "acordes": 64.3,
+   "arpegio": 0.0
+  },
+  "armonia_proyectos": 16,
+  "armonia_A_prima_igual": 37.5,
+  "armonia_compases_que_cambian": {
+   "5": 37.5,
+   "6": 37.5,
+   "7": 37.5,
+   "8": 56.2
+  },
+  "armonia_como_cambia": {
+   "otro acorde": 81.5,
+   "otro color (misma fundamental)": 18.5
+  },
+  "armonia_compas_8_frente_al_4": {
+   "igual": 43.8,
+   "otro acorde": 31.2,
+   "otro color": 25.0
+  },
+  "acordes_distintos_en_los_4": {
+   "1": 18.8,
+   "2": 62.5,
+   "3": 18.8
+  },
+  "acordes_por_compas": {
+   "1": 78.1,
+   "2": 21.9
+  }
+ }
+}

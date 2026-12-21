@@ -158,3 +158,47 @@ Lectura:
 - Tras la escucha de la v3, P.P. marca en el trap «demasiado movimiento» y «acordes que no pegan», y pide «hacerlo más sencillo, solo acordes».
 - La v4 genera solo la capa de acordes. El trap vuelve a acordes largos y de la menor natural (sin ii°, V7 ni acordes de paso), rage queda a medio camino y el piano mantiene los recursos de la v3.
 - Comprobado: 0 notas fuera de la escala en los tres casos.
+
+## Estructura 4 + 4 (reanálisis, 21 dic. 2026)
+
+P.P.: «por lo general se dividen en dos patrones, de 4 y de 8, y el patrón de 8 es una copia con variaciones del de 4». Comprobado en las referencias: casi todos los patrones exportados duran 8 compases, y dentro de ellos los compases 5–8 (A′) son la copia de los compases 1–4 (A) con variaciones. Datos: `docs/analisis/midis_pp/estructura.json` y `estructura_detalle.json`. Código: `analisis/midis_pp/estructura.py` y `estructura_detalle.py`.
+
+### El patrón de 4 compases (A)
+
+| Rasgo | Todos | Trap | Rage / synth | Piano / emocional |
+|---|---|---|---|---|
+| Forma (un acorde por letra) | AAAA 37 % · AABB 20 % · ABAB 16 % · ABCC 5 % · ABAA, ABAC, AAAB 3 % | AAAA 37 · AABB 18 · ABAB 17 | AAAA 43 · AABB 23 · ABAB 14 · ABCC 7 | AABB 25 · AAAA 19 · ABCC, AAAB, ABAB 13 |
+| Acordes distintos en los 4 compases | 1: 37 % · 2: 46 % · 3: 14 % · 4: 3 % | igual | 1: 43 % · 2: 41 % | 2: 63 % |
+| Acordes por compás | 1 acorde: 73 % · 2 acordes: 27 % | 72 / 28 | 74 / 26 | 78 / 22 |
+| ¿Se repite algo dentro de los 4? (por canal) | no: 79 % · bucle de 2 compases: 14 % · de 1: 8 % | | | |
+
+**Cruce:** esto corrige las maquetas v3 y v4, que metían de 6 a 13 cambios de acorde en 8 compases. En tus referencias, el patrón de 4 tiene **1 o 2 acordes** casi siempre.
+
+### A′: la copia con variaciones (compases 5–8)
+
+| Rasgo | Dato (todos) |
+|---|---|
+| Armonía de A′ igual que A | 44 % |
+| A′ entero sobre otro grado | 16 % (sobre todo I → V e IV → I) |
+| Solo cambia el compás 8 | 10 % (otro acorde 5 %, otro color 5 %) |
+| Compases 7–8, color en toda la mitad, otros | 3 % cada uno o menos |
+| Compás 8 frente al 4 | igual 57 % · otro acorde 29 % · otro color 14 % |
+| Compás 8, cuando cambia de acorde | I → V 12 % · IV → I 9 % · I → IV 8 % · V → I 5 % |
+| Canal a canal: copia exacta | 44 % (acordes en bloque 56 %, adornos 63 %) |
+| Canal a canal: compás que más cambia | el 8 (88 % de los canales que varían) |
+| Cómo cambian las notas | transporte 31 % (−5 semitonos: 47 % de los transportes) · mismo ritmo con otras notas 24 % · añade notas 11 % · uno vacío 5 % |
+
+### Reglas para P.Midi (maqueta v5)
+
+1. **Patrón A de 4 compases:**
+   - forma sorteada con los pesos del estilo; AAAA pesa la mitad para que las opciones no sean estáticas **[REVISAR]**;
+   - grados por las transiciones de P.P.;
+   - en cada grado, solo los tipos de acorde que P.P. usa en él y que caben en la escala;
+   - un acorde por compás o, a veces, dos (la segunda mitad adelanta el acorde siguiente).
+2. **A′ (compases 5–8):** copia de A con la variación sorteada con tus pesos: igual, todo sobre otro grado (cada acorde se convierte una vez), compás 8 con otro acorde u otro color, o compases 7–8. Si A es AAAA, A′ tiene que moverse **[REVISAR]**.
+3. **Ritmo de acordes:**
+   - un patrón de 1 compás con las posiciones y duraciones del estilo, que se repite y se copia en A′;
+   - el compás 8 a veces añade un golpe **[REVISAR]**;
+   - opción 1 con acordes sostenidos.
+4. **Voicing:** el mismo acorde repite su voicing.
+5. **Recursos de la v3** (acordes de paso, suspensiones, bajo por grados, pedal, anticipaciones): fuera, porque no salen de tus referencias.
