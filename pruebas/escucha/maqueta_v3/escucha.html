@@ -91,7 +91,7 @@ textarea { width: 100%; min-height: 110px; background: var(--barra); color: var(
   <header>
     <div class="logo" aria-hidden="true">P</div>
     <h1>P.Midi · maqueta v3</h1>
-    <p>Versión 3, tras tu escucha: progresiones más técnicas (acordes de paso, suspensiones que resuelven, cambios de color, giro final, bajo por grados, pedal, anticipaciones) y líneas y arpegios que se desarrollan en frases de 4 compases en lugar de repetirse. Marca «Bien» o «Mal» y copia tus valoraciones al final.</p>
+    <p>Versión 3, tras tu escucha: progresiones más técnicas (acordes de paso, suspensiones que resuelven, cambios de color, giro final, bajo por grados, pedal, anticipaciones) y líneas y arpegios que se desarrollan en frases de 4 compases en lugar de repetirse. Suena con tu one-shot «Key Piano 06». Marca «Bien» o «Mal» y copia tus valoraciones al final.</p>
   </header>
 
   <nav class="grupos" id="grupos" aria-label="Casos"></nav>
@@ -142,11 +142,19 @@ const almacen = {
 let votos = almacen.leer("pmidi-votos-maqueta3", {});
 const tempos = {};
 
-// ---------------------------------------------------------------- piano sencillo (Web Audio)
+// ---------------------------------------------------------------- sonido: one-shot de P.P. (Key Piano 06, en Do)
+// La muestra se transporta a cada nota cambiando la velocidad de reproducción. Si no carga, suena el piano sintético.
+const RAIZ_MUESTRA = 48;  // Do4 en notación de FL (130,9 Hz medidos)
+const bytesMuestra = fetch("piano.wav").then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+let muestra = null, decodificando = null;
 let ctx = null, salida = null;
 function audio() {
   if (ctx) return ctx;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
+  decodificando = bytesMuestra
+    .then(b => (b ? new Promise((ok, mal) => ctx.decodeAudioData(b, ok, mal)) : null))
+    .then(x => { muestra = x; })
+    .catch(() => { muestra = null; });
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -14; comp.ratio.value = 3;
   salida = ctx.createGain(); salida.gain.value = 0.9;
@@ -154,12 +162,24 @@ function audio() {
   const len = Math.floor(ctx.sampleRate * 1.6), imp = ctx.createBuffer(2, len, ctx.sampleRate);
   for (let c = 0; c < 2; c++) { const d = imp.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
   const rev = ctx.createConvolver(); rev.buffer = imp;
-  const humedo = ctx.createGain(); humedo.gain.value = 0.16;
+  const humedo = ctx.createGain(); humedo.gain.value = 0.08;  // la muestra ya trae su sala
   salida.connect(comp); salida.connect(rev); rev.connect(humedo); humedo.connect(comp);
   comp.connect(ctx.destination);
   return ctx;
 }
 function nota(bus, t, dur, midi, vel) {
+  if (muestra) {
+    const src = ctx.createBufferSource();
+    src.buffer = muestra;
+    src.playbackRate.value = Math.pow(2, (midi - RAIZ_MUESTRA) / 12);
+    const g = ctx.createGain();
+    const fin = t + Math.max(dur, 0.08);
+    g.gain.setValueAtTime(Math.pow(vel / 127, 1.4) * 0.5, t);
+    g.gain.setTargetAtTime(0, fin, 0.12);  // se suelta al acabar la nota, como al levantar la tecla
+    src.connect(g); g.connect(bus);
+    src.start(t); src.stop(fin + 0.9);
+    return;
+  }
   const f = 440 * Math.pow(2, (midi - 69) / 12);
   const amp = Math.pow(vel / 127, 1.6) * 0.32;
   const tau = 0.9 * Math.pow(261.6 / f, 0.35);  // las agudas se apagan antes
@@ -225,7 +245,7 @@ function tocar(c, o) {
       if (repetir) vuelta(t0 + actual.dur); else parar();
     }, Math.max(0, (t0 + actual.dur - ctx.currentTime - 0.25) * 1000));
   };
-  vuelta(ctx.currentTime + 0.06);
+  (decodificando || Promise.resolve()).then(() => vuelta(ctx.currentTime + 0.08));
   document.querySelector(`.opcion[data-op="${o}"]`).classList.add("sonando");
   actualizarBotones();
   requestAnimationFrame(dibujarCabezal);
