@@ -19,7 +19,7 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 >
 > **Antes de escribir nada, lee en este orden:** `CLAUDE.md`, `README.md`, `docs/decisiones.md`, `docs/prompt-desarrollo.md` (este archivo, entero), `docs/estudio/reglas-midis-pp.md`, `docs/estudio/acordes-por-estilo.md` y `docs/diseno/README.md` con sus capturas.
 >
-> **Parte que toca:** Parte 1. Haz solo esa parte. Al terminarla, prueba, resume qué hiciste, qué falta y qué es [REVISAR], y para. No empieces la siguiente sin el visto bueno de P.P.
+> **Parte que toca:** Parte 4 (las partes 1 a 3 están hechas: `docs/desarrollo/partes-1-a-3.md`). Haz solo esa parte. Al terminarla, prueba, resume qué hiciste, qué falta y qué es [REVISAR], y para. No empieces la siguiente sin el visto bueno de P.P.
 >
 > **Reglas que no se saltan:**
 > - Las decisiones de `docs/decisiones.md` no se cambian sin preguntar.
@@ -55,9 +55,10 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 ```
 src/motor/          Motor generador (C++ puro, sin JUCE)
 src/cli/            pmidi-cli: genera las 3 opciones y guarda un .mid por opción
-src/plugin/         Plugin JUCE (procesador, editor, preescucha, arrastre)
+src/plugin/         Plugin JUCE (procesador, editor y aspecto; preescucha en la parte 4)
+recursos/fuentes/   Fuentes incrustadas (Inter, Space Grotesk, JetBrains Mono; OFL)
 reglas/             pmidi_reglas.json: el archivo que lee el motor
-herramientas/       compilar_reglas.py: crea reglas/pmidi_reglas.json
+herramientas/       compilar_reglas.py (reglas), generar_escucha.sh, captura/ (ventana en PNG sin FL)
 analisis/midis_pp/  Análisis de los proyectos de P.P. (de aquí salen las reglas)
 pruebas/            Pruebas del motor y escuchas
 .github/workflows/  Compilación en Windows
@@ -119,6 +120,17 @@ Reanálisis de las referencias de P.P. (21 dic. 2026): el patrón de 8 compases 
 3. **Ritmo de acordes:** un patrón de 1 compás del estilo que se repite y se copia en A′; el compás 8 puede añadir un golpe.
 4. **Mismo acorde, mismo voicing.**
 5. **Fuera de la generación:** los recursos técnicos del apartado 4 que no salen de las referencias (acordes de paso, suspensiones, bajo por grados, pedal, anticipaciones).
+
+**Maqueta v6 (manda sobre los puntos 2–4; es la que sigue el motor):**
+
+- AAAA pesa poco y las formas con 3 o 4 acordes pesan más.
+- Hay más compases partidos.
+- A′ nunca es copia exacta.
+- Ritmo: base en los compases impares, una variante en los pares y un remate en el 8. La opción 1 lleva un ritmo amplio.
+- En A′, un acorde puede cambiar de inversión.
+- Ningún acorde pasa de 8 tiempos.
+
+Los ajustes están en `reglas/pmidi_reglas.json` (`ajustes`).
 
 ## 4. Cómo genera el motor (lógica v3, probada en la maqueta `analisis/prototipo/maqueta.py`)
 
@@ -197,7 +209,7 @@ Todas las probabilidades salen de `docs/analisis/midis_pp/perfiles_estilo.json` 
 
 Cada parte termina con pruebas y el visto bueno de P.P.
 
-### Parte 1: motor y reglas (sin interfaz) — se rehace
+### Parte 1: motor y reglas (sin interfaz) — hecha (21 dic. 2026)
 
 - `compilar_reglas.py` y `reglas/pmidi_reglas.json` con los 3 estilos.
 - Motor en C++ con los pasos 1–9 del apartado 4, siguiendo la maqueta validada por P.P. El bloqueo de compases queda para la parte 4.
@@ -212,7 +224,7 @@ Cada parte termina con pruebas y el visto bueno de P.P.
   - sin huellas repetidas en 1000 generaciones
 - **Para P.P.:** primero **un caso por estilo** en la página de escucha (con las capas por separado y juntas). Si da el visto bueno, el juego completo.
 
-### Parte 2: plugin mínimo en FL
+### Parte 2: plugin mínimo en FL — hecha (21 dic. 2026), falta probarla en FL
 
 - Plugin VST3 que se carga en FL como generador.
 - Lee el tempo del proyecto y lo muestra.
@@ -221,7 +233,7 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 - GitHub Actions compila el `.vst3` para Windows. P.P. lo instala y lo prueba.
 - **[REVISAR]** Comprobar en FL que el arrastre desde la ventana del plugin funciona en el Piano Roll y en la Playlist.
 
-### Parte 3: interfaz completa
+### Parte 3: interfaz completa — hecha (21 dic. 2026), falta probarla en FL
 
 - La ventana del boceto v2 (820 × 500, redimensionable), con sus filtros, el desplegable «Ajustes» y la ventana de configuración.
 - **[REVISAR] Cambios en el boceto:**

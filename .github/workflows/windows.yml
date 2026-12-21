@@ -21,7 +21,7 @@ jobs:
           key: deps-${{ runner.os }}-${{ hashFiles('CMakeLists.txt') }}
 
       - name: Configurar
-        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DPMIDI_PRUEBAS=ON -DPMIDI_PLUGIN=ON
+        run: cmake -S . -B build -A x64 -DPMIDI_PRUEBAS=ON -DPMIDI_PLUGIN=ON
 
       - name: Compilar
         run: cmake --build build --config Release --parallel --target PMidi_VST3 PMidi_Standalone pmidi-cli pmidi_pruebas

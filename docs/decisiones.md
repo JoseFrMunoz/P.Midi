@@ -77,6 +77,24 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - [x] Lista de temas de referencia (109 temas de Drive) y análisis de 108.
 - [x] Decidir la tecnología del plugin.
 - [x] Prompt para Claude Code (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
-- [ ] Desarrollo por partes. La parte 1 se rehace con el planteamiento v2 (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
-- [x] **3 opciones por generación** (aclarado el 21 dic. 2026). Pendiente cambiarlo en el boceto de interfaz (parte 3).
+- [x] Desarrollo por partes 1 a 3 (21 dic. 2026). Pendiente: probarlas en FL en Windows (`docs/desarrollo/partes-1-a-3.md`) y las partes 4 y 5.
+- [x] **3 opciones por generación** (aclarado el 21 dic. 2026). Ya en la interfaz (parte 3).
 - [ ] **Futuras versiones:** selector de escala y de modo (menor o mayor) en el plugin (P.P., 21 dic. 2026). La maqueta v2 solo genera en menor.
+
+## Desarrollo de las partes 1 a 3 (21 dic. 2026, noche)
+
+- P.P.: «continúa hasta la fase 3, incluida. Toma las decisiones que hagan falta sabiendo que busco siempre el mejor resultado». Las partes 1, 2 y 3 se hicieron seguidas, sin visto bueno entre ellas. Lo decidido por Claude va marcado [REVISAR] y está en `docs/desarrollo/partes-1-a-3.md`.
+- El motor sigue la maqueta v6 (8 de 9 bien), con dos reglas más:
+  - ningún acorde pasa de 8 tiempos y una mitad con 2 acordes los reparte por igual;
+  - los compases 5–8 nunca repiten los 1–4.
+- Escucha con onda de sierra en lugar del one-shot de piano (P.P., 21 dic. 2026).
+- Interfaz:
+  - sin productor;
+  - 3 estilos y 3 opciones;
+  - escala fija en menor natural hasta que llegue el selector;
+  - sin play, candados ni historial hasta la parte 4. [REVISAR]
+- Ajustes por defecto [REVISAR]:
+  - rango C4–C7;
+  - swing y humanización a 0 %, porque los proyectos de P.P. van cuantizados;
+  - variedad 50, que es la maqueta v6.
+- El archivo del plugin es `PMidi.vst3`, porque el punto rompe la herramienta de JUCE. En FL se llama «P.Midi».
