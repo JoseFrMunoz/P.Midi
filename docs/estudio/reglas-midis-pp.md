@@ -202,3 +202,16 @@ P.P.: «por lo general se dividen en dos patrones, de 4 y de 8, y el patrón de 
    - opción 1 con acordes sostenidos.
 4. **Voicing:** el mismo acorde repite su voicing.
 5. **Recursos de la v3** (acordes de paso, suspensiones, bajo por grados, pedal, anticipaciones): fuera, porque no salen de tus referencias.
+
+## Maqueta v6: más variedad (21 dic. 2026)
+
+P.P. sobre la v5: «demasiado monótonos y repetitivos», «más variedad». La v6 (`analisis/prototipo/maqueta_v6.py`) parte de la v5 y reparte los pesos medidos hacia el lado más variado de lo que P.P. ya usa:
+
+- **Forma del patrón de 4:** AAAA pesa ×0,12; las formas con 3 o 4 acordes distintos pesan ×2. [REVISAR]
+- **Compases partidos:** el peso de «2 acordes por compás» se multiplica por 1,9. [REVISAR]
+- **A′:** la copia idéntica pesa ×0,25; «compás 8 otro acorde» ×3 y «compases 7–8» ×3,5. Si sale igual, el compás 8 cambia de color: A′ nunca es una copia exacta. [REVISAR]
+- **Ritmo:** patrón base en los compases 1, 3, 5 y 7, una variante (mueve, añade o quita un golpe) en los 2, 4 y 6, y un remate con corcheas o semicorcheas en el compás 8. [REVISAR]
+- **Opción 1:** ya no va sostenida; lleva pocos golpes largos (tiempo 1 y un empuje). [REVISAR]
+- **Voicings:** en A′ el mismo acorde puede cambiar de inversión (40 %). [REVISAR]
+
+Escucha: `pruebas/escucha/maqueta_v6/` (trap en La, 140, semilla 41; rage en Mi, 140, 42; piano en Re, 130, 43). 0 notas fuera de la escala.
