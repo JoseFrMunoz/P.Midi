@@ -1,0 +1,107 @@
+# Reglas sacadas de los MIDI de P.P.
+
+21 dic. 2026 · Análisis de los proyectos propios de P.P. Pendiente de su visto bueno: **todavía no se ha cambiado el motor.**
+
+## Qué se ha analizado
+
+- **176 proyectos** de FL Studio de la carpeta `TRAP_RAP_BEATS`, exportados con P.MidiExtractor: 1053 MIDI, uno por canal, sin batería. Están en `referencias/midis/`.
+- Casi todos los patrones son de **8 compases** (870 de 1053).
+- Tus proyectos se construyen **por capas**: varios canales, cada uno con una voz del acorde, un acorde entero, una línea por encima, un ostinato o un adorno. Por eso no se analiza canal por canal, sino **todo el proyecto junto** (menos el bajo, que solo sirve para saber la fundamental).
+- Código: `analisis/midis_pp/` (`inventario.py`, `analisis.py`, `agregado.py`). Datos: `docs/analisis/midis_pp/`.
+- Tonalidad: manda la que pusiste tú en el nombre. Las 128 que detectó el extractor se han comprobado contra el perfil de Krumhansl y ninguna hacía falta corregirla.
+
+Por nombre, los proyectos son: 114 de trap/rap general, 46 de rage o synth (Ken Carson, nine vicious, alien, bouncy…) y 16 de piano o emocionales. No hay drill, R&B, neo soul, soul ni blues.
+
+## Lo que se repite (reglas)
+
+Cada cifra es sobre los 176 proyectos. Los acordes se miden por tiempo que suenan.
+
+### Tonalidad y tempo
+
+| | Tus MIDI | 108 temas analizados |
+|---|---|---|
+| Menor | 81 % (143 de 176) | 85 % |
+| Tempo | mediana 140; la mitad entre 130 y 140 (80–164) | mediana 146 |
+| Tónicas más usadas | La (44), Mi (34), Fa# (20), Re (18) | — |
+
+### Tipos de acorde
+
+| Familia | Todos | Menor | Mayor | Rage / synth | Piano / emocional |
+|---|---|---|---|---|---|
+| 9.ª (m9, maj9, 9sus4) | **21 %** | 21 % | 21 % | 25 % | 24 % |
+| 7.ª (m7, maj7, 7sus4, m7♭5) | **17 %** | 16 % | 20 % | 17 % | 28 % |
+| Tríada | 14 % | 16 % | 6 % | 8 % | 12 % |
+| 11.ª (m11) | **13 %** | 14 % | 12 % | 21 % | 13 % |
+| Quinta (sin 3.ª) | 13 % | 12 % | 18 % | 10 % | 8 % |
+| sus2 / sus4 | 10 % | 11 % | 10 % | 8 % | 6 % |
+| add9 | 4 % | 4 % | 5 % | 3 % | 3 % |
+| 6.ª | 4 % | 3 % | 5 % | 4 % | 4 % |
+| 13.ª | 2 % | 2 % | 2 % | 2 % | 2 % |
+
+Los tipos concretos más usados son m9 (16 %), quinta (13 %), m11 (12 %), tríada menor (10 %) y m7 (8 %).
+
+**Cruce:** esto **contradice la investigación**. Las fuentes de trap hablaban de tríadas menores como base, y por eso propuse un 40 % de tríadas para trap. En tus proyectos, **más de la mitad del tiempo suenan acordes de 7.ª, 9.ª u 11.ª**. En rage/synth, la 9.ª y la 11.ª juntas son casi la mitad. Para tu estilo mandan tus datos.
+
+### Progresiones
+
+| | Menor | Mayor |
+|---|---|---|
+| Grados (por tiempo) | i 47 % · iv 16 % · v 15 % · ♭VI 8 % · ♭III 7 % · ii 3 % · ♭VII 3 % | V 25 % · I 22 % · ii 21 % · IV 13 % · vi 9 % |
+| Ciclos más comunes | i (15) · iv–i (12) · i–v (10) · i–iv (8) · i–♭VI (7) | IV–V · V–I · V–ii–V–I–ii |
+| Acordes distintos en 8 compases | mediana 4 (3–6) | mediana 4 (3–5) |
+| Acordes por ciclo | 2 acordes en 47 de 143 proyectos; 1 en 18; 3–4 en 29; 5 o más en 49 | 2 en 9 de 33; 4–5 en 13 |
+
+- El ciclo de **2 acordes** es lo más típico, pero **en más de un tercio de los proyectos el ciclo tiene 5 o más acordes**: hay movimiento.
+- **Ritmo armónico:** el acorde cambia cada medio compás (49 % de los tramos), cada compás (23 %) o cada 2 compases (11 %).
+  - Salvedad: parte de los cambios de medio compás son una nota pedal fija con la voz de arriba moviéndose, o líneas de dos notas, más que acordes nuevos de verdad.
+- **Cruce:** coincide con los 108 temas (i, iv y ♭VI como base), pero **tú usas más la v menor** (i–v en 10 proyectos) y más acordes por ciclo que la media de esos temas.
+
+### Voicings (lo que suena a la vez en las capas armónicas)
+
+| Rasgo | Dato |
+|---|---|
+| Notas distintas por acorde | 3–5 lo normal (4: 25 % · 3: 22 % · 5: 22 %); 2 notas un 18 % |
+| Doblaje a la octava | **62 % de los acordes** repiten alguna nota en otra octava, normalmente entre capas |
+| Abertura (grave a agudo) | mediana 17 semitonos (12–26): **voicings abiertos**, más de una octava |
+| Registro | nota grave mediana MIDI 57 (La4 en FL), aguda mediana MIDI 74 (Re6 en FL) |
+| Notas comunes con el acorde anterior | mediana 75 %: **se mantiene casi todo el acorde** y se mueven una o dos voces |
+| Voz de arriba | se queda quieta en el 34 % de los cambios; se mueve 2 semitonos de mediana |
+| Inversiones | 23 % de los acordes |
+
+**Cruce:** encaja con la investigación sobre enlace de voces (notas comunes y poco movimiento). Pero tus voicings son **más abiertos y con más doblajes** de lo que hacía el motor, que usaba voicings cerrados en una octava.
+
+### Capas por encima del acorde (líneas, arpegios, adornos)
+
+| Rasgo | Dato |
+|---|---|
+| Canales por proyecto | mediana 5 (4–8), de ellos 3 armónicos |
+| Notas que son del acorde | **mediana 85 %**; de la escala, 12 %; fuera de la escala, 0 % |
+| Notas por compás | mediana 4 (2–6) |
+| Intervalos | 3.ª 29 % · paso 23 % · 4.ª/5.ª 21 % · octava 11 % · repetir 8 % |
+| Dónde atacan | en el tiempo 56 % (1.º 17 %, 2.º 12 %, 3.º 13 %, 4.º 14 %); en el «y» 24 %; en semicorcheas 20 % |
+| Duraciones | semicorchea 28 % · corchea 32 % · negra 24 % · más largas 16 % |
+
+**Cruce:** confirma el concepto que me explicaste. Las capas de encima son sobre todo **notas del acorde** (arpegios y saltos de 3.ª, 4.ª, 5.ª y octava), con algo de escala de paso y **nunca notas fuera de la escala**. Frente a los 108 temas repiten menos la misma nota (8 % frente a 17 %) y saltan más a la octava.
+
+### Interpretación
+
+| Rasgo | Dato | Qué implica |
+|---|---|---|
+| Cuantizado | mediana 99 % de las notas en la rejilla de semicorcheas | Tu MIDI va recto; el swing y la humanización los pone P.Midi o el sonido. |
+| Velocity | desviación mediana 0 dentro de cada canal | **No varías la velocity** (va fija). Como pediste, variarla es trabajo de P.Midi: no hay referencia tuya, así que la propuesta sale de la investigación **[REVISAR]**. |
+
+## Qué cambiaría en el planteamiento
+
+1. **El resultado son capas, no una sola línea.** Cada opción tendría:
+   - una capa armónica (voicing abierto, con doblajes y notas comunes);
+   - una o dos capas encima: arpegio o línea de notas del acorde, ostinato y adorno;
+   - el ritmo de cada capa según tus datos.
+2. **Tipos de acorde con tus pesos** (tabla de arriba) para trap, rage/synth y piano/emocional, en lugar de los de la investigación.
+3. **Progresiones** de 1 a 6 acordes con tus grados y ciclos, sin copiar ninguna progresión concreta tuya.
+4. **Velocity y swing:** variación propuesta por P.Midi, porque tú no la usas.
+
+## Preguntas para P.P.
+
+1. **¿Una sola pista o una por capa?** Tú trabajas cada capa en su propio canal con su sonido. ¿Quieres que P.Midi exporte un MIDI por capa (acordes, arpegio, adorno) para arrastrar cada uno a un instrumento distinto, o todo en uno?
+2. **¿Con qué estilos nos quedamos?** Tus MIDI son todos trap/rap: general, rage/synth y piano/emocional. Los otros estilos del filtro (drill, boom bap, jazz rap, R&B, neo soul, soul, blues) no salen en tus proyectos. ¿Los mantenemos con la investigación, o cambiamos la lista de estilos a lo que haces tú?
+3. **Los productores** (Metro y Southside): ¿siguen como filtro aparte con las reglas de los 108 temas?

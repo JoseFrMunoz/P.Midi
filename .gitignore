@@ -2,3 +2,6 @@ build/
 *.wav
 *.mp3
 .DS_Store
+
+# MIDI propios de P.P.: se analizan en local, no se suben (contienen rutas de su PC)
+referencias/midis/

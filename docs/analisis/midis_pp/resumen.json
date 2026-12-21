@@ -1,0 +1,1035 @@
+{
+ "proyectos": 176,
+ "modo": {
+  "menor": 143,
+  "mayor": 33
+ },
+ "bpm": {
+  "p25": 130.0,
+  "mediana": 140.0,
+  "p75": 140.0,
+  "min": 80.0,
+  "max": 164.0
+ },
+ "tipos_menor": {
+  "m9": 16.8,
+  "m11": 12.4,
+  "quinta": 12.1,
+  "menor": 11.5,
+  "m7": 8.6,
+  "sus4": 5.6,
+  "sus2": 5.0,
+  "madd9": 3.8,
+  "mayor": 3.7,
+  "6": 3.0,
+  "maj7": 3.0,
+  "9sus4": 2.7,
+  "7sus4": 2.5,
+  "13": 2.0,
+  "m(b6)": 1.1,
+  "maj7#11": 1.1,
+  "maj9": 1.0,
+  "m7b5": 0.8,
+  "m(maj7)": 0.7,
+  "add9": 0.6,
+  "m(b9)": 0.5,
+  "m6": 0.3,
+  "dim": 0.3,
+  "dim7": 0.3,
+  "9": 0.3,
+  "7": 0.2
+ },
+ "familias_menor": {
+  "9.ª": 20.8,
+  "7.ª": 16.2,
+  "tríada": 15.5,
+  "11.ª": 13.5,
+  "quinta": 12.1,
+  "sus": 10.6,
+  "add9": 4.4,
+  "6.ª": 3.3,
+  "13.ª": 2.0,
+  "color": 1.6
+ },
+ "grados_menor": {
+  "I": 46.9,
+  "IV": 15.6,
+  "V": 15.0,
+  "bVI": 8.1,
+  "bIII": 6.7,
+  "II": 3.0,
+  "bVII": 2.7,
+  "bII": 0.8,
+  "VI": 0.7,
+  "III": 0.4,
+  "#IV": 0.1
+ },
+ "progresiones_menor": [
+  [
+   "Im",
+   6
+  ],
+  [
+   "Im – Vm – Im – Vm",
+   6
+  ],
+  [
+   "Im – I – Im – I",
+   6
+  ],
+  [
+   "I – Im – I – Im",
+   5
+  ],
+  [
+   "IVm – Im",
+   4
+  ],
+  [
+   "IVm – Im – IVm – Im",
+   4
+  ],
+  [
+   "IV – Im – Vm – I",
+   3
+  ],
+  [
+   "V – bVI – V – bVI",
+   2
+  ],
+  [
+   "Im – Vm",
+   2
+  ],
+  [
+   "Im – bVI – Im – bVI",
+   2
+  ],
+  [
+   "Im – IVm",
+   2
+  ],
+  [
+   "Im – bVI – Im",
+   2
+  ],
+  [
+   "Im – bIII – IVm – Im",
+   2
+  ],
+  [
+   "Im – I – V – I",
+   1
+  ],
+  [
+   "Im – bIII – I – Im",
+   1
+  ],
+  [
+   "Im – IVm – Im – bIII",
+   1
+  ],
+  [
+   "I – bVI – I – bVI",
+   1
+  ],
+  [
+   "Im – II – V – bVI",
+   1
+  ],
+  [
+   "bVI – Im – V",
+   1
+  ],
+  [
+   "Im – IV – Im",
+   1
+  ],
+  [
+   "bVII – bVI – bVII – bVI",
+   1
+  ],
+  [
+   "Im – I – Im – II",
+   1
+  ],
+  [
+   "bVI – bIII – Im – IV",
+   1
+  ],
+  [
+   "bVI – V – Im – V",
+   1
+  ],
+  [
+   "bVI – bVII – IIm – bVI",
+   1
+  ]
+ ],
+ "acordes_distintos_menor": {
+  "p25": 3.0,
+  "mediana": 4.0,
+  "p75": 6.0,
+  "min": 1,
+  "max": 11
+ },
+ "bucle_acordes_menor": {
+  "8": 9,
+  "7": 11,
+  "4": 19,
+  "2": 44,
+  "3": 7,
+  "16": 2,
+  "12": 3,
+  "10": 4,
+  "1": 9,
+  "6": 9,
+  "5": 9,
+  "11": 6,
+  "14": 3,
+  "9": 6,
+  "13": 1,
+  "15": 1
+ },
+ "tipos_mayor": {
+  "quinta": 18.1,
+  "m11": 11.5,
+  "7sus4": 10.3,
+  "m9": 9.7,
+  "m7": 6.7,
+  "sus4": 6.5,
+  "9sus4": 6.0,
+  "menor": 5.2,
+  "maj9": 5.0,
+  "6": 3.8,
+  "sus2": 3.2,
+  "add9": 2.8,
+  "13": 2.4,
+  "maj7": 2.0,
+  "madd9": 1.8,
+  "maj7#11": 0.8,
+  "m(b9)": 0.8,
+  "m6": 0.8,
+  "m(b6)": 0.8,
+  "mayor": 0.6,
+  "m7b5": 0.4,
+  "7": 0.4,
+  "aum": 0.2
+ },
+ "familias_mayor": {
+  "9.ª": 20.8,
+  "7.ª": 19.8,
+  "quinta": 18.1,
+  "11.ª": 12.3,
+  "sus": 9.7,
+  "tríada": 6.0,
+  "add9": 4.6,
+  "6.ª": 4.6,
+  "13.ª": 2.4,
+  "color": 1.6
+ },
+ "grados_mayor": {
+  "V": 25.4,
+  "I": 22.4,
+  "II": 21.4,
+  "IV": 12.5,
+  "VI": 9.3,
+  "bVII": 3.2,
+  "III": 2.6,
+  "bII": 1.0,
+  "bVI": 1.0,
+  "#IV": 0.8,
+  "VII": 0.4
+ },
+ "progresiones_mayor": [
+  [
+   "V",
+   2
+  ],
+  [
+   "Vm – IIm – Vm – I",
+   2
+  ],
+  [
+   "IV – V – IV – IIm",
+   1
+  ],
+  [
+   "IIm – V – IIm – II",
+   1
+  ],
+  [
+   "I – IV – I – IIm",
+   1
+  ],
+  [
+   "IVm – bII – V – IVm",
+   1
+  ],
+  [
+   "IV – VIm – II – IV",
+   1
+  ],
+  [
+   "IV – VIm – V – IV",
+   1
+  ],
+  [
+   "V – I – V",
+   1
+  ],
+  [
+   "I – VIm – I – VIIm",
+   1
+  ],
+  [
+   "IIm – VIm – Vm – VIm",
+   1
+  ],
+  [
+   "VIm – I – VIm – I",
+   1
+  ],
+  [
+   "bII – Im – I – bVI",
+   1
+  ],
+  [
+   "I – V – Vm – V",
+   1
+  ],
+  [
+   "V – bVI – bVII – V",
+   1
+  ],
+  [
+   "Vm – V – Vm – V",
+   1
+  ],
+  [
+   "IV – V – IV – V",
+   1
+  ],
+  [
+   "IIm",
+   1
+  ],
+  [
+   "I – VIm – I – VIm",
+   1
+  ],
+  [
+   "II – V – Im – II",
+   1
+  ],
+  [
+   "I – IVm – I – bII",
+   1
+  ],
+  [
+   "IVm – V – IVm – V",
+   1
+  ],
+  [
+   "#IV – I – III – #IV",
+   1
+  ],
+  [
+   "V – IV – bVI – I",
+   1
+  ],
+  [
+   "I – II – III – IV",
+   1
+  ]
+ ],
+ "acordes_distintos_mayor": {
+  "p25": 3.0,
+  "mediana": 4.0,
+  "p75": 5.0,
+  "min": 2,
+  "max": 11
+ },
+ "bucle_acordes_mayor": {
+  "12": 2,
+  "4": 6,
+  "5": 5,
+  "6": 5,
+  "3": 3,
+  "2": 4,
+  "1": 3,
+  "14": 1,
+  "13": 1,
+  "9": 1,
+  "8": 1,
+  "7": 1
+ },
+ "tipos_todos": {
+  "m9": 15.5,
+  "quinta": 13.2,
+  "m11": 12.2,
+  "menor": 10.4,
+  "m7": 8.3,
+  "sus4": 5.8,
+  "sus2": 4.7,
+  "7sus4": 3.9,
+  "madd9": 3.4,
+  "9sus4": 3.3,
+  "6": 3.2,
+  "mayor": 3.1,
+  "maj7": 2.8,
+  "13": 2.1,
+  "maj9": 1.7,
+  "m(b6)": 1.0,
+  "maj7#11": 1.0,
+  "add9": 1.0,
+  "m7b5": 0.8,
+  "m(maj7)": 0.6,
+  "m(b9)": 0.5,
+  "m6": 0.4,
+  "dim": 0.3,
+  "dim7": 0.3,
+  "7": 0.3,
+  "9": 0.2,
+  "aum": 0.0
+ },
+ "familias_todos": {
+  "9.ª": 20.8,
+  "7.ª": 16.8,
+  "tríada": 13.8,
+  "11.ª": 13.3,
+  "quinta": 13.2,
+  "sus": 10.4,
+  "add9": 4.4,
+  "6.ª": 3.6,
+  "13.ª": 2.1,
+  "color": 1.6
+ },
+ "grados_todos": {
+  "I": 42.5,
+  "V": 16.8,
+  "IV": 15.1,
+  "bVI": 6.9,
+  "II": 6.3,
+  "bIII": 5.5,
+  "bVII": 2.8,
+  "VI": 2.3,
+  "bII": 0.8,
+  "III": 0.8,
+  "#IV": 0.3,
+  "VII": 0.1
+ },
+ "progresiones_todos": [
+  [
+   "Im",
+   6
+  ],
+  [
+   "Im – Vm – Im – Vm",
+   6
+  ],
+  [
+   "Im – I – Im – I",
+   6
+  ],
+  [
+   "I – Im – I – Im",
+   5
+  ],
+  [
+   "IVm – Im",
+   4
+  ],
+  [
+   "IVm – Im – IVm – Im",
+   4
+  ],
+  [
+   "V",
+   3
+  ],
+  [
+   "IV – Im – Vm – I",
+   3
+  ],
+  [
+   "V – bVI – V – bVI",
+   2
+  ],
+  [
+   "Vm – IIm – Vm – I",
+   2
+  ],
+  [
+   "Im – Vm",
+   2
+  ],
+  [
+   "Im – bVI – Im – bVI",
+   2
+  ],
+  [
+   "Im – IVm",
+   2
+  ],
+  [
+   "Im – bVI – Im",
+   2
+  ],
+  [
+   "I – IV – I – IV",
+   2
+  ],
+  [
+   "Im – bIII – IVm – Im",
+   2
+  ],
+  [
+   "Im – I – V – I",
+   1
+  ],
+  [
+   "IV – V – IV – IIm",
+   1
+  ],
+  [
+   "IIm – V – IIm – II",
+   1
+  ],
+  [
+   "Im – bIII – I – Im",
+   1
+  ],
+  [
+   "Im – IVm – Im – bIII",
+   1
+  ],
+  [
+   "I – bVI – I – bVI",
+   1
+  ],
+  [
+   "Im – II – V – bVI",
+   1
+  ],
+  [
+   "bVI – Im – V",
+   1
+  ],
+  [
+   "Im – IV – Im",
+   1
+  ]
+ ],
+ "acordes_distintos_todos": {
+  "p25": 3.0,
+  "mediana": 4.0,
+  "p75": 5.0,
+  "min": 1,
+  "max": 11
+ },
+ "bucle_acordes_todos": {
+  "8": 10,
+  "12": 5,
+  "4": 25,
+  "7": 12,
+  "2": 48,
+  "3": 10,
+  "5": 14,
+  "16": 2,
+  "6": 14,
+  "10": 4,
+  "1": 12,
+  "14": 4,
+  "11": 6,
+  "13": 2,
+  "9": 7,
+  "15": 1
+ },
+ "progresiones_raiz_menor": [
+  [
+   "I",
+   15
+  ],
+  [
+   "IV – I",
+   12
+  ],
+  [
+   "I – V",
+   10
+  ],
+  [
+   "I – IV",
+   8
+  ],
+  [
+   "I – bVI",
+   7
+  ],
+  [
+   "IV – I – V – I – IV – V – I",
+   3
+  ],
+  [
+   "V – bVI",
+   2
+  ],
+  [
+   "V – I – VI",
+   2
+  ],
+  [
+   "bVI – I",
+   2
+  ],
+  [
+   "I – V – I – bVI – I – V",
+   1
+  ],
+  [
+   "I – bIII – I – II – bIII",
+   1
+  ],
+  [
+   "I – IV – I – bIII",
+   1
+  ],
+  [
+   "I – II – V – bVI – I – bIII – I – bIII",
+   1
+  ],
+  [
+   "bVI – I – V",
+   1
+  ],
+  [
+   "bVII – bVI",
+   1
+  ],
+  [
+   "I – II – I – II – I – II – I – bVII",
+   1
+  ],
+  [
+   "bVI – bIII – I – IV – bVI – bIII – I – V – bVI – bIII – I – bIII",
+   1
+  ],
+  [
+   "bVI – V – I – V – bVI – IV – bVI – V – bIII – V",
+   1
+  ],
+  [
+   "bVI – bVII – II – bVI – bVII – bIII – V – IV – V – IV",
+   1
+  ],
+  [
+   "I – IV – I – IV – bVII",
+   1
+  ],
+  [
+   "I – bVI – I – V",
+   1
+  ],
+  [
+   "I – bIII",
+   1
+  ],
+  [
+   "I – IV – I – IV – bIII",
+   1
+  ],
+  [
+   "IV – V – IV – bVII",
+   1
+  ],
+  [
+   "bVII – I – bVII – bII – I – bVI – I",
+   1
+  ],
+  [
+   "IV – I – bIII – IV – bIII",
+   1
+  ],
+  [
+   "bVI – bIII",
+   1
+  ],
+  [
+   "bII – I",
+   1
+  ],
+  [
+   "IV – I – bVII – IV – bVI – IV – I – bVI – IV – bVI – V",
+   1
+  ],
+  [
+   "bIII – I – V",
+   1
+  ]
+ ],
+ "acordes_en_ciclo_menor": {
+  "1": 18,
+  "2": 47,
+  "3": 12,
+  "4": 17,
+  "5": 11,
+  "6": 9,
+  "7": 7,
+  "8": 7,
+  "9": 3,
+  "10": 4,
+  "11": 2,
+  "12": 2,
+  "13": 1,
+  "14": 2,
+  "16": 1
+ },
+ "progresiones_raiz_mayor": [
+  [
+   "IV – V",
+   3
+  ],
+  [
+   "V – I",
+   2
+  ],
+  [
+   "V",
+   2
+  ],
+  [
+   "V – II – V – I – II",
+   2
+  ],
+  [
+   "IV – V – IV – II – V – IV – V – IV – V – II – bVII – V",
+   1
+  ],
+  [
+   "II – V",
+   1
+  ],
+  [
+   "I – IV – I – II",
+   1
+  ],
+  [
+   "IV – bII – V – IV – V",
+   1
+  ],
+  [
+   "IV – VI – II – IV – VI",
+   1
+  ],
+  [
+   "IV – VI – V",
+   1
+  ],
+  [
+   "I – VI – I – VII",
+   1
+  ],
+  [
+   "II – VI – V – VI",
+   1
+  ],
+  [
+   "VI – I – VI – I – VI – I – VI – V – bVII – V – bVII – V – bVII – V",
+   1
+  ],
+  [
+   "bII – I – bVI – V",
+   1
+  ],
+  [
+   "I – V – I – II – VI – II – IV – V – II – bVII",
+   1
+  ],
+  [
+   "V – bVI – bVII – V – I – II – V – bVI – bVII – V – I – bVI – II",
+   1
+  ],
+  [
+   "II",
+   1
+  ],
+  [
+   "I – VI – I – VI – II – VI",
+   1
+  ],
+  [
+   "II – V – I – II – IV",
+   1
+  ],
+  [
+   "I – IV – I – bII",
+   1
+  ],
+  [
+   "#IV – I – III",
+   1
+  ],
+  [
+   "V – IV – bVI – I",
+   1
+  ],
+  [
+   "I – II – III – IV – V – VI – I – V",
+   1
+  ],
+  [
+   "I – IV",
+   1
+  ],
+  [
+   "V – IV – V – I – bVII",
+   1
+  ],
+  [
+   "I – II",
+   1
+  ],
+  [
+   "II – I",
+   1
+  ],
+  [
+   "III – II – III – I",
+   1
+  ]
+ ],
+ "acordes_en_ciclo_mayor": {
+  "1": 3,
+  "2": 9,
+  "3": 2,
+  "4": 7,
+  "5": 6,
+  "6": 1,
+  "8": 1,
+  "10": 1,
+  "12": 1,
+  "13": 1,
+  "14": 1
+ },
+ "ritmo_armonico_raiz_tiempos": {
+  "2": 48.5,
+  "4": 23.1,
+  "8": 10.8,
+  "6": 9.4,
+  "16": 3.5,
+  "32": 1.4,
+  "12": 1.0,
+  "14": 0.9,
+  "10": 0.8,
+  "24": 0.2,
+  "3": 0.2,
+  "22": 0.1,
+  "20": 0.1,
+  "30": 0.1
+ },
+ "familias_estilo_rage / synth": {
+  "proyectos": 46,
+  "9.ª": 24.7,
+  "11.ª": 21.1,
+  "7.ª": 17.4,
+  "quinta": 10.3,
+  "tríada": 8.2,
+  "sus": 8.2,
+  "6.ª": 4.0,
+  "add9": 3.2,
+  "13.ª": 2.3,
+  "color": 0.7
+ },
+ "familias_estilo_piano / emocional": {
+  "proyectos": 19,
+  "7.ª": 28.0,
+  "9.ª": 23.8,
+  "11.ª": 12.5,
+  "tríada": 11.6,
+  "quinta": 8.0,
+  "sus": 6.2,
+  "6.ª": 3.9,
+  "add9": 2.7,
+  "color": 1.8,
+  "13.ª": 1.5
+ },
+ "familias_estilo_jersey / drill": {
+  "proyectos": 0
+ },
+ "familias_estilo_otro trap / rap": {
+  "proyectos": 114,
+  "9.ª": 18.3,
+  "tríada": 17.0,
+  "quinta": 15.2,
+  "7.ª": 14.7,
+  "sus": 12.0,
+  "11.ª": 10.0,
+  "add9": 5.3,
+  "6.ª": 3.5,
+  "13.ª": 2.1,
+  "color": 2.0
+ },
+ "ritmo_armonico_tiempos": {
+  "2": 66.0,
+  "4": 22.1,
+  "6": 5.5,
+  "8": 4.4,
+  "16": 0.9,
+  "14": 0.6,
+  "12": 0.2,
+  "10": 0.2,
+  "1": 0.1,
+  "3": 0.1
+ },
+ "voicing_notas": {
+  "8": 15.8,
+  "5": 14.5,
+  "4": 13.2,
+  "2": 12.7,
+  "3": 11.7,
+  "6": 11.2,
+  "1": 9.2,
+  "7": 8.1,
+  "0": 3.7
+ },
+ "voicing_span": {
+  "p25": 12.0,
+  "mediana": 17.0,
+  "p75": 26.0,
+  "min": 1,
+  "max": 80
+ },
+ "voicing_grave": {
+  "p25": 51.0,
+  "mediana": 57.0,
+  "p75": 64.0,
+  "min": 9,
+  "max": 95
+ },
+ "voicing_agudo": {
+  "p25": 69.0,
+  "mediana": 74.0,
+  "p75": 80.0,
+  "min": 49,
+  "max": 107
+ },
+ "pct_inversiones": 23.0,
+ "pct_silencio_armonico": {
+  "p25": 0.0,
+  "mediana": 0.0,
+  "p75": 0.0,
+  "min": 0.0,
+  "max": 21.4
+ },
+ "canales_por_proyecto": {
+  "p25": 4.0,
+  "mediana": 5.0,
+  "p75": 8.0,
+  "min": 1,
+  "max": 16
+ },
+ "armonicos_por_proyecto": {
+  "p25": 2.0,
+  "mediana": 3.0,
+  "p75": 4.0,
+  "min": 0,
+  "max": 13
+ },
+ "papeles": {
+  "melodía": 575,
+  "acordes parciales": 124,
+  "bajo": 67,
+  "adorno": 51,
+  "acordes": 212,
+  "arpegio": 24
+ },
+ "capas_n": 367,
+ "capas_pct_acorde": {
+  "p25": 66.7,
+  "mediana": 84.6,
+  "p75": 95.3,
+  "min": 0.0,
+  "max": 100.0
+ },
+ "capas_pct_escala": {
+  "p25": 2.5,
+  "mediana": 12.5,
+  "p75": 26.3,
+  "min": 0.0,
+  "max": 75.0
+ },
+ "capas_pct_fuera": {
+  "p25": 0.0,
+  "mediana": 0.0,
+  "p75": 0.0,
+  "min": 0.0,
+  "max": 100.0
+ },
+ "capas_pct_encima": {
+  "p25": 0.0,
+  "mediana": 5.2,
+  "p75": 47.6,
+  "min": 0.0,
+  "max": 100.0
+ },
+ "capas_notas_por_compas": {
+  "p25": 2.12,
+  "mediana": 4.0,
+  "p75": 6.0,
+  "min": 0.75,
+  "max": 26.25
+ },
+ "capas_intervalos": {
+  "3-4": 29.1,
+  "1-2": 23.1,
+  "5 y 7": 21.2,
+  "octava+": 11.2,
+  "repetir": 8.3,
+  "otros": 7.1
+ },
+ "capas_ataque_pos16": [
+  16.6,
+  4.1,
+  5.9,
+  2.4,
+  12.1,
+  2.6,
+  6.2,
+  1.6,
+  13.4,
+  2.7,
+  6.0,
+  2.2,
+  13.6,
+  2.5,
+  6.0,
+  2.1
+ ],
+ "capas_duraciones": {
+  "1/8": 31.5,
+  "≤1/16": 28.4,
+  "1/4": 24.0,
+  "1/2": 8.7,
+  "más": 7.3
+ },
+ "pct_en_rejilla_16": {
+  "p25": 82.97,
+  "mediana": 99.2,
+  "p75": 100.0,
+  "min": 12.7,
+  "max": 100.0
+ },
+ "desvio_velocity": {
+  "p25": 0.0,
+  "mediana": 0.0,
+  "p75": 1.94,
+  "min": 0.0,
+  "max": 13.86
+ },
+ "estilos_por_nombre": {
+  "otro trap / rap": 114,
+  "rage / synth": 46,
+  "piano / emocional": 16
+ }
+}
