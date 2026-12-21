@@ -215,3 +215,7 @@ P.P. sobre la v5: «demasiado monótonos y repetitivos», «más variedad». La 
 - **Voicings:** en A′ el mismo acorde puede cambiar de inversión (40 %). [REVISAR]
 
 Escucha: `pruebas/escucha/maqueta_v6/` (trap en La, 140, semilla 41; rage en Mi, 140, 42; piano en Re, 130, 43). 0 notas fuera de la escala.
+
+**Escucha de la v6 (P.P., 21 dic. 2026): 8 de 9 bien.** Trap 2/3, rage 3/3, piano 3/3. «Esto ya está mejor.»
+- Mal: trap opción 2 (`Im9 (6t) – Vsus4 (10t) ‖ bVII7sus4 (6t) – IVm9 (10t)`). Posible causa: solo dos acordes por mitad, con duraciones desiguales (6 + 10 tiempos), por el adelanto de un compás partido. [REVISAR]
+- P.P. pide escuchar con una onda de sierra: la página de escucha v6 ya suena con dos sierras algo desafinadas y un filtro paso bajo, en vez del one-shot de piano.

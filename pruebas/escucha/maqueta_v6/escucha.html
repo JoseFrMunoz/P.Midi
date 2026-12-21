@@ -91,7 +91,7 @@ textarea { width: 100%; min-height: 110px; background: var(--barra); color: var(
   <header>
     <div class="logo" aria-hidden="true">P</div>
     <h1>P.Midi · maqueta v6: más variedad</h1>
-    <p>Solo acordes, con la estructura de tus referencias: un patrón de 4 compases (formas AAAA, AABB, ABAB…) y los compases 5–8 como copia con las variaciones que tú usas (todo sobre otro grado, o el compás 8 con otro acorde u otro color). Más variedad que la v5: más acordes distintos, los compases 5–8 nunca son una copia exacta y el ritmo cambia entre compases (los compases 2 y 4 llevan una variante y el 8 un remate). La opción 1 lleva pocos golpes largos. La barra «‖» separa los compases 1–4 de los 5–8. Suena con tu one-shot «Key Piano 06».</p>
+    <p>Solo acordes, con la estructura de tus referencias: un patrón de 4 compases (formas AAAA, AABB, ABAB…) y los compases 5–8 como copia con las variaciones que tú usas (todo sobre otro grado, o el compás 8 con otro acorde u otro color). Más variedad que la v5: más acordes distintos, los compases 5–8 nunca son una copia exacta y el ritmo cambia entre compases (los compases 2 y 4 llevan una variante y el 8 un remate). La opción 1 lleva pocos golpes largos. La barra «‖» separa los compases 1–4 de los 5–8. Suena con una onda de sierra.</p>
   </header>
 
   <nav class="grupos" id="grupos" aria-label="Casos"></nav>
@@ -142,64 +142,40 @@ const almacen = {
 let votos = almacen.leer("pmidi-votos-maqueta6", {});
 const tempos = {};
 
-// ---------------------------------------------------------------- sonido: one-shot de P.P. (Key Piano 06, en Do)
-// La muestra se transporta a cada nota cambiando la velocidad de reproducción. Si no carga, suena el piano sintético.
-const RAIZ_MUESTRA = 48;  // Do4 en notación de FL (130,9 Hz medidos)
-const bytesMuestra = fetch("piano.wav").then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
-let muestra = null, decodificando = null;
-let ctx = null, salida = null;
+// ---------------------------------------------------------------- sonido: onda de sierra
+// Dos sierras un poco desafinadas entre sí, filtro paso bajo con un poco de barrido y sala pequeña.
+let ctx = null, salida = null, decodificando = null;
 function audio() {
   if (ctx) return ctx;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
-  decodificando = bytesMuestra
-    .then(b => (b ? new Promise((ok, mal) => ctx.decodeAudioData(b, ok, mal)) : null))
-    .then(x => { muestra = x; })
-    .catch(() => { muestra = null; });
   const comp = ctx.createDynamicsCompressor();
-  comp.threshold.value = -14; comp.ratio.value = 3;
+  comp.threshold.value = -16; comp.ratio.value = 3;
   salida = ctx.createGain(); salida.gain.value = 0.9;
-  // Sala pequeña: impulso de ruido que se apaga.
-  const len = Math.floor(ctx.sampleRate * 1.6), imp = ctx.createBuffer(2, len, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) { const d = imp.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+  const len = Math.floor(ctx.sampleRate * 1.8), imp = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = imp.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
   const rev = ctx.createConvolver(); rev.buffer = imp;
-  const humedo = ctx.createGain(); humedo.gain.value = 0.08;  // la muestra ya trae su sala
+  const humedo = ctx.createGain(); humedo.gain.value = 0.18;
   salida.connect(comp); salida.connect(rev); rev.connect(humedo); humedo.connect(comp);
   comp.connect(ctx.destination);
   return ctx;
 }
 function nota(bus, t, dur, midi, vel) {
-  if (muestra) {
-    const src = ctx.createBufferSource();
-    src.buffer = muestra;
-    src.playbackRate.value = Math.pow(2, (midi - RAIZ_MUESTRA) / 12);
-    const g = ctx.createGain();
-    const fin = t + Math.max(dur, 0.08);
-    g.gain.setValueAtTime(Math.pow(vel / 127, 1.4) * 0.5, t);
-    g.gain.setTargetAtTime(0, fin, 0.12);  // se suelta al acabar la nota, como al levantar la tecla
-    src.connect(g); g.connect(bus);
-    src.start(t); src.stop(fin + 0.9);
-    return;
-  }
   const f = 440 * Math.pow(2, (midi - 69) / 12);
-  const amp = Math.pow(vel / 127, 1.6) * 0.32;
-  const tau = 0.9 * Math.pow(261.6 / f, 0.35);  // las agudas se apagan antes
+  const amp = Math.pow(vel / 127, 1.5) * 0.09;
+  const fin = t + Math.max(dur, 0.08);
   const g = ctx.createGain();
   g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(amp, t + 0.006);
-  g.gain.setTargetAtTime(amp * 0.25, t + 0.006, tau * 0.35);
-  g.gain.setTargetAtTime(0, t + 0.06, tau * 1.6);
-  const fin = t + Math.max(dur, 0.08);
-  g.gain.setTargetAtTime(0, fin, 0.07);
+  g.gain.linearRampToValueAtTime(amp, t + 0.012);           // ataque
+  g.gain.setTargetAtTime(amp * 0.7, t + 0.012, 0.15);       // caída hasta el sostenido
+  g.gain.setTargetAtTime(0, fin, 0.1);                      // se suelta al acabar la nota
   const filtro = ctx.createBiquadFilter(); filtro.type = "lowpass";
-  filtro.frequency.setValueAtTime(Math.min(f * 9, 12000), t);
-  filtro.frequency.setTargetAtTime(Math.min(f * 2.5, 9000), t, 0.25);
-  filtro.Q.value = 0.4;
-  const parciales = [[1, "triangle", 1], [2, "sine", 0.35], [3, "sine", 0.12], [4.01, "sine", 0.05]];
-  parciales.forEach(([m, tipo, a]) => {
-    const o = ctx.createOscillator(); o.type = tipo; o.frequency.value = f * m;
-    const ga = ctx.createGain(); ga.gain.value = a;
-    o.connect(ga); ga.connect(filtro);
-    o.start(t); o.stop(fin + 0.6);
+  filtro.frequency.setValueAtTime(Math.min(f * 10, 9000), t);
+  filtro.frequency.setTargetAtTime(Math.min(f * 4, 5000), t, 0.3);
+  filtro.Q.value = 0.8;
+  [-7, 7].forEach(cents => {
+    const o = ctx.createOscillator(); o.type = "sawtooth";
+    o.frequency.value = f; o.detune.value = cents;
+    o.connect(filtro); o.start(t); o.stop(fin + 0.7);
   });
   filtro.connect(g); g.connect(bus);
 }
