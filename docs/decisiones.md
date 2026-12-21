@@ -11,13 +11,13 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 
 ## Generación
 
-- **Concepto de melodía** (P.P., 2 dic. 2026): la «melodía» de P.Midi **son los acordes**. La progresión es la base (tríadas, quintas, 7.ª, 9.ª, 11.ª según el estilo; con ritmo, en bloque o arpegiada según el estilo) y sobre ella se trabaja: velocity, swing, arpegios por encima dentro de la escala y notas que complementan. La nota de arriba de los acordes no tiene que formar melodía. Ni bajo ni batería. Siguen 8 compases y 5 opciones. **En prueba con trap y neo soul hasta el visto bueno de P.P.**
-- **Un MIDI por capa** (P.P., 21 dic. 2026): cada opción se exporta en varios MIDI, uno por capa (acordes, arpegio o línea de encima, adorno…), para arrastrar cada uno a un instrumento distinto en FL, como en los proyectos de P.P.
+- **Concepto de melodía** (P.P., 2 dic. 2026): la «melodía» de P.Midi **son los acordes**. La progresión es la base (tríadas, quintas, 7.ª, 9.ª, 11.ª según el estilo; con ritmo, en bloque o arpegiada según el estilo) y sobre ella se trabaja: velocity, swing, arpegios por encima dentro de la escala y notas que complementan. La nota de arriba de los acordes no tiene que formar melodía. Ni bajo ni batería. 8 compases.
+- **Un MIDI por capa — aplazado** (P.P., 21 dic. 2026): la separación en capas (acordes, arpegio, adorno, cada una en su MIDI) se hará más adelante. **De momento, cada opción es un solo MIDI complejo** con buenos acordes.
 - **Estilos = los de los MIDI de P.P.** (21 dic. 2026): el filtro de estilo pasa a los estilos de sus proyectos, con reglas sacadas de sus datos (`docs/estudio/reglas-midis-pp.md`): trap, rage / synth y piano / emocional **[REVISAR: nombres y agrupación propuestos por Claude a partir de los nombres de los proyectos]**. Salen drill, boom bap, jazz rap, R&B, neo soul, soul clásico y blues (su investigación queda guardada en `docs/estudio/`).
 - **Sin productores** (P.P., 21 dic. 2026): se quita el filtro de productor (Metro Boomin y Southside). El análisis de los 108 temas queda guardado como referencia.
 - **Longitud:** 8 compases siempre.
-- **Opciones:** 5 por generación, dinámicas y con progresiones complejas, nada repetitivas.
-- **Variedad (0–100 %):** controla cuánto se diferencian las 5 opciones entre sí, de menos a más variables.
+- **Opciones:** **3 por generación** (P.P., 21 dic. 2026; antes 5), complejas, con buenos acordes y progresiones que se mueven, nada repetitivas.
+- **Variedad (0–100 %):** controla cuánto se diferencian las 3 opciones entre sí, de menos a más variables.
 
 ## Filtros
 
@@ -77,4 +77,4 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - [x] Decidir la tecnología del plugin.
 - [x] Prompt para Claude Code (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
 - [ ] Desarrollo por partes. La parte 1 se rehace con el planteamiento v2 (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
-- [ ] **Pasar a generar 3 MIDI** (P.P., 21 dic. 2026). Pendiente: no se genera nada todavía. **[REVISAR: confirmar si son 3 opciones por generación en vez de 5, o 3 MIDI (capas) por opción]**. Cuando se confirme, cambiar `prompt-desarrollo.md`, `CLAUDE.md` y el boceto.
+- [x] **3 opciones por generación** (aclarado el 21 dic. 2026). Pendiente cambiarlo en el boceto de interfaz (parte 3).

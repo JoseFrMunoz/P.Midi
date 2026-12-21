@@ -9,7 +9,7 @@ Plugin para FL Studio que genera **melodías MIDI desde cero** según estilo, pr
 ## Qué hace
 
 - Genera **melodía con su capa de acordes** (tríadas, quintas, add9, sus, 7.ª, 9.ª y 11.ª según el estilo). Ni bajo ni batería.
-- Cada vez que se genera salen **5 opciones de 8 compases**, sin repetir combinaciones (huella e historial).
+- Cada vez que se genera salen **3 opciones de 8 compases**, sin repetir combinaciones (huella e historial).
 - Melodías complejas, completas, dinámicas y con sentido dentro del estilo.
 
 ## Filtros (arriba)
@@ -26,7 +26,7 @@ Plugin para FL Studio que genera **melodías MIDI desde cero** según estilo, pr
 
 - Rango de octavas (desde / hasta).
 - Swing y humanización de tiempos y velocities (por defecto, el valor del perfil del estilo).
-- Rueda de **variedad** (0–100 %): cuanto más alta, más distintas son las 5 opciones entre sí.
+- Rueda de **variedad** (0–100 %): cuanto más alta, más distintas son las 3 opciones entre sí.
 
 ## Otras funciones
 
@@ -59,7 +59,7 @@ referencias/estilos/<estilo>/   Temas, MIDIs o loops de referencia por estilo
 referencias/productores/<prod>/ Unos 10 temas de referencia por productor
 reglas/pmidi_reglas.json        Reglas que lee el motor (se genera con herramientas/compilar_reglas.py)
 src/motor/                      Motor generador (C++ sin JUCE)
-src/cli/                        pmidi-cli: genera las 5 opciones como .mid sin FL
+src/cli/                        pmidi-cli: genera las opciones como .mid sin FL
 pruebas/                        Pruebas del motor y MIDIs de escucha (pruebas/escucha/)
 herramientas/                   Scripts: compilar reglas, generar la escucha
 third_party/                    nlohmann/json (MIT)

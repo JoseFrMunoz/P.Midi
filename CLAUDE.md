@@ -21,9 +21,9 @@ Plugin para FL Studio que genera melodías MIDI desde cero. Lee primero:
 
 ## Reglas del generador
 
-- Cada opción son capas sobre una progresión de acordes (acordes, capa de encima, adorno), **un MIDI por capa**. Sin bajo ni batería.
+- Cada opción es **un MIDI complejo** construido sobre una progresión de acordes buena (acordes, y encima arpegios y notas que complementan). La separación en un MIDI por capa queda para más adelante. Sin bajo ni batería.
 - Estilos: los de los proyectos de P.P. (trap, rage / synth, piano / emocional). Sin productores. Reglas: `docs/estudio/reglas-midis-pp.md`; la investigación solo rellena huecos.
-- Siempre 8 compases y 5 opciones por generación.
+- Siempre 8 compases y **3 opciones** por generación.
 - La capa de encima parte de una figura corta (2–4 notas) sacada del acorde, que se desarrolla; nada de notas encadenadas al azar.
 - Huella de cada melodía (estilo, tonalidad, progresión, ritmo, intervalos) para descartar repeticiones o casi repeticiones.
 - **Nunca copiar progresiones, voicings ni figuras concretas** de los proyectos de P.P. ni de los temas analizados: las reglas son probabilidades.

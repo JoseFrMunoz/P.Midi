@@ -5,7 +5,7 @@ Este es el prompt para Claude Code. Se pega al empezar cada parte del desarrollo
 **Versión 2 (21 dic. 2026).** Rehecho tras analizar los 176 proyectos MIDI de P.P. (`docs/estudio/reglas-midis-pp.md`). Cambios frente a la versión 1:
 
 - La «melodía» de P.Midi son **capas sobre una progresión de acordes**, no una línea de una nota.
-- Se exporta **un MIDI por capa**.
+- **3 opciones complejas** por generación, cada una **un solo MIDI** con buenos acordes. La separación en un MIDI por capa queda para más adelante (21 dic. 2026).
 - Los estilos pasan a ser **los de los proyectos de P.P.**
 - **Se quitan los productores.**
 
@@ -23,8 +23,8 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 >
 > **Reglas que no se saltan:**
 > - Las decisiones de `docs/decisiones.md` no se cambian sin preguntar.
-> - Cada opción son varias capas (acordes, capa de encima, adorno), **un MIDI por capa**. Ni bajo ni batería.
-> - Siempre 8 compases y 5 opciones.
+> - Cada opción es **un MIDI** con varias capas juntas (acordes, capa de encima, adorno). Lo importante son unos **acordes buenos y complejos**. Ni bajo ni batería.
+> - Siempre 8 compases y **3 opciones**.
 > - La capa de encima parte de una figura corta (2–4 notas) sacada del acorde, que se repite y se desarrolla. Nada de notas encadenadas al azar.
 > - Las reglas salen de los proyectos de P.P. (`docs/analisis/midis_pp/`). La investigación solo rellena lo que esos datos no cubren.
 > - Nunca copiar progresiones, voicings ni figuras concretas de los proyectos de P.P. ni de los temas analizados. Las reglas son probabilidades, no fragmentos.
@@ -54,7 +54,7 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 
 ```
 src/motor/          Motor generador (C++ puro, sin JUCE)
-src/cli/            pmidi-cli: genera las 5 opciones y guarda un .mid por capa
+src/cli/            pmidi-cli: genera las 3 opciones y guarda un .mid por opción
 src/plugin/         Plugin JUCE (procesador, editor, preescucha, arrastre)
 reglas/             pmidi_reglas.json: el archivo que lee el motor
 herramientas/       compilar_reglas.py: crea reglas/pmidi_reglas.json
@@ -118,7 +118,7 @@ Entrada:
 - semilla
 - historial de huellas
 
-Salida: 5 opciones de 8 compases. Cada opción tiene **varias capas, cada una con sus notas**, y una huella.
+Salida: 3 opciones de 8 compases. Cada opción tiene varias capas (marcadas por dentro, para poder separarlas más adelante), se exporta en un solo MIDI y lleva una huella.
 
 1. **Perfil.** El del estilo. Si el BPM cae fuera de su rango, prueba la mitad o el doble. Si sigue fuera, genera igual y avisa.
 2. **Progresión.** Sortea el número de acordes del ciclo, los grados y el ritmo armónico con los pesos del estilo. Reparte la progresión en los 8 compases. En el modo acordes no hay progresiones de un solo acorde salvo con nota pedal **[REVISAR]**.
@@ -134,10 +134,10 @@ Salida: 5 opciones de 8 compases. Cada opción tiene **varias capas, cada una co
    - Rango de octavas del usuario: plegar a la octava, nunca cortar notas.
    - Ninguna nota se solapa con su propia repetición dentro de una capa.
 8. **Interpretación.** Velocity con dinámica de frase y acentos, swing y humanización. Son propuesta de P.Midi.
-9. **Variedad (0–100 %).** Con 0, las 5 opciones comparten progresión y figura y cambian receta y ritmo. Con 100, cada una tiene progresión, tipo de acorde y figura propios.
+9. **Variedad (0–100 %).** Con 0, las 3 opciones comparten progresión y figura y cambian receta y ritmo. Con 100, cada una tiene progresión, tipo de acorde y figura propios.
 10. **Huella y parecido.**
     - Huella: estilo, tonalidad, progresión, tipo de acorde, ritmo de las capas e intervalos de la capa de encima.
-    - Se descarta lo que repite el historial o se le parece más de un 80 %, y lo que se parece demasiado a otra de las 5 opciones según la variedad.
+    - Se descarta lo que repite el historial o se le parece más de un 80 %, y lo que se parece demasiado a otra de las 3 opciones según la variedad.
 11. **Compases bloqueados.** Se quedan como están. El resto se rehace siguiendo la progresión y la figura de los bloqueados.
 
 **Misma semilla = mismo resultado**, para poder repetir pruebas.
@@ -151,9 +151,9 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 - Medir las recetas de capas en los proyectos de P.P. y añadirlas al análisis.
 - `compilar_reglas.py` y `reglas/pmidi_reglas.json` con los 3 estilos.
 - Motor con los pasos 1–10 del apartado 4. El bloqueo de compases queda para la parte 4.
-- `pmidi-cli` guarda, por opción, un `.mid` por capa (por ejemplo, `opcion1_acordes.mid`, `opcion1_encima.mid`, `opcion1_adorno.mid`), con el tempo dentro, y un informe con las cifras frente al perfil del estilo.
+- `pmidi-cli` guarda un `.mid` por opción (3), con el tempo dentro, y un informe con las cifras frente al perfil del estilo. Las capas se marcan por dentro para poder separarlas más adelante.
 - Pruebas automáticas:
-  - 8 compases y 5 opciones siempre
+  - 8 compases y 3 opciones siempre
   - un acorde sonando en cada compás
   - capa de encima por encima de los acordes
   - dentro del rango
@@ -166,8 +166,8 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
 - Plugin VST3 que se carga en FL como generador.
 - Lee el tempo del proyecto y lo muestra.
-- Un botón «Generar» y una lista sencilla con las 5 opciones.
-- **Cada capa de cada opción se arrastra por separado** al Piano Roll o la Playlist: se escribe un `.mid` temporal por capa y se arrastra como archivo.
+- Un botón «Generar» y una lista sencilla con las 3 opciones.
+- Cada opción se arrastra al Piano Roll o la Playlist: se escribe un `.mid` temporal y se arrastra como archivo. (Arrastre por capa: más adelante.)
 - GitHub Actions compila el `.vst3` para Windows. P.P. lo instala y lo prueba.
 - **[REVISAR]** Comprobar en FL que el arrastre desde la ventana del plugin funciona en el Piano Roll y en la Playlist.
 
@@ -177,8 +177,8 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 - **[REVISAR] Cambios en el boceto:**
   - quitar el filtro de productor;
   - Estilo con los 3 estilos nuevos;
-  - en cada opción, un asa de arrastre por capa (y quizá una para todas juntas);
-  - nombres de los 5 caracteres según las recetas de capas.
+  - 3 opciones en lugar de 5;
+  - nombres de los 3 caracteres según las recetas de capas.
 - 4 paletas de color, tamaño del 75 al 150 % y fuentes incrustadas.
 - Mini piano roll en cada opción, con las capas en tonos distintos.
 - Arreglar el fallo del boceto: el botón «Generar» no cabe en 820 px.
@@ -193,11 +193,11 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
 ### Parte 5: pulido
 
-- Rendimiento: generar las 5 opciones en menos de 200 ms **[REVISAR]**.
+- Rendimiento: generar las 3 opciones en menos de 200 ms **[REVISAR]**.
 - Instrucciones de instalación (copiar el `.vst3` en la carpeta de plugins de FL). Sin instalador: es para uso propio.
 
 ## 6. Respuestas de P.P.
 
 - 1 dic. 2026: solo Windows; uso propio (no se vende); preescucha con piano sencillo.
 - 2 dic. 2026: la «melodía» de P.Midi son los acordes y lo que se construye encima; sin bajo ni batería.
-- 21 dic. 2026: un MIDI por capa; los estilos son los de sus proyectos; se quitan los productores.
+- 21 dic. 2026: los estilos son los de sus proyectos; se quitan los productores; **3 opciones complejas con buenos acordes, cada una un solo MIDI** (el MIDI por capa queda para más adelante).
