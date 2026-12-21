@@ -105,3 +105,13 @@ Los tipos concretos más usados son m9 (16 %), quinta (13 %), m11 (12 %), tríad
 1. **Respondida (21 dic. 2026): un MIDI por capa.** ~~¿Una sola pista o una por capa?~~ Tú trabajas cada capa en su propio canal con su sonido. ¿Quieres que P.Midi exporte un MIDI por capa (acordes, arpegio, adorno) para arrastrar cada uno a un instrumento distinto, o todo en uno?
 2. **Respondida (21 dic. 2026): los estilos de tus MIDI** (trap, rage / synth, piano / emocional). ~~¿Con qué estilos nos quedamos?~~ Tus MIDI son todos trap/rap: general, rage/synth y piano/emocional. Los otros estilos del filtro (drill, boom bap, jazz rap, R&B, neo soul, soul, blues) no salen en tus proyectos. ¿Los mantenemos con la investigación, o cambiamos la lista de estilos a lo que haces tú?
 3. **Respondida (21 dic. 2026): se quitan los productores.** ~~Los productores (Metro y Southside): ¿siguen como filtro aparte con las reglas de los 108 temas?~~
+
+## Escucha de la maqueta v2 (21 dic. 2026)
+
+| Caso | Opción 1 | Opción 2 | Opción 3 |
+|---|---|---|---|
+| Trap, La menor | bien | bien | bien |
+| Rage / synth, Mi menor | **mal** (i m7 – ♭VI 5, 2 acordes de 2 compases, bloque + media + voces) | bien | bien |
+| Piano / emocional, Re menor | **mal** | **mal** | **mal** |
+
+Trap queda validado. Piano / emocional no funciona: es el estilo con menos proyectos (16) y sus voicings son los más graves (nota grave mediana MIDI 48,5) y anchos.

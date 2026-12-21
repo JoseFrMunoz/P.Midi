@@ -78,3 +78,4 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - [x] Prompt para Claude Code (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
 - [ ] Desarrollo por partes. La parte 1 se rehace con el planteamiento v2 (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
 - [x] **3 opciones por generación** (aclarado el 21 dic. 2026). Pendiente cambiarlo en el boceto de interfaz (parte 3).
+- [ ] **Futuras versiones:** selector de escala y de modo (menor o mayor) en el plugin (P.P., 21 dic. 2026). La maqueta v2 solo genera en menor.
