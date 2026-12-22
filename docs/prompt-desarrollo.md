@@ -261,7 +261,7 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
   Cómo hacerlo **[REVISAR]**:
   - las 10 son distintas entre sí (huella), no variantes de la misma;
-  - el desplegable abre una lista con desplazamiento dentro de la misma ventana, que no crece;
+  - **Pendiente de decidir con P.P. al empezar la parte 4:** si las 7 siguientes van en una lista con desplazamiento dentro de la ventana o si la ventana crece;
   - cada una de las 7 se escucha y se arrastra igual que las 3 primeras;
   - las 10 se guardan con el proyecto y entran en el historial;
   - la puntuación tiene en cuenta forma, color, voicing, variedad entre ellas y que no repitan nada del historial;
