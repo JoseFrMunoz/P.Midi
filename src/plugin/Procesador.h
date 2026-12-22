@@ -23,7 +23,7 @@ struct AjustesPlugin {
 class Procesador : public juce::AudioProcessor, public juce::ChangeBroadcaster {
 public:
     Procesador();
-    ~Procesador() override { *vivo_ = false; }
+    ~Procesador() override;
 
     // ---------------------------------------------------------------- AudioProcessor
     void prepareToPlay(double, int) override {}

@@ -1,5 +1,7 @@
 #include "Editor.h"
 
+#include "Traza.h"
+
 #include "informe.h"
 #include "teoria.h"
 
@@ -26,6 +28,7 @@ void textoEn(juce::Graphics& g, const juce::String& t, juce::Rectangle<int> r, j
 // ==================================================================== BotonIcono
 
 void BotonIcono::paintButton(juce::Graphics& g, bool encima, bool pulsado) {
+    PMIDI_AMBITO("BotonIcono::paint");
     const auto& p = aspecto_.p();
     auto r = getLocalBounds().toFloat();
     if (encima || pulsado) {
@@ -70,6 +73,7 @@ bool FilaOpcion::arrastrable(juce::Point<int> p) const {
 }
 
 void FilaOpcion::paint(juce::Graphics& g) {
+    PMIDI_AMBITO("Fila::paint");
     const auto& p = editor_.aspecto.p();
     const auto& a = editor_.aspecto;
     const bool encima = isMouseOver(true);
@@ -231,6 +235,7 @@ void PanelAjustes::resized() {
 }
 
 void PanelAjustes::paint(juce::Graphics& g) {
+    PMIDI_AMBITO("PanelAjustes::paint");
     const auto& p = editor_.aspecto.p();
     const auto& a = editor_.aspecto;
     const auto r = getLocalBounds().toFloat().reduced(0.5f);
@@ -420,6 +425,7 @@ void Contenido::actualizarFiltros() {
 }
 
 void Contenido::actualizarOpciones() {
+    PMIDI_AMBITO("actualizarOpciones");
     for (auto& f : filas_) f->repaint();
     repaint();
 }
@@ -444,6 +450,7 @@ void Contenido::resized() {
 }
 
 void Contenido::paint(juce::Graphics& g) {
+    PMIDI_AMBITO("Contenido::paint");
     const auto& p = editor_.aspecto.p();
     const auto& a = editor_.aspecto;
     g.fillAll(p.fondo);
@@ -506,6 +513,7 @@ void Contenido::paint(juce::Graphics& g) {
 }
 
 void Contenido::paintOverChildren(juce::Graphics& g) {
+    PMIDI_AMBITO("Contenido::paintOver");
     // Flecha del botón «Ajustes» y chispa del botón «Generar» (encima de los botones).
     if (panelConfig_) return;  // con la configuración abierta, el velo tapa los botones
     const auto& p = editor_.aspecto.p();
@@ -558,6 +566,7 @@ void Contenido::cerrarPaneles() {
 // ==================================================================== Editor
 
 Editor::Editor(Procesador& p) : juce::AudioProcessorEditor(p), proc(p), contenido_(*this) {
+    PMIDI_AMBITO("Editor::Editor");
     juce::PropertiesFile::Options o;
     o.applicationName = "P.Midi";
     o.folderName = "P.Midi";
@@ -585,12 +594,14 @@ Editor::Editor(Procesador& p) : juce::AudioProcessorEditor(p), proc(p), contenid
 }
 
 Editor::~Editor() {
+    PMIDI_AMBITO("~Editor");
     proc.removeChangeListener(this);
     contenido_.setLookAndFeel(nullptr);
     setLookAndFeel(nullptr);
 }
 
 void Editor::resized() {
+    PMIDI_AMBITO("Editor::resized");
     escala_ = getWidth() / static_cast<double>(Contenido::kAncho);
     contenido_.setTransform(juce::AffineTransform::scale(static_cast<float>(escala_)));
     contenido_.setBounds(0, 0, Contenido::kAncho, Contenido::kAlto);
@@ -617,11 +628,13 @@ void Editor::ponerEscala(double escala) {
 }
 
 void Editor::changeListenerCallback(juce::ChangeBroadcaster*) {
+    PMIDI_AMBITO("changeListener");
     contenido_.actualizarFiltros();
     contenido_.actualizarOpciones();
 }
 
 void Editor::timerCallback() {
+    PMIDI_AMBITO("timer");
     const double bpm = proc.bpmAnfitrion();
     if (std::abs(bpm - bpmMostrado_) > 1e-3) {
         bpmMostrado_ = bpm;

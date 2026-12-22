@@ -1,4 +1,5 @@
 build/
+build-*/
 *.wav
 *.mp3
 .DS_Store

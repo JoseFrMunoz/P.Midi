@@ -1,5 +1,7 @@
 #include "Procesador.h"
 
+#include "Traza.h"
+
 #include "BinaryData.h"
 #include "Editor.h"
 #include "midi.h"
@@ -54,7 +56,10 @@ juce::String sinRaros(juce::String s) {
 
 Procesador::Procesador()
     : juce::AudioProcessor(BusesProperties().withOutput("Salida", juce::AudioChannelSet::stereo(), true)),
-      reglas_(Reglas::cargarTexto(std::string(BinaryData::pmidi_reglas_json, BinaryData::pmidi_reglas_jsonSize))) {}
+      reglas_(Reglas::cargarTexto(std::string(BinaryData::pmidi_reglas_json, BinaryData::pmidi_reglas_jsonSize))) {
+    trazaIniciar();
+    PMIDI_TRAZA("Procesador creado");
+}
 
 bool Procesador::isBusesLayoutSupported(const BusesLayout& l) const {
     const auto& s = l.getMainOutputChannelSet();
@@ -70,9 +75,18 @@ void Procesador::processBlock(juce::AudioBuffer<float>& audio, juce::MidiBuffer&
             if (const auto bpm = pos->getBpm()) bpm_.store(*bpm);
 }
 
-juce::AudioProcessorEditor* Procesador::createEditor() { return new Editor(*this); }
+Procesador::~Procesador() {
+    PMIDI_TRAZA("~Procesador");
+    *vivo_ = false;
+}
+
+juce::AudioProcessorEditor* Procesador::createEditor() {
+    PMIDI_TRAZA("createEditor");
+    return new Editor(*this);
+}
 
 void Procesador::generar() {
+    PMIDI_AMBITO("generar");
     Peticion p;
     p.estilo = ajustes.estilo;
     p.tonica = ajustes.tonica;
@@ -93,6 +107,7 @@ void Procesador::generar() {
 }
 
 void Procesador::aplicarEstado(const AjustesPlugin& a, Resultado r) {
+    PMIDI_AMBITO("aplicarEstado");
     {
         const juce::ScopedLock l(cerrojo_);
         ajustes = a;
@@ -119,6 +134,7 @@ juce::File Procesador::midiTemporal(int opcion) const {
 }
 
 void Procesador::getStateInformation(juce::MemoryBlock& destino) {
+    PMIDI_AMBITO("getState");
     const juce::ScopedLock l(cerrojo_);
     json ops = json::array();
     for (const auto& o : resultado_.opciones) ops.push_back(opcionAJson(o));
@@ -136,6 +152,7 @@ void Procesador::getStateInformation(juce::MemoryBlock& destino) {
 }
 
 void Procesador::setStateInformation(const void* datos, int tam) {
+    PMIDI_AMBITO("setState");
     try {
         const auto j = json::parse(std::string(static_cast<const char*>(datos), static_cast<size_t>(tam)));
         AjustesPlugin a;
