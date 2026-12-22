@@ -19,7 +19,7 @@ Lo marcado como **[REVISAR]** es suposición mía y P.P. lo tiene que confirmar.
 >
 > **Antes de escribir nada, lee en este orden:** `CLAUDE.md`, `README.md`, `docs/decisiones.md`, `docs/prompt-desarrollo.md` (este archivo, entero), `docs/estudio/reglas-midis-pp.md`, `docs/estudio/acordes-por-estilo.md` y `docs/diseno/README.md` con sus capturas.
 >
-> **Parte que toca:** Parte 4 (las partes 1 a 3 están hechas: `docs/desarrollo/partes-1-a-3.md`). Haz solo esa parte. Al terminarla, prueba, resume qué hiciste, qué falta y qué es [REVISAR], y para. No empieces la siguiente sin el visto bueno de P.P.
+> **Parte que toca:** Parte 4, hecha el 22 dic. 2026 (`docs/desarrollo/parte-4.md`), pendiente del visto bueno de P.P. Las partes 1 a 3 están en `docs/desarrollo/partes-1-a-3.md`. Después toca la parte 5. Haz solo esa parte. Al terminarla, prueba, resume qué hiciste, qué falta y qué es [REVISAR], y para. No empieces la siguiente sin el visto bueno de P.P.
 >
 > **Reglas que no se saltan:**
 > - Las decisiones de `docs/decisiones.md` no se cambian sin preguntar.
@@ -248,7 +248,7 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
 ### Parte 4: funciones extra
 
-- Preescucha con un sintetizador interno al tempo de FL, con play y pausa por opción y silencio por capa. **Selector de sonido: sierra (por defecto, como en la página de escucha) o piano sencillo** (P.P., 22 dic. 2026).
+- Preescucha con un sintetizador interno al tempo de FL, con play y pausa por opción (el silencio por capa llegará con las capas). **Selector de sonido: sierra (por defecto, como en la página de escucha) o piano sencillo** (P.P., 22 dic. 2026).
 - **Sin botón «Rehacer»** (P.P., 22 dic. 2026): sería lo mismo que «Generar», que ya rehace las 3 opciones de cero.
 - **«Generar» busca durante 2 segundos** (P.P., 22 dic. 2026):
   - en ese tiempo genera cientos de candidatas y se queda con las 3 que mejor puntúan con las reglas de P.P.;
@@ -261,7 +261,7 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
   Cómo hacerlo **[REVISAR]**:
   - las 10 son distintas entre sí (huella), no variantes de la misma;
-  - **Pendiente de decidir con P.P. al empezar la parte 4:** si las 7 siguientes van en una lista con desplazamiento dentro de la ventana o si la ventana crece;
+  - **las 7 siguientes van en una lista con desplazamiento dentro de la ventana**, que no crece (P.P., 22 dic. 2026);
   - cada una de las 7 se escucha y se arrastra igual que las 3 primeras;
   - las 10 se guardan con el proyecto y entran en el historial;
   - la puntuación tiene en cuenta forma, color, voicing, variedad entre ellas y que no repitan nada del historial;
@@ -270,6 +270,7 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 - Bloqueo de compases (paso 10 del apartado 4).
 - Historial en disco: sobrevive al cerrar FL, recupera opciones antiguas y se puede borrar.
 - Huella contra el historial completo.
+- Cómo quedó hecho: `docs/desarrollo/parte-4.md`.
 
 ### Parte 5: pulido
 

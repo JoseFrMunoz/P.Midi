@@ -28,12 +28,12 @@ Plugin VST3 para FL Studio que genera **progresiones de acordes MIDI** con el es
 - Swing y humanización (por defecto 0 %: los proyectos de P.P. van cuantizados).
 - **Variedad** (0–100): 0 = pesos de P.P. tal cual, 50 = lo aprobado en la maqueta v6, 100 = más movimiento.
 
-## Pendiente (partes 4 y 5, y futuras versiones)
+## Estado (partes 4 y 5, y futuras versiones)
 
-- Parte 4:
+- Parte 4 (hecha el 22 dic. 2026, pendiente de probar en FL; `docs/desarrollo/parte-4.md`):
   - preescucha con selector de sonido (sierra o piano);
-  - «Generar» busca durante 2 segundos las 10 mejores opciones: se ven las 3 primeras y una flecha despliega las 7 siguientes;
-  - bloqueo de compases;
+  - «Generar» busca durante 2 segundos las 10 mejores opciones: se ven las 3 primeras y una flecha despliega una lista con las 7 siguientes;
+  - candados por compás;
   - historial en disco.
 - Parte 5: rendimiento e instrucciones de instalación.
 - Futuras versiones: selector de escala y modo; capas por encima de los acordes y un MIDI por capa.
@@ -97,4 +97,4 @@ build/pmidi_pruebas
 2. ✅ Aspecto visual (boceto v2)
 3. ✅ Estudio exhaustivo de estilos y productores con las referencias de P.P. (108 temas analizados)
 4. ✅ Prompt para Claude Code ([docs/prompt-desarrollo.md](docs/prompt-desarrollo.md))
-5. 🟡 Desarrollo por partes: 1 (motor), 2 (plugin mínimo) y 3 (interfaz) hechas; pendiente probarlas en FL. Faltan la 4 (preescucha, bloqueo, historial en disco) y la 5 (pulido)
+5. 🟡 Desarrollo por partes: 1 (motor), 2 (plugin mínimo) y 3 (interfaz) hechas; pendiente probarlas en FL. La 4 (búsqueda de 2 s, preescucha, candados, historial en disco) está hecha, pendiente de probar. Falta la 5 (pulido)

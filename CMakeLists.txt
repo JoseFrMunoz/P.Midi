@@ -81,6 +81,7 @@ if(PMIDI_PLUGIN)
         src/plugin/Procesador.cpp
         src/plugin/Editor.cpp
         src/plugin/Aspecto.cpp
+        src/plugin/Escucha.cpp
         src/plugin/Traza.cpp)
     target_compile_definitions(PMidi PUBLIC
         JUCE_WEB_BROWSER=0
@@ -110,8 +111,9 @@ if(PMIDI_PLUGIN)
             src/plugin/Procesador.cpp
             src/plugin/Editor.cpp
             src/plugin/Aspecto.cpp
+            src/plugin/Escucha.cpp
         src/plugin/Traza.cpp)
-        target_compile_definitions(PMidiCaptura PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+        target_compile_definitions(PMidiCaptura PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1)
         target_link_libraries(PMidiCaptura PRIVATE PMidiDatos pmidi_motor juce::juce_audio_utils juce::juce_gui_extra
                               juce::juce_recommended_config_flags)
     endif()

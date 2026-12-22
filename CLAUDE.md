@@ -14,7 +14,7 @@ Plugin para FL Studio que genera melodías MIDI desde cero. Lee primero:
 ## Cómo trabajar
 
 - Idioma: español. Frases cortas y directas.
-- Se trabaja por fases. Fases 1 (planteamiento), 2 (aspecto visual), 3 (estudio y análisis de 108 temas) y 4 (prompt de desarrollo) están hechas. Del desarrollo, las partes 1 a 3 están hechas (21 dic. 2026, `docs/desarrollo/partes-1-a-3.md`); falta probarlas en FL. Toca la parte 4.
+- Se trabaja por fases. Fases 1 (planteamiento), 2 (aspecto visual), 3 (estudio y análisis de 108 temas) y 4 (prompt de desarrollo) están hechas. Del desarrollo, las partes 1 a 3 (21 dic. 2026, `docs/desarrollo/partes-1-a-3.md`) y la 4 (22 dic. 2026, `docs/desarrollo/parte-4.md`) están hechas; falta probar la 4 en FL y el visto bueno de P.P. Después toca la parte 5.
 - El desarrollo se divide en partes. Al terminar cada parte, se prueba y **P.P. da el visto bueno antes de pasar a la siguiente**. No encadenes partes sin ese visto bueno.
 - Lo que sea suposición o invención tuya, márcalo como **[REVISAR]**.
 - **Siempre** ten en cuenta las reglas medidas en los proyectos de P.P. y la investigación de estilos, progresiones y acordes (`docs/estudio/`). Cada recurso nuevo se contrasta con ellas antes de usarlo (tabla «Recursos técnicos» en `reglas-midis-pp.md`).
