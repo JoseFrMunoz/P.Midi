@@ -61,7 +61,7 @@ src/cli/                        pmidi-cli: genera las opciones como .mid sin FL
 src/plugin/                     Plugin JUCE: procesador, ventana y aspecto
 pruebas/                        Pruebas del motor y páginas de escucha (pruebas/escucha/)
 herramientas/                   Compilar reglas, generar la escucha, capturas de la ventana
-.github/workflows/windows.yml   Compila el VST3 para Windows y pasa las pruebas
+.github/workflows/compilacion.yml  Compila en Windows y Linux, pasa las pruebas y pluginval
 third_party/                    nlohmann/json (MIT)
 ```
 

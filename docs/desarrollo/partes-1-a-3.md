@@ -30,8 +30,24 @@ P.P. pidió seguir sin parar hasta la parte 3, incluida, tomando las decisiones 
 - «Generar» crea 3 opciones. Al abrir el plugin por primera vez ya genera 3.
 - Cada opción se arrastra al Piano Roll o a la Playlist desde su mini piano roll o desde el asa (⋮⋮). Por dentro se escribe un `.mid` temporal en `%TEMP%\P.Midi\` y se arrastra como archivo.
 - Las opciones y los ajustes se guardan con el proyecto de FL. Al reabrirlo salen las mismas 3 opciones.
-- **pluginval** (herramienta de pruebas de plugins de Tracktion) lo valida en el nivel máximo (10): carga, ventana, procesado, guardado y recuperación del estado, también desde otro hilo. Pasa en Linux y se repite en cada compilación de Windows.
-- GitHub Actions (`.github/workflows/windows.yml`) compila en Windows el VST3, la versión independiente (`PMidi.exe`), `pmidi-cli` y las pruebas. El `.vst3` queda como artefacto descargable de cada ejecución.
+- **pluginval**, la herramienta de pruebas de plugins de Tracktion, lo valida en el nivel máximo (10):
+  - comprueba carga, ventana, procesado y guardado y recuperación del estado, también desde otro hilo;
+  - en Linux pasa entero, también con detectores de errores de memoria (ASan y UBSan);
+  - en Windows pasa todo menos las pruebas de ventana.
+- **Las pruebas de ventana en Windows** se quitan:
+  - en el Windows de GitHub, que no tiene pantalla, pluginval se cierra solo en «Editor Automation»;
+  - el registro del plugin muestra que en ese momento el plugin no hace nada: la ventana está abierta y su temporizador va bien;
+  - pluginval avisa de que esas pruebas pueden fallar en sistemas sin pantalla.
+  
+  **[REVISAR]** Hay que confirmarlo abriendo la ventana en FL.
+- GitHub Actions (`.github/workflows/compilacion.yml`):
+  - en Windows compila el VST3, la versión independiente (`PMidi.exe`), `pmidi-cli` y las pruebas;
+  - en Linux, las pruebas y pluginval con ventana;
+  - el `.vst3` de Windows queda como artefacto descargable de cada ejecución.
+- **Registro de diagnóstico:**
+  - si la variable de entorno `PMIDI_TRAZA` apunta a un archivo, el plugin apunta ahí cada paso de la ventana y, si falla, la pila;
+  - sin la variable no hace nada;
+  - sirve si FL se cierra con el plugin.
 
 ## Parte 3: interfaz completa
 
@@ -72,7 +88,7 @@ P.P. pidió seguir sin parar hasta la parte 3, incluida, tomando las decisiones 
 
 ## Cómo instalarlo en FL (Windows)
 
-1. Abre la pestaña **Actions** del repositorio en GitHub. Elige la última ejecución verde de «Windows» en la rama `claude/wizardly-cori-896lzn` y descarga el artefacto **PMidi-vst3-windows**.
+1. Abre la pestaña **Actions** del repositorio en GitHub. Elige la última ejecución verde de «Compilación» en la rama `claude/wizardly-cori-896lzn` y descarga el artefacto **PMidi-vst3-windows**.
 2. Descomprímelo. Copia la carpeta `PMidi.vst3` entera en `C:\Program Files\Common Files\VST3\`.
 3. En FL: *Options → Manage plugins → Find installed plugins*. «P.Midi» aparece como generador.
 4. Añádelo al Channel Rack. Abre su ventana, pulsa «Generar» y arrastra una opción al Piano Roll o a la Playlist.

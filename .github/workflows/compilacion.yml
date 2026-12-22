@@ -1,6 +1,6 @@
 # Compila P.Midi para Windows (VST3 y versión independiente), pasa las pruebas del motor
 # y deja el .vst3 como artefacto descargable de la ejecución.
-name: Windows
+name: Compilación
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  compilar:
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +55,10 @@ jobs:
           New-Item -ItemType Directory -Force pluginval-informe | Out-Null
           Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
           Expand-Archive pluginval.zip -DestinationPath pluginval
-          ./pluginval/pluginval.exe --strictness-level 10 --validate-in-process --verbose --output-dir pluginval-informe "build/PMidi_artefacts/Release/VST3/PMidi.vst3"
+          # Sin las pruebas de ventana: en el Windows de GitHub (sin pantalla) pluginval se cierra solo
+          # en «Editor Automation» sin que el plugin esté haciendo nada (visto con PMIDI_TRAZA).
+          # Las pruebas de ventana se pasan en el trabajo de Linux, con pantalla virtual.
+          ./pluginval/pluginval.exe --strictness-level 10 --skip-gui-tests --validate-in-process --verbose --output-dir pluginval-informe "build/PMidi_artefacts/Release/VST3/PMidi.vst3"
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Subir el informe de pluginval
@@ -70,3 +73,35 @@ jobs:
         if: failure()
         shell: pwsh
         run: Get-Content pluginval-informe/traza.txt -Tail 80
+
+  # Linux: mismas pruebas y pluginval completo, con las pruebas de ventana en una pantalla virtual.
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependencias de JUCE
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libfreetype-dev libfontconfig1-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev libgl1-mesa-dev xvfb
+
+      - name: Caché de JUCE y Catch2
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: deps-${{ runner.os }}-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configurar
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPMIDI_PRUEBAS=ON -DPMIDI_PLUGIN=ON
+
+      - name: Compilar
+        run: cmake --build build --target PMidi_VST3 pmidi-cli pmidi_pruebas
+
+      - name: Pruebas del motor
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Validar el VST3 con pluginval (con ventana)
+        run: |
+          curl -sSfL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Linux.zip
+          unzip -q pluginval.zip -d pluginval
+          xvfb-run -a ./pluginval/pluginval --strictness-level 10 --validate-in-process --verbose build/PMidi_artefacts/Release/VST3/PMidi.vst3
