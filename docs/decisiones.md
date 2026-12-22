@@ -82,7 +82,8 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - [ ] **Parte 4 (P.P., 22 dic. 2026):**
   - selector de sonido de la preescucha: sierra o piano;
   - sin botón «Rehacer»: hace lo mismo que «Generar»;
-  - «Generar» busca durante **2 segundos**: genera cientos de candidatas y se queda con las 3 que mejor puntúan con las reglas.
+  - «Generar» busca durante **2 segundos**: genera cientos de candidatas y se queda con las 10 que mejor puntúan con las reglas;
+  - se ven las 3 mejores y, con una flecha debajo, se despliegan las 7 siguientes.
 - [ ] **Futuras versiones:** selector de escala y de modo (menor o mayor) en el plugin (P.P., 21 dic. 2026). La maqueta v2 solo genera en menor.
 
 ## Desarrollo de las partes 1 a 3 (21 dic. 2026, noche)

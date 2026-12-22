@@ -254,8 +254,17 @@ Cada parte termina con pruebas y el visto bueno de P.P.
   - en ese tiempo genera cientos de candidatas y se queda con las 3 que mejor puntúan con las reglas de P.P.;
   - busca siempre el mejor resultado, con riqueza dentro de sus reglas, no complejidad a cualquier precio (la v3 tuvo «demasiado movimiento»).
 
+- **Las 10 mejores, con desplegable** (P.P., 22 dic. 2026):
+  - de la búsqueda se guardan las 10 mejores;
+  - al principio se ven solo las 3 mejores, como ahora;
+  - debajo, una flecha despliega las 7 siguientes (de la 4.ª a la 10.ª).
+
   Cómo hacerlo **[REVISAR]**:
-  - la puntuación tiene en cuenta forma, color, voicing, variedad entre las 3 y que no repitan nada del historial;
+  - las 10 son distintas entre sí (huella), no variantes de la misma;
+  - el desplegable abre una lista con desplazamiento dentro de la misma ventana, que no crece;
+  - cada una de las 7 se escucha y se arrastra igual que las 3 primeras;
+  - las 10 se guardan con el proyecto y entran en el historial;
+  - la puntuación tiene en cuenta forma, color, voicing, variedad entre ellas y que no repitan nada del historial;
   - la ventana muestra el progreso;
   - se hace en un hilo aparte, para no congelar FL.
 - Bloqueo de compases (paso 10 del apartado 4).
