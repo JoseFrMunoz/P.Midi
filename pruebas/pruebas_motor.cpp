@@ -1,6 +1,7 @@
 // Pruebas del motor de P.Midi (parte 1: solo acordes, estructura 4 + 4).
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
 #include <map>
 #include <set>
 

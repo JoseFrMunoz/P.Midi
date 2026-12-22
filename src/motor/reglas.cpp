@@ -1,5 +1,6 @@
 #include "reglas.h"
 
+#include <charconv>
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
@@ -17,6 +18,13 @@ Pesos pesos(const json& j) {
     if (j.is_object())
         for (const auto& [k, v] : j.items()) p[k] = v.get<double>();
     return p;
+}
+
+// Número con punto decimal, sin depender del idioma del sistema (FL en español usaría la coma).
+double numero(const std::string& s) {
+    double v = 0;
+    std::from_chars(s.data(), s.data() + s.size(), v);
+    return v;
 }
 
 std::string unir(const std::vector<std::string>& s, size_t n) {
@@ -70,7 +78,7 @@ Reglas Reglas::cargarTexto(const std::string& texto) {
         s.pct_dos_acordes = e.value("pct_dos_acordes", 25.0);
         const auto& ri = e.at("ritmo");
         for (size_t i = 0; i < 16; ++i) s.pos16[i] = ri.at("pos16").at(i).get<double>();
-        for (const auto& [k, v] : ri.at("duracion_negras").items()) s.duracion_negras[std::stod(k)] = v.get<double>();
+        for (const auto& [k, v] : ri.at("duracion_negras").items()) s.duracion_negras[numero(k)] = v.get<double>();
         s.golpes_mediana = ri.value("golpes_mediana", 1.0);
         const auto& vo = e.at("voicing");
         for (const auto& [k, v] : vo.at("notas_distintas").items()) s.notas_voicing[std::stoi(k)] = v.get<double>();

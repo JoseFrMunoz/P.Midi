@@ -23,7 +23,7 @@ struct AjustesPlugin {
 class Procesador : public juce::AudioProcessor, public juce::ChangeBroadcaster {
 public:
     Procesador();
-    ~Procesador() override = default;
+    ~Procesador() override { *vivo_ = false; }
 
     // ---------------------------------------------------------------- AudioProcessor
     void prepareToPlay(double, int) override {}
@@ -69,7 +69,10 @@ private:
     Historial historial_;
     Resultado resultado_;
     std::atomic<double> bpm_{0};
-    double bpmResultado_ = 140;
+    // Opciones y ajustes se tocan en el hilo de mensajes; FL puede guardar el estado desde otro hilo.
+    juce::CriticalSection cerrojo_;
+    std::shared_ptr<bool> vivo_ = std::make_shared<bool>(true);
+    void aplicarEstado(const AjustesPlugin& a, Resultado r);
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Procesador)
 };

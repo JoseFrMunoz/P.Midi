@@ -84,8 +84,21 @@ void Procesador::generar() {
     p.variedad = ajustes.variedad;
     p.semilla = static_cast<uint64_t>(juce::Random::getSystemRandom().nextInt64()) ^
                 static_cast<uint64_t>(juce::Time::getHighResolutionTicks());
-    resultado_ = Generador(reglas_).generar(p, &historial_);
-    bpmResultado_ = p.bpm;
+    auto r = Generador(reglas_).generar(p, &historial_);
+    {
+        const juce::ScopedLock l(cerrojo_);
+        resultado_ = std::move(r);
+    }
+    sendChangeMessage();
+}
+
+void Procesador::aplicarEstado(const AjustesPlugin& a, Resultado r) {
+    {
+        const juce::ScopedLock l(cerrojo_);
+        ajustes = a;
+        resultado_ = std::move(r);
+    }
+    for (const auto& o : resultado_.opciones) historial_.anadir(o.huella);
     sendChangeMessage();
 }
 
@@ -106,6 +119,7 @@ juce::File Procesador::midiTemporal(int opcion) const {
 }
 
 void Procesador::getStateInformation(juce::MemoryBlock& destino) {
+    const juce::ScopedLock l(cerrojo_);
     json ops = json::array();
     for (const auto& o : resultado_.opciones) ops.push_back(opcionAJson(o));
     const json j = {{"version", 1},
@@ -135,10 +149,15 @@ void Procesador::setStateInformation(const void* datos, int tam) {
         a.variedad = j.value("variedad", a.variedad);
         Resultado r;
         for (const auto& o : j.value("opciones", json::array())) r.opciones.push_back(opcionDeJson(o));
-        ajustes = a;
-        resultado_ = std::move(r);
-        for (const auto& o : resultado_.opciones) historial_.anadir(o.huella);
-        sendChangeMessage();
+        if (juce::MessageManager::getInstance()->isThisTheMessageThread()) {
+            aplicarEstado(a, std::move(r));
+        } else {  // la ventana lee las opciones en el hilo de mensajes: se aplica allí
+            std::weak_ptr<bool> vivo = vivo_;
+            auto compartido = std::make_shared<Resultado>(std::move(r));
+            juce::MessageManager::callAsync([this, vivo, a, compartido] {
+                if (const auto v = vivo.lock(); v && *v) aplicarEstado(a, std::move(*compartido));
+            });
+        }
     } catch (const std::exception&) {
         // Estado dañado o de otra versión: se empieza de cero.
     }

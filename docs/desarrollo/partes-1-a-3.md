@@ -30,6 +30,7 @@ P.P. pidió seguir sin parar hasta la parte 3, incluida, tomando las decisiones 
 - «Generar» crea 3 opciones. Al abrir el plugin por primera vez ya genera 3.
 - Cada opción se arrastra al Piano Roll o a la Playlist desde su mini piano roll o desde el asa (⋮⋮). Por dentro se escribe un `.mid` temporal en `%TEMP%\P.Midi\` y se arrastra como archivo.
 - Las opciones y los ajustes se guardan con el proyecto de FL. Al reabrirlo salen las mismas 3 opciones.
+- **pluginval** (herramienta de pruebas de plugins de Tracktion) lo valida en el nivel máximo (10): carga, ventana, procesado, guardado y recuperación del estado, también desde otro hilo. Pasa en Linux y se repite en cada compilación de Windows.
 - GitHub Actions (`.github/workflows/windows.yml`) compila en Windows el VST3, la versión independiente (`PMidi.exe`), `pmidi-cli` y las pruebas. El `.vst3` queda como artefacto descargable de cada ejecución.
 
 ## Parte 3: interfaz completa
