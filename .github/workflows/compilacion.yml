@@ -59,7 +59,19 @@ jobs:
           # en «Editor Automation» sin que el plugin esté haciendo nada (visto con PMIDI_TRAZA).
           # Las pruebas de ventana se pasan en el trabajo de Linux, con pantalla virtual.
           ./pluginval/pluginval.exe --strictness-level 10 --skip-gui-tests --validate-in-process --verbose --output-dir pluginval-informe "build/PMidi_artefacts/Release/VST3/PMidi.vst3"
-          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $codigo = $LASTEXITCODE
+          Write-Host ("pluginval terminó con el código {0} (0x{0:X8})" -f $codigo)
+          if ($codigo -ne 0) { exit 1 }
+
+      - name: Diagnóstico de pluginval (proceso aparte, sin traza)
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          ./pluginval/pluginval.exe --strictness-level 10 --skip-gui-tests "build/PMidi_artefacts/Release/VST3/PMidi.vst3" | Select-Object -Last 5
+          Write-Host ("Código: {0} (0x{0:X8})" -f $LASTEXITCODE)
+          ./pluginval/pluginval.exe --strictness-level 10 --validate-in-process --verbose "build/PMidi_artefacts/Release/VST3/PMidi.vst3" | Select-Object -Last 8
+          Write-Host ("Con ventana, en proceso: {0} (0x{0:X8})" -f $LASTEXITCODE)
 
       - name: Subir el informe de pluginval
         if: always()

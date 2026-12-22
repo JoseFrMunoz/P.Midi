@@ -1,7 +1,6 @@
 #include "Traza.h"
 
 #include <cstdio>
-#include <exception>
 #include <mutex>
 
 namespace pmidi {
@@ -36,19 +35,7 @@ void escribir(const char* texto) {
 
 void trazaIniciar() {
     static std::once_flag una;
-    std::call_once(una, [] {
-        if (!archivo()) return;
-        escribir("traza activa");
-        juce::SystemStats::setApplicationCrashHandler([](void*) {
-            escribir("FALLO (excepción del sistema). Pila:");
-            escribir(juce::SystemStats::getStackBacktrace().toRawUTF8());
-        });
-        std::set_terminate([] {
-            escribir("FALLO (std::terminate). Pila:");
-            escribir(juce::SystemStats::getStackBacktrace().toRawUTF8());
-            std::abort();
-        });
-    });
+    std::call_once(una, [] { escribir("traza activa"); });
 }
 
 void traza(const char* texto) { escribir(texto); }

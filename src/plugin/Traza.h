@@ -1,5 +1,6 @@
 #pragma once
 // Registro de diagnóstico. Solo se activa si la variable de entorno PMIDI_TRAZA apunta a un archivo.
+// No instala manejadores de fallos: quedarían colgando al descargar el plugin.
 // Sirve para ver dónde se para el plugin en máquinas sin depurador (CI de Windows, el PC de P.P.).
 #include <juce_events/juce_events.h>
 
