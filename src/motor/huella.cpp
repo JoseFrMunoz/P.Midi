@@ -1,10 +1,27 @@
 #include <algorithm>
+#include <set>
 #include <sstream>
 
 #include "historial.h"
 #include "melodia.h"
 
 namespace pmidi {
+
+Huella calcularHuella(const Opcion& o) {
+    Huella h;
+    h.estilo = o.estilo;
+    h.tonica = o.tonica;
+    std::ostringstream p;
+    for (int m = 0; m < 2 * kCompases; ++m) {  // acorde por medio compás
+        for (const auto& a : o.acordes)
+            if (a.inicio <= 2 * m && 2 * m < a.inicio + a.duracion) p << (m ? " " : "") << a.grado << ':' << a.tipo;
+    }
+    h.progresion = p.str();
+    std::set<int> r;
+    for (const auto& n : o.notas) r.insert(n.inicio / kSemicorchea);
+    h.ritmo.assign(r.begin(), r.end());
+    return h;
+}
 
 std::string Huella::clave() const {
     std::ostringstream s;

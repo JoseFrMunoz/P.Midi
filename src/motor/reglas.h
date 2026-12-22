@@ -43,6 +43,17 @@ struct Ajustes {
     double factor_dos_acordes = 1.9, max_pct_dos_acordes = 60, partir_factor = 0.8;
     double peso_simples = 0.5, prob_inversion_A2 = 0.4;
     int max_tiempos_acorde = 8, grave_minimo = 50;
+
+    // Puntuación de la búsqueda (parte 4). [REVISAR]
+    Pesos peso_puntuacion = {{"armonia", 0.30}, {"riqueza", 0.25}, {"ritmo", 0.15},
+                             {"voces", 0.15},   {"estructura", 0.10}, {"equilibrio", 0.05}};
+    std::map<int, double> punto_acordes_distintos = {{1, 0.15}, {2, 0.8}, {3, 1.0}, {4, 0.95}};
+    // Al elegir: puntos que se restan por cada opción ya elegida con la misma forma, variación de 5–8,
+    // acorde de entrada o número de acordes distintos. Así la lista no sale cortada por el mismo patrón.
+    Pesos diversidad = {{"forma", 3.0}, {"variacion", 2.5}, {"inicio", 1.5}, {"distintos", 1.0}};
+    double color_extra = 10;            // % de color por encima de lo medido en P.P. («más riqueza»)
+    double golpes_min = 1.5, golpes_max = 3.0;  // golpes por compás sin penalización
+    double parecido_max = 0.7;          // parecido máximo entre dos opciones de la misma lista
 };
 
 class Reglas {

@@ -17,6 +17,7 @@
 #include "../motor/historial.h"
 #include "../motor/informe.h"
 #include "../motor/midi.h"
+#include "../motor/puntuacion.h"
 #include "../motor/teoria.h"
 #include "nlohmann/json.hpp"
 
@@ -35,8 +36,16 @@ void ayuda() {
         "  --semilla N       misma semilla = mismo resultado (por defecto 1)\n"
         "  --historial RUTA  archivo de historial (lo lee y lo amplía)\n"
         "  --lote N          media del informe sobre N generaciones (no guarda MIDI)\n"
+        "  --busqueda SEG    busca durante SEG segundos y guarda las 10 mejores (como «Generar» en el plugin)\n"
+        "  --candidatas N    con --busqueda 0: busca entre exactamente N candidatas (resultado repetible)\n"
         "  --salida DIR      carpeta de los .mid, caso.json e informe.txt (por defecto salida/)\n";
 }
+
+const Reglas*& reglasPtr() {
+    static const Reglas* r = nullptr;
+    return r;
+}
+const Reglas& reglasActuales() { return *reglasPtr(); }
 
 std::string conDecimales(double x, int n = 1) {
     std::ostringstream s;
@@ -49,7 +58,11 @@ std::string textoAcorde(const Acorde& a) { return simbolo(a.grado, a.tipo) + " (
 std::string informeOpcion(int i, const Opcion& o) {
     const auto m = medir(o);
     std::ostringstream s;
-    s << "Opción " << i + 1 << " (ritmo " << o.ritmo << ")\n  ";
+    const auto pt = puntuar(o, reglasActuales());
+    s << "Opción " << i + 1 << " (ritmo " << o.ritmo << ") · puntuación " << conDecimales(pt.total) << " (armonía "
+      << conDecimales(pt.armonia, 2) << ", riqueza " << conDecimales(pt.riqueza, 2) << ", ritmo " << conDecimales(pt.ritmo, 2)
+      << ", voces " << conDecimales(pt.voces, 2) << ", estructura " << conDecimales(pt.estructura, 2) << ", equilibrio "
+      << conDecimales(pt.equilibrio, 2) << ")\n  ";
     for (size_t k = 0; k < o.acordes.size(); ++k) {
         s << (k == 0 ? "" : o.acordes[k].inicio == 16 ? "  ‖  " : " – ") << textoAcorde(o.acordes[k]);
     }
@@ -102,6 +115,7 @@ int main(int argc, char** argv) {
 
     try {
         const Reglas reglas = Reglas::cargarArchivo(valor("reglas", "reglas/pmidi_reglas.json"));
+        reglasPtr() = &reglas;
         Peticion p;
         p.estilo = valor("estilo", "trap");
         p.tonica = notaDesdeTexto(valor("tonica", "C"));
@@ -117,13 +131,25 @@ int main(int argc, char** argv) {
 
         if (arg.count("lote")) {
             const int n = std::stoi(arg["lote"]);
-            double distintos = 0, partidos = 0, iguales = 0, golpes = 0, color = 0;
+            double distintos = 0, partidos = 0, iguales = 0, golpes = 0, color = 0, puntos = 0;
             int fuera = 0, total = 0;
             for (int i = 0; i < n; ++i) {
                 Peticion q = p;
                 q.semilla = p.semilla + static_cast<uint64_t>(i);
-                for (const auto& o : gen.generar(q, h).opciones) {
+                Resultado res;
+                if (arg.count("busqueda")) {
+                    Busqueda b;
+                    b.segundos = std::stod(arg["busqueda"]);
+                    if (arg.count("candidatas")) b.minimo = std::stoi(arg["candidatas"]);
+                    b.cuantas = kOpciones;
+                    res = gen.buscar(q, b, h);
+                    if (h) for (const auto& o : res.opciones) h->anadir(o.huella);
+                } else {
+                    res = gen.generar(q, h);
+                }
+                for (const auto& o : res.opciones) {
                     const auto m = medir(o);
+                    puntos += puntuar(o, reglas).total;
                     distintos += m.distintosEnA;
                     partidos += m.compasesPartidos;
                     iguales += m.compasesIgualesEnA2;
@@ -139,9 +165,20 @@ int main(int argc, char** argv) {
                       << "  compases de 5–8 iguales a 1–4: " << conDecimales(iguales / total, 2) << "/4\n"
                       << "  golpes por compás: " << conDecimales(golpes / total, 2) << "\n"
                       << "  acordes con 7.ª o más: " << conDecimales(color / total, 1) << " %\n"
-                      << "  notas fuera de la escala: " << fuera << "\n";
+                      << "  notas fuera de la escala: " << fuera << "\n"
+                      << "  puntuación media: " << conDecimales(puntos / total, 1) << "\n";
         } else {
-            const Resultado r = gen.generar(p, h);
+            Resultado r;
+            if (arg.count("busqueda")) {
+                Busqueda b;
+                b.segundos = std::stod(arg["busqueda"]);
+                if (arg.count("candidatas")) b.minimo = std::stoi(arg["candidatas"]);
+                r = gen.buscar(p, b, h);
+                if (h) for (const auto& o : r.opciones) h->anadir(o.huella);
+                std::cout << "Búsqueda: " << r.candidatas << " candidatas\n";
+            } else {
+                r = gen.generar(p, h);
+            }
             const fs::path salida = valor("salida", "salida");
             fs::create_directories(salida);
             std::ostringstream inf;

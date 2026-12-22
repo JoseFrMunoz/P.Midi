@@ -20,6 +20,8 @@ add_library(pmidi_motor STATIC
     src/motor/huella.cpp
     src/motor/informe.cpp
     src/motor/midi.cpp
+    src/motor/puntuacion.cpp
+    src/motor/serializacion.cpp
     src/motor/reglas.cpp
     src/motor/teoria.cpp
 )

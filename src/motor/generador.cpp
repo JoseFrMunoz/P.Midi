@@ -14,6 +14,7 @@
 #include "generador.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <map>
 #include <set>
@@ -21,6 +22,8 @@
 #include <stdexcept>
 
 #include "aleatorio.h"
+#include "informe.h"
+#include "puntuacion.h"
 #include "teoria.h"
 
 namespace pmidi {
@@ -101,7 +104,7 @@ public:
         const bool amplio = indice == 0;
         o.ritmo = amplio ? "amplio" : "estilo";
         o.notas = sinSolapes(capaAcordes(o.acordes, amplio));
-        o.huella = huella(o);
+        o.huella = calcularHuella(o);
         return o;
     }
 
@@ -575,23 +578,6 @@ private:
         return out;
     }
 
-    // ---------------------------------------------------------------- huella
-    static Huella huella(const Opcion& o) {
-        Huella h;
-        h.estilo = o.estilo;
-        h.tonica = o.tonica;
-        std::ostringstream p;
-        for (int m = 0; m < 2 * kCompases; ++m) {  // acorde por medio compás
-            for (const auto& a : o.acordes)
-                if (a.inicio <= 2 * m && 2 * m < a.inicio + a.duracion) p << (m ? " " : "") << a.grado << ':' << a.tipo;
-        }
-        h.progresion = p.str();
-        std::set<int> r;
-        for (const auto& n : o.notas) r.insert(n.inicio / kSemicorchea);
-        h.ritmo.assign(r.begin(), r.end());
-        return h;
-    }
-
     const Reglas& reglas_;
     const Estilo& e_;
     const Ajustes aj_;
@@ -629,7 +615,218 @@ std::string claveProgresion(const Opcion& o) {
     return s;
 }
 
+// Une una opción con candados y una candidata: los compases con candado salen de `base` y el resto de
+// `nueva`. Los tramos se cortan en los límites; si un acorde venía sonando, se vuelve a tocar al empezar el tramo.
+Opcion empalmar(const Opcion& base, const Opcion& nueva, int bloqueados) {
+    Opcion o;
+    o.estilo = base.estilo;
+    o.tonica = base.tonica;
+    o.forma = base.forma;
+    o.variacion = "con candados";
+    o.ritmo = base.ritmo;
+    o.bloqueados = bloqueados & 0xFF;
+    for (int c0 = 0; c0 < kCompases;) {
+        const bool fijo = (bloqueados >> c0) & 1;
+        int c1 = c0 + 1;
+        while (c1 < kCompases && (((bloqueados >> c1) & 1) != 0) == fijo) ++c1;
+        const Opcion& src = fijo ? base : nueva;
+        const int t0 = 4 * c0, t1 = 4 * c1;  // tiempos
+        for (const auto& a : src.acordes) {
+            const int ini = std::max(a.inicio, t0), fin = std::min(a.inicio + a.duracion, t1);
+            if (fin <= ini) continue;
+            Acorde x = a;
+            x.inicio = ini;
+            x.duracion = fin - ini;
+            o.acordes.push_back(x);
+        }
+        const int k0 = t0 * kPPQ, k1 = t1 * kPPQ;  // ticks
+        for (const auto& n : src.notas) {
+            const int ini = std::max(n.inicio, k0), fin = std::min(n.inicio + n.duracion, k1);
+            if (fin - ini < kPPQ / 16) continue;
+            Nota x = n;
+            x.inicio = ini;
+            x.duracion = fin - ini;
+            o.notas.push_back(x);
+        }
+        c0 = c1;
+    }
+    std::sort(o.acordes.begin(), o.acordes.end(), [](const Acorde& a, const Acorde& b) { return a.inicio < b.inicio; });
+    o.notas = Motor::sinSolapes(std::move(o.notas));
+    o.huella = calcularHuella(o);
+    return o;
+}
+
 }  // namespace
+
+Resultado Generador::buscar(const Peticion& p, const Busqueda& b, const Historial* historial) const {
+    const Estilo& e = reglas_.estilo(p.estilo);
+    if (p.tonica < 0 || p.tonica > 11) throw std::invalid_argument("tónica fuera de 0..11");
+    Aleatorio rnd(p.semilla);
+    Motor motor(reglas_, e, p, rnd);
+    const int cuantas = std::max(1, b.cuantas);
+    const int minimo = b.maximo > 0 ? std::min(b.minimo, b.maximo) : b.minimo;
+
+    // ---- 1. candidatas: generar y puntuar mientras haya tiempo
+    struct Cand {
+        Opcion o;
+        std::string clave;
+    };
+    std::vector<Cand> cands;
+    Resultado r;
+    const auto t0 = std::chrono::steady_clock::now();
+    for (int n = 0;; ++n) {
+        const double t = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+        const bool seguir = n < minimo || (t < b.segundos && (b.maximo <= 0 || n < b.maximo));
+        if (!seguir) break;
+        if (b.progreso && n % 8 == 0) {
+            const double frac = b.segundos > 0 ? std::min(1.0, t / b.segundos) : (minimo ? double(n) / minimo : 1.0);
+            if (!b.progreso(frac, n)) {
+                r.cancelada = true;
+                r.candidatas = n;
+                return r;
+            }
+        }
+        Opcion o = motor.opcion(n % 3 == 0 ? 0 : 1);  // una de cada 3, con ritmo amplio
+        o.puntuacion = puntuar(o, reglas_).total;
+        std::string clave = claveProgresion(o);
+        cands.push_back({std::move(o), std::move(clave)});
+    }
+    r.candidatas = static_cast<int>(cands.size());
+    std::stable_sort(cands.begin(), cands.end(), [](const Cand& x, const Cand& y) { return x.o.puntuacion > y.o.puntuacion; });
+
+    // ---- 2. elegir: las mejores, distintas entre sí y nuevas frente al historial
+    std::vector<Opcion> lista(static_cast<size_t>(cuantas));
+    std::vector<bool> lleno(static_cast<size_t>(cuantas), false);
+    std::vector<bool> usada(cands.size(), false);
+    std::set<std::string> claves;
+    std::vector<Huella> elegidas;
+    const double parecidoMax = reglas_.ajustes.parecido_max;
+    bool parecidaAlHistorial = false;
+    auto choca = [&](const Opcion& o, const std::string& clave, int nivel) {
+        if (claves.count(clave)) return true;
+        if (historial && historial->existe(o.huella)) return true;
+        if (nivel < 1 && historial && historial->contiene(o.huella)) return true;
+        if (nivel < 2)
+            for (const auto& h : elegidas)
+                if (parecido(h, o.huella) > parecidoMax) return true;
+        return false;
+    };
+    auto tomar = [&](size_t puesto, Opcion o, const std::string& clave) {
+        if (historial && historial->contiene(o.huella)) parecidaAlHistorial = true;
+        claves.insert(clave);
+        elegidas.push_back(o.huella);
+        lista[puesto] = std::move(o);
+        lleno[puesto] = true;
+    };
+
+    // Puestos con candados: la mejor candidata para lo que no tiene candado.
+    bool candadosIgnorados = false;
+    for (size_t i = 0; i < b.anteriores.size() && i < lista.size(); ++i) {
+        const Opcion& base = b.anteriores[i];
+        if (!(base.bloqueados & 0xFF)) continue;
+        if (base.estilo != p.estilo || base.tonica != p.tonica) {
+            candadosIgnorados = true;
+            continue;
+        }
+        if ((base.bloqueados & 0xFF) == 0xFF) {  // todo con candado: se queda igual
+            Opcion o = base;
+            tomar(i, std::move(o), claveProgresion(base));
+            continue;
+        }
+        int mejor = -1;
+        double mejorPts = -1;
+        Opcion mejorOp;
+        const size_t limite = std::min<size_t>(cands.size(), 400);  // las 400 mejores bastan
+        for (int nivel = 0; nivel < 3 && mejor < 0; ++nivel)
+            for (size_t c = 0; c < limite; ++c) {
+                if (usada[c]) continue;
+                Opcion x = empalmar(base, cands[c].o, base.bloqueados);
+                x.puntuacion = puntuar(x, reglas_).total;
+                if (x.puntuacion <= mejorPts) continue;
+                if (choca(x, claveProgresion(x), nivel)) continue;
+                mejor = static_cast<int>(c);
+                mejorPts = x.puntuacion;
+                mejorOp = std::move(x);
+            }
+        if (mejor < 0) {  // no hay candidatas: se queda como estaba
+            tomar(i, base, claveProgresion(base));
+            continue;
+        }
+        usada[static_cast<size_t>(mejor)] = true;
+        Opcion nueva = cands[static_cast<size_t>(mejor)].o;
+        interpretar(nueva, p);
+        Opcion final = empalmar(base, nueva, base.bloqueados);
+        final.puntuacion = mejorPts;
+        tomar(i, std::move(final), claveProgresion(mejorOp));
+    }
+
+    // Puestos libres: la 1.ª (si está libre) es la mejor con ritmo amplio; luego, por puntuación.
+    std::vector<size_t> libres;
+    for (size_t i = 0; i < lista.size(); ++i)
+        if (!lleno[i]) libres.push_back(i);
+    // Diversidad: cada opción ya elegida con la misma forma, variación, acorde de entrada o número de acordes
+    // distintos resta puntos a las demás candidatas.
+    const auto& dv = reglas_.ajustes.diversidad;
+    auto pesoDv = [&](const char* k) {
+        const auto it = dv.find(k);
+        return it == dv.end() ? 0.0 : it->second;
+    };
+    struct Rasgos {
+        std::string forma, variacion, inicio;
+        int distintos = 0;
+    };
+    auto rasgos = [](const Opcion& o) {
+        return Rasgos{o.forma, claveVariacion(o.variacion),
+                      o.acordes.empty() ? "" : o.acordes.front().grado + ":" + o.acordes.front().tipo,
+                      medir(o).distintosEnA};
+    };
+    std::vector<Rasgos> rasgosCand(cands.size());
+    for (size_t c = 0; c < cands.size(); ++c) rasgosCand[c] = rasgos(cands[c].o);
+    std::vector<Rasgos> rasgosElegidas;
+    for (size_t i = 0; i < lista.size(); ++i)
+        if (lleno[i]) rasgosElegidas.push_back(rasgos(lista[i]));
+    auto efectiva = [&](size_t c) {
+        double pts = cands[c].o.puntuacion;
+        const auto& x = rasgosCand[c];
+        for (const auto& y : rasgosElegidas) {
+            if (x.forma == y.forma) pts -= pesoDv("forma");
+            if (x.variacion == y.variacion) pts -= pesoDv("variacion");
+            if (x.inicio == y.inicio) pts -= pesoDv("inicio");
+            if (x.distintos == y.distintos) pts -= pesoDv("distintos");
+        }
+        return pts;
+    };
+    auto siguiente = [&](bool soloAmplio) -> int {
+        std::vector<std::pair<double, size_t>> orden;
+        for (size_t c = 0; c < cands.size(); ++c)
+            if (!usada[c] && (!soloAmplio || cands[c].o.ritmo == "amplio")) orden.push_back({efectiva(c), c});
+        std::stable_sort(orden.begin(), orden.end(), [](const auto& a, const auto& b2) { return a.first > b2.first; });
+        for (int nivel = 0; nivel < 3; ++nivel)
+            for (const auto& [pts, c] : orden)
+                if (!choca(cands[c].o, cands[c].clave, nivel)) return static_cast<int>(c);
+        return -1;
+    };
+    for (size_t k = 0; k < libres.size(); ++k) {
+        int c = (k == 0 && libres[0] == 0) ? siguiente(true) : -1;
+        if (c < 0) c = siguiente(false);
+        if (c < 0) break;
+        usada[static_cast<size_t>(c)] = true;
+        rasgosElegidas.push_back(rasgosCand[static_cast<size_t>(c)]);
+        Opcion o = cands[static_cast<size_t>(c)].o;
+        tomar(libres[k], std::move(o), cands[static_cast<size_t>(c)].clave);
+    }
+
+    // Swing y humanización, al final (las de candados ya los llevan).
+    for (size_t i = 0; i < lista.size(); ++i) {
+        if (!lleno[i]) continue;
+        if (!lista[i].bloqueados) interpretar(lista[i], p);
+        lista[i].notas = Motor::sinSolapes(std::move(lista[i].notas));
+        r.opciones.push_back(std::move(lista[i]));
+    }
+    if (candadosIgnorados) r.aviso = "los candados no se aplican si cambian el estilo o la tonalidad";
+    else if (parecidaAlHistorial) r.aviso = "el historial está lleno: alguna opción se parece a otra que ya salió";
+    return r;
+}
 
 Resultado Generador::generar(const Peticion& p, Historial* historial) const {
     const Estilo& e = reglas_.estilo(p.estilo);

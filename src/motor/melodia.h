@@ -11,7 +11,8 @@ constexpr int kPPQ = 960;               // pulsos por negra
 constexpr int kSemicorchea = kPPQ / 4;  // 240
 constexpr int kCompas = kPPQ * 4;       // 4/4
 constexpr int kCompases = 8;
-constexpr int kOpciones = 3;
+constexpr int kOpciones = 3;   // opciones que se ven al generar
+constexpr int kLista = 10;     // opciones que guarda la búsqueda (las 7 siguientes, en el desplegable)
 
 // Capas de una opción. De momento solo acordes; las demás (arpegio, línea, adorno) llegarán más adelante
 // y cada una irá en su canal para poder sacarla en su propio MIDI.
@@ -55,6 +56,11 @@ struct Opcion {
     std::string variacion;         // cómo cambian los compases 5–8
     std::string ritmo;             // "amplio" o "estilo"
     Huella huella;
+    double puntuacion = 0;         // 0–100, según las reglas de P.P. (puntuacion.h)
+    int bloqueados = 0;            // compases con candado (bit 0 = compás 1)
 };
+
+// Huella de una opción: progresión por medios compases y ritmo por semicorcheas.
+Huella calcularHuella(const Opcion& o);
 
 }  // namespace pmidi

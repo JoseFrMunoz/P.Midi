@@ -30,6 +30,17 @@ AJUSTES = {
     "prob_inversion_A2": 0.4,
     "max_tiempos_acorde": 8,
     "grave_minimo": 50,
+    # Búsqueda de la parte 4: cómo se puntúa cada candidata (0–100). Pesos no medidos: [REVISAR].
+    "puntuacion": {
+        "pesos": {"armonia": 0.30, "riqueza": 0.25, "ritmo": 0.15, "voces": 0.15, "estructura": 0.10, "equilibrio": 0.05},
+        "acordes_distintos": {"1": 0.15, "2": 0.8, "3": 1.0, "4": 0.95},
+        # Al elegir las 10: puntos que se restan por cada opción ya elegida con lo mismo (lista variada).
+        "diversidad": {"forma": 3.0, "variacion": 2.5, "inicio": 1.5, "distintos": 1.0},
+        "color_extra": 10.0,
+        "golpes_min": 1.5,
+        "golpes_max": 3.0,
+        "parecido_max": 0.7,
+    },
 }
 VARIACIONES = ["====", "xxxx", "===x", "===c", "==xx", "cccc"]
 

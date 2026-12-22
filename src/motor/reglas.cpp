@@ -58,6 +58,20 @@ Reglas Reglas::cargarTexto(const std::string& texto) {
     r.ajustes.prob_inversion_A2 = a.value("prob_inversion_A2", 0.4);
     r.ajustes.max_tiempos_acorde = a.value("max_tiempos_acorde", 8);
     r.ajustes.grave_minimo = a.value("grave_minimo", 50);
+    if (a.contains("puntuacion")) {
+        const auto& p = a.at("puntuacion");
+        if (p.contains("pesos")) r.ajustes.peso_puntuacion = pesos(p.at("pesos"));
+        if (p.contains("acordes_distintos")) {
+            r.ajustes.punto_acordes_distintos.clear();
+            for (const auto& [k, v] : p.at("acordes_distintos").items())
+                r.ajustes.punto_acordes_distintos[std::stoi(k)] = v.get<double>();
+        }
+        if (p.contains("diversidad")) r.ajustes.diversidad = pesos(p.at("diversidad"));
+        r.ajustes.color_extra = p.value("color_extra", 10.0);
+        r.ajustes.golpes_min = p.value("golpes_min", 1.5);
+        r.ajustes.golpes_max = p.value("golpes_max", 3.0);
+        r.ajustes.parecido_max = p.value("parecido_max", 0.7);
+    }
 
     for (const auto& [id, e] : j.at("estilos").items()) {
         Estilo s;
