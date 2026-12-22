@@ -30,7 +30,11 @@ Plugin VST3 para FL Studio que genera **progresiones de acordes MIDI** con el es
 
 ## Pendiente (partes 4 y 5, y futuras versiones)
 
-- Parte 4: preescucha con un piano sencillo, bloqueo de compases, historial en disco.
+- Parte 4:
+  - preescucha con selector de sonido (sierra o piano);
+  - botón «Rehacer»: al menos 3 s buscando las 3 mejores opciones;
+  - bloqueo de compases;
+  - historial en disco.
 - Parte 5: rendimiento e instrucciones de instalación.
 - Futuras versiones: selector de escala y modo; capas por encima de los acordes y un MIDI por capa.
 

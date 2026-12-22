@@ -79,6 +79,9 @@ Decisiones tomadas por P.P. (nov. 2026). Cambiar cualquiera requiere su visto bu
 - [x] Prompt para Claude Code (`docs/prompt-desarrollo.md`), pendiente del visto bueno de P.P.
 - [x] Desarrollo por partes 1 a 3 (21 dic. 2026). Pendiente: probarlas en FL en Windows (`docs/desarrollo/partes-1-a-3.md`) y las partes 4 y 5.
 - [x] **3 opciones por generación** (aclarado el 21 dic. 2026). Ya en la interfaz (parte 3).
+- [ ] **Parte 4 (P.P., 22 dic. 2026):**
+  - selector de sonido de la preescucha: sierra o piano;
+  - botón **«Rehacer»**: rehace de cero las 3 opciones y dedica al menos 3 s a analizar escala y reglas y a buscar el resultado más complejo y mejor. Detalle en `docs/prompt-desarrollo.md`, parte 4.
 - [ ] **Futuras versiones:** selector de escala y de modo (menor o mayor) en el plugin (P.P., 21 dic. 2026). La maqueta v2 solo genera en menor.
 
 ## Desarrollo de las partes 1 a 3 (21 dic. 2026, noche)
