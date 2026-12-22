@@ -249,22 +249,15 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 ### Parte 4: funciones extra
 
 - Preescucha con un sintetizador interno al tempo de FL, con play y pausa por opción y silencio por capa. **Selector de sonido: sierra (por defecto, como en la página de escucha) o piano sencillo** (P.P., 22 dic. 2026).
-- **Botón «Rehacer»** (P.P., 22 dic. 2026):
-  - rehace de cero las 3 opciones;
-  - dedica **al menos 3 segundos** a procesar: vuelve a analizar la escala y las reglas y a generar las 3 opciones;
-  - busca siempre la mayor complejidad y el mejor resultado.
-  
-  Cómo hacerlo **[REVISAR]**:
-  - en esos 3 s, el motor genera cientos de candidatas y se queda con las 3 que mejor puntúan con las reglas de P.P. (forma, color, voicing, variedad entre ellas, nada repetido del historial);
-  - la ventana muestra el progreso mientras tanto;
-  - se hace en un hilo aparte, para no congelar FL.
+- **Sin botón «Rehacer»** (P.P., 22 dic. 2026): sería lo mismo que «Generar», que ya rehace las 3 opciones de cero.
+  - **[REVISAR] Pendiente de que P.P. lo confirme:** si «Generar» dedica al menos 3 s a generar cientos de candidatas y se queda con las 3 que mejor puntúan con sus reglas.
 - Bloqueo de compases (paso 10 del apartado 4).
 - Historial en disco: sobrevive al cerrar FL, recupera opciones antiguas y se puede borrar.
 - Huella contra el historial completo.
 
 ### Parte 5: pulido
 
-- Rendimiento: «Generar» da las 3 opciones en menos de 200 ms **[REVISAR]**. «Rehacer» tarda a propósito al menos 3 s (parte 4).
+- Rendimiento: «Generar» da las 3 opciones en menos de 200 ms **[REVISAR]**, salvo que se decida la búsqueda de 3 s (parte 4).
 - Instrucciones de instalación (copiar el `.vst3` en la carpeta de plugins de FL). Sin instalador: es para uso propio.
 
 ## 6. Respuestas de P.P.
