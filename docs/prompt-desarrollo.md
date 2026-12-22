@@ -250,14 +250,21 @@ Cada parte termina con pruebas y el visto bueno de P.P.
 
 - Preescucha con un sintetizador interno al tempo de FL, con play y pausa por opción y silencio por capa. **Selector de sonido: sierra (por defecto, como en la página de escucha) o piano sencillo** (P.P., 22 dic. 2026).
 - **Sin botón «Rehacer»** (P.P., 22 dic. 2026): sería lo mismo que «Generar», que ya rehace las 3 opciones de cero.
-  - **[REVISAR] Pendiente de que P.P. lo confirme:** si «Generar» dedica al menos 3 s a generar cientos de candidatas y se queda con las 3 que mejor puntúan con sus reglas.
+- **«Generar» busca durante 2 segundos** (P.P., 22 dic. 2026):
+  - en ese tiempo genera cientos de candidatas y se queda con las 3 que mejor puntúan con las reglas de P.P.;
+  - busca siempre el mejor resultado, con riqueza dentro de sus reglas, no complejidad a cualquier precio (la v3 tuvo «demasiado movimiento»).
+
+  Cómo hacerlo **[REVISAR]**:
+  - la puntuación tiene en cuenta forma, color, voicing, variedad entre las 3 y que no repitan nada del historial;
+  - la ventana muestra el progreso;
+  - se hace en un hilo aparte, para no congelar FL.
 - Bloqueo de compases (paso 10 del apartado 4).
 - Historial en disco: sobrevive al cerrar FL, recupera opciones antiguas y se puede borrar.
 - Huella contra el historial completo.
 
 ### Parte 5: pulido
 
-- Rendimiento: «Generar» da las 3 opciones en menos de 200 ms **[REVISAR]**, salvo que se decida la búsqueda de 3 s (parte 4).
+- Rendimiento: cada candidata se genera en menos de 5 ms, para que los 2 s de «Generar» den cientos de candidatas **[REVISAR]**.
 - Instrucciones de instalación (copiar el `.vst3` en la carpeta de plugins de FL). Sin instalador: es para uso propio.
 
 ## 6. Respuestas de P.P.
