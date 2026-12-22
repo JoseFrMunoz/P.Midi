@@ -7,3 +7,6 @@ build-*/
 # MIDI propios de P.P.: se analizan en local, no se suben (contienen rutas de su PC)
 referencias/midis/
 __pycache__/
+
+# Zips del plugin para P.P. (binarios de compilación)
+*.zip
