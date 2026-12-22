@@ -55,23 +55,11 @@ jobs:
           New-Item -ItemType Directory -Force pluginval-informe | Out-Null
           Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
           Expand-Archive pluginval.zip -DestinationPath pluginval
-          # Sin las pruebas de ventana: en el Windows de GitHub (sin pantalla) pluginval se cierra solo
-          # en «Editor Automation» sin que el plugin esté haciendo nada (visto con PMIDI_TRAZA).
-          # Las pruebas de ventana se pasan en el trabajo de Linux, con pantalla virtual.
-          ./pluginval/pluginval.exe --strictness-level 10 --skip-gui-tests --validate-in-process --verbose --output-dir pluginval-informe "build/PMidi_artefacts/Release/VST3/PMidi.vst3"
+          # pluginval.exe es una aplicación de ventana: sin la tubería, PowerShell no espera a que acabe.
+          ./pluginval/pluginval.exe --strictness-level 10 --validate-in-process --verbose --output-dir pluginval-informe "build/PMidi_artefacts/Release/VST3/PMidi.vst3" | Out-Host
           $codigo = $LASTEXITCODE
           Write-Host ("pluginval terminó con el código {0} (0x{0:X8})" -f $codigo)
           if ($codigo -ne 0) { exit 1 }
-
-      - name: Diagnóstico de pluginval (proceso aparte, sin traza)
-        if: always()
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          ./pluginval/pluginval.exe --strictness-level 10 --skip-gui-tests "build/PMidi_artefacts/Release/VST3/PMidi.vst3" | Select-Object -Last 5
-          Write-Host ("Código: {0} (0x{0:X8})" -f $LASTEXITCODE)
-          ./pluginval/pluginval.exe --strictness-level 10 --validate-in-process --verbose "build/PMidi_artefacts/Release/VST3/PMidi.vst3" | Select-Object -Last 8
-          Write-Host ("Con ventana, en proceso: {0} (0x{0:X8})" -f $LASTEXITCODE)
 
       - name: Subir el informe de pluginval
         if: always()
@@ -86,7 +74,7 @@ jobs:
         shell: pwsh
         run: Get-Content pluginval-informe/traza.txt -Tail 80
 
-  # Linux: mismas pruebas y pluginval completo, con las pruebas de ventana en una pantalla virtual.
+  # Linux: mismas pruebas y pluginval completo, con la ventana en una pantalla virtual.
   linux:
     runs-on: ubuntu-24.04
     steps:

@@ -32,17 +32,11 @@ P.P. pidió seguir sin parar hasta la parte 3, incluida, tomando las decisiones 
 - Las opciones y los ajustes se guardan con el proyecto de FL. Al reabrirlo salen las mismas 3 opciones.
 - **pluginval**, la herramienta de pruebas de plugins de Tracktion, lo valida en el nivel máximo (10):
   - comprueba carga, ventana, procesado y guardado y recuperación del estado, también desde otro hilo;
-  - en Linux pasa entero, también con detectores de errores de memoria (ASan y UBSan);
-  - en Windows pasa todo menos las pruebas de ventana.
-- **Las pruebas de ventana en Windows** se quitan:
-  - en el Windows de GitHub, que no tiene pantalla, pluginval se cierra solo en «Editor Automation»;
-  - el registro del plugin muestra que en ese momento el plugin no hace nada: la ventana está abierta y su temporizador va bien;
-  - pluginval avisa de que esas pruebas pueden fallar en sistemas sin pantalla.
-  
-  **[REVISAR]** Hay que confirmarlo abriendo la ventana en FL.
+  - pasa entero en Windows y en Linux;
+  - en Linux también pasa con detectores de errores de memoria (ASan y UBSan).
 - GitHub Actions (`.github/workflows/compilacion.yml`):
-  - en Windows compila el VST3, la versión independiente (`PMidi.exe`), `pmidi-cli` y las pruebas;
-  - en Linux, las pruebas y pluginval con ventana;
+  - en Windows compila el VST3, la versión independiente (`PMidi.exe`), `pmidi-cli` y las pruebas, y pasa pluginval;
+  - en Linux repite las pruebas y pluginval;
   - el `.vst3` de Windows queda como artefacto descargable de cada ejecución.
 - **Registro de diagnóstico:**
   - si la variable de entorno `PMIDI_TRAZA` apunta a un archivo, el plugin apunta ahí cada paso de la ventana y, si falla, la pila;
