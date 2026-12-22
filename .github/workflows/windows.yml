@@ -35,14 +35,6 @@ jobs:
           build/Release/pmidi-cli.exe --estilo trap --tonica A --bpm 140 --semilla 41 --salida salida
           test -f salida/opcion1.mid && test -f salida/opcion3.mid
 
-      - name: Validar el VST3 con pluginval
-        shell: pwsh
-        run: |
-          Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
-          Expand-Archive pluginval.zip -DestinationPath pluginval
-          ./pluginval/pluginval.exe --strictness-level 10 --validate-in-process --output-dir pluginval-informe "build/PMidi_artefacts/Release/VST3/PMidi.vst3"
-          if ($LASTEXITCODE -ne 0) { exit 1 }
-
       - name: Subir el VST3
         uses: actions/upload-artifact@v4
         with:
@@ -54,3 +46,19 @@ jobs:
         with:
           name: PMidi-independiente-windows
           path: build/PMidi_artefacts/Release/Standalone/PMidi.exe
+
+      - name: Validar el VST3 con pluginval
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pluginval
+          ./pluginval/pluginval.exe --strictness-level 10 --verbose --output-dir pluginval-informe "build/PMidi_artefacts/Release/VST3/PMidi.vst3"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Subir el informe de pluginval
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pluginval-informe
+          path: pluginval-informe
+          if-no-files-found: ignore

@@ -1,9 +1,15 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.25)
 project(PMidi VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+
+# En Windows, símbolos de depuración (.pdb) también en Release: si algo falla, la traza dice dónde.
+if(MSVC)
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT ProgramDatabase)
+    add_link_options(/DEBUG /OPT:REF /OPT:ICF)
+endif()
 
 option(PMIDI_PRUEBAS "Compilar las pruebas del motor" ON)
 
